@@ -154,6 +154,7 @@ window.KO = {
   "This device could not play the Korean voice.": "이 기기에서 한국어 음성을 재생할 수 없습니다.",
   "Korean map tiles are unavailable; keeping the current map. Station labels are still in the selected language.": "한국어 지도 타일을 불러올 수 없어 현재 지도를 유지합니다. 역 이름 등은 선택한 언어로 표시됩니다.",
   "English map tiles are unavailable; keeping the current map. Station labels are still in the selected language.": "영어 지도 타일을 불러올 수 없어 현재 지도를 유지합니다. 역 이름 등은 선택한 언어로 표시됩니다.",
+  "Close-up basemap labels use the local map language; English app labels remain active.": "확대 지도의 바탕 지도는 현지 언어로 표시되며 앱의 영어 표시는 유지됩니다.",
   // ---- V1.3: route options, travel times, time breakdown ----
   "FASTEST": "가장 빠른 경로", "FEWEST TRANSFERS": "환승 최소", "ALTERNATE": "대안 경로", "ALTERNATE 2": "대안 경로 2",
   "FASTEST · FEWEST TRANSFERS": "가장 빠름 · 환승 최소",

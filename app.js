@@ -949,53 +949,47 @@ function geoRoutePath(hops) {
 // ============================================================================
 let MAP = null, GL, TL;
 
-// Base map: ONE provider for BOTH languages - OpenStreetMap standard tiles (keyless, HTTPS, works from any static host such
-// as GitHub Pages, real map data at every zoom level up to 19).  Map reliability matters more than English basemap labels:
-// the street/place labels baked into the tiles are in the local language (Korean in Korea), while everything the app draws
-// itself - station names, markers, tooltips, popups, route details and summaries, filters, legends, UI text - is localized
-// by the app and never depends on the tiles.
-//
-// HISTORICAL NOTES (why English mode no longer has its own provider):
-//  1. English mode first used a raster provider that now requires an API key. It answers every tile request with a normal
-//     200 PNG that is itself a notice reading "API KEY REQUIRED", so Leaflet fired "load" (not "tileerror") and the switch-over
-//     logic accepted the notice image as a working base map.
-//  2. It was then replaced by a second provider (a different server and API from the Korean one) whose tiles run out of real
-//     map data at the closer zoom levels in Korea. Beyond that limit it also answers with a normal 200 PNG, reading
-//     "Map data not yet available", which cannot be detected as an error either. This config had declared real data up to
-//     zoom 19 (maxNativeZoom) for it, so zooming in showed that notice.
-// Using the Korean-mode provider for both removes that whole class of failure (and the swap on every language toggle).
+// Korean mode uses OSM's detailed local-language tiles. English mode uses Esri's global street tiles, which include
+// Latin-script place labels at city scale in Korea. Esri has no usable Seoul tiles at closer zooms, so switch to OSM there
+// rather than showing its "Map data not available" placeholder. The app-drawn station names and UI remain localized.
 const TILE_OSM = { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", sub: "abc", maxNativeZoom: 19,
   attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' };
-const TILE_SOURCES = { ko: TILE_OSM, en: TILE_OSM };
-const TILE_FALLBACK = {};                               // nothing to fall back to: both languages already use the reliable provider
+const TILE_ESRI = { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 13,
+  attr: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, OpenStreetMap contributors' };
+const TILE_SOURCES = { ko: TILE_OSM, en: TILE_ESRI };
+const TILE_FALLBACK = { en: "ko" };
 let TL_LANG = null, TL_PENDING = null, TL_TOKEN = 0;    // TL_PENDING / TL_TOKEN: only the newest language switch may change the base map
 const TILE_DOWN = {};                                   // lang -> timestamp of the last failed attempt (retry after 60 s)
+const tileLanguageForZoom = lang => lang === "en" && MAP && MAP.getZoom() > TILE_ESRI.maxNativeZoom ? "ko" : lang;
 function cancelPendingTiles() { if (TL_PENDING) { try { MAP.removeLayer(TL_PENDING); } catch (e) {} TL_PENDING = null; } }
 function setTiles(lang, force) {
   if (!MAP) return;
-  // Already showing this language: just drop any half-finished switch to another language.
-  if (TL && TL_LANG === lang && !force) { if (TL_PENDING) { cancelPendingTiles(); TL_TOKEN++; } return; }
-  // Both languages share one provider: a language switch must not touch the base map at all (no reload, no flicker,
-  // zoom/centre untouched).
-  if (TL && !force && TL.__url === (TILE_SOURCES[lang] || TILE_SOURCES.ko).url) { TL_LANG = lang; if (TL_PENDING) { cancelPendingTiles(); TL_TOKEN++; } return; }
-  if (TILE_DOWN[lang] && Date.now() - TILE_DOWN[lang] < 60000 && !force) return;
+  const tileLang = tileLanguageForZoom(lang);
+  const c = TILE_SOURCES[tileLang] || TILE_SOURCES.ko;
+  // Compare the actual tile URL, not only the remembered language; zoom-based fallback can change providers.
+  if (TL && !force && MAP.hasLayer(TL) && TL.__url === c.url) {
+    TL_LANG = tileLang;
+    if (TL_PENDING) { cancelPendingTiles(); TL_TOKEN++; }
+    return;
+  }
+  if (TILE_DOWN[tileLang] && Date.now() - TILE_DOWN[tileLang] < 60000 && !force) return;
   cancelPendingTiles();
-  const c = TILE_SOURCES[lang] || TILE_SOURCES.ko, old = TL, token = ++TL_TOKEN;
+  const old = TL, token = ++TL_TOKEN;
   const opts = { maxZoom: 19, maxNativeZoom: c.maxNativeZoom, attribution: c.attr };
   if (c.sub) opts.subdomains = c.sub;
   const next = L.tileLayer(c.url, opts);
-  next.__lang = lang; next.__url = c.url;
+  next.__lang = tileLang; next.__url = c.url;
   let errors = 0, loaded = false, done = false;
   const finish = ok => {
     if (done) return; done = true;
     if (TL_PENDING === next) TL_PENDING = null;
     if (token !== TL_TOKEN) { try { MAP.removeLayer(next); } catch (e) {} return; }       // a newer language switch superseded this one
-    if (ok) { if (old && old !== next) MAP.removeLayer(old); TL = next; TL_LANG = lang; return; }
-    MAP.removeLayer(next); TILE_DOWN[lang] = Date.now();
+    if (ok) { if (old && old !== next) MAP.removeLayer(old); TL = next; TL_LANG = tileLang; return; }
+    MAP.removeLayer(next); TILE_DOWN[tileLang] = Date.now();
     if (TL === next) { TL = null; TL_LANG = null; }
-    toast(t(lang === "ko" ? "Korean map tiles are unavailable; keeping the current map. Station labels are still in the selected language." : "English map tiles are unavailable; keeping the current map. Station labels are still in the selected language."), 4200);
-    const fb = TILE_FALLBACK[lang];
-    if (!TL && fb && fb !== lang) setTiles(fb, true);   // nothing on screen yet: use the fallback provider rather than a blank map
+    toast(t(tileLang === "ko" ? "Korean map tiles are unavailable; keeping the current map. Station labels are still in the selected language." : "English map tiles are unavailable; keeping the current map. Station labels are still in the selected language."), 4200);
+    const fb = TILE_FALLBACK[tileLang];
+    if (!TL && fb && fb !== tileLang) setTiles(fb, true);   // nothing on screen yet: use the fallback provider rather than a blank map
   };
   next.on("load", () => { loaded = true; finish(true); });
   next.on("tileerror", () => { if (!loaded && ++errors >= 4) finish(false); });
@@ -1014,6 +1008,12 @@ function rebuildGeoSelect() {
 function initGeo() {
   if (MAP) { setTimeout(() => MAP.invalidateSize(), 80); return; }
   MAP = L.map("map").setView([37.5547, 126.9707], 11);
+  MAP.on("zoomend", () => {
+    if (S.lang === "en" && MAP.getZoom() > TILE_ESRI.maxNativeZoom && TL_LANG === "en") {
+      toast(t("Close-up basemap labels use the local map language; English app labels remain active."), 4200);
+    }
+    setTiles(S.lang);
+  });
   L.control.scale({ imperial: false }).addTo(MAP);
   setTiles(S.lang);
   GL = L.layerGroup().addTo(MAP);
