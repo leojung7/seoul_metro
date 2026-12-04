@@ -1091,9 +1091,6 @@ function computeLengthStats() {
 }
 let LEN_STATS = computeLengthStats();
 console.log(`[length-filter] longest station name computed from ${LEN_STATS.stations} stations: Korean = ${LEN_STATS.ko.max} ("${LEN_STATS.ko.name}"), English = ${LEN_STATS.en.max} ("${LEN_STATS.en.name}"); the "6+" dropdown lists 6..${LEN_STATS[S.lines.cl].max} for the current counting language (${S.lines.cl}).`);
-<<<<<<< HEAD
-const lineRow = (s, g, cls = "") => { const n = dnames(s, g); return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g)}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${cl(s, g)}${S.lang === "ko" ? "자" : ""}</span><br>${bdg(s)}</div></div>`; };
-=======
 // All Lines view has no single line, so a station's line-specific names are treated as "name variants":
 // its default name plus every display name it has on a line (e.g. 총신대입구 and 이수(총신대입구)).
 // A station matches a length filter when ANY of its variants has that length, and the matching variant is the one shown.
@@ -1108,7 +1105,6 @@ const lineRow = (s, g, cls = "", v = null) => {
   const n = v || dnames(s, g), len = v ? variantLen(v) : cl(s, g);
   return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g || s.ln[0])}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${len}${S.lang === "ko" ? "자" : ""}</span><br>${bdg(s)}</div></div>`;
 };
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
 
 function drawLines() {
   const g = S.lines.g, A = !!S.lines.all;          // A = "All Lines" mode (g is then only the line to return to)
@@ -1126,14 +1122,8 @@ function drawLines() {
   const m = S.lines.len, lenOk = L => (m === "6+" ? L === S.lines.lenN : (m === "all" || L === +m));   // "6+" = exactly the length picked in the dropdown (6 … longest name)
   const matchFn = s => {
     if (S.lines.tr && !hub(s)) return false;
-<<<<<<< HEAD
-    const L = cl(s, g), m = S.lines.len;
-    if (m === "6+") { if (L !== S.lines.lenN) return false; }     // "6+" mode: exactly the length picked in the dropdown (6 … longest name)
-    else if (m !== "all" && L !== +m) return false;
-=======
     if (A) { const v = nameVariants(s).find(x => lenOk(variantLen(x))); if (!v) return false; chosen.set(s.i, v); }
     else if (!lenOk(cl(s, g))) return false;
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
     return !q || s.ko.includes(q) || s.en.toLowerCase().includes(q) || allDisplayNames(s).some(n => n.ko.includes(q) || n.en.toLowerCase().includes(q)) || s.ln.some(k => D.L[k].k.toLowerCase().includes(q) || D.L[k].e.toLowerCase().includes(q));
   };
 
@@ -1143,15 +1133,10 @@ function drawLines() {
   const lenSelect = S.lines.len === "6+"
     ? `<select id="len-sel" aria-label="${esc(t("Exact length (6–{max})", { max: lenMax }))}" title="${esc(t("Exact length (6–{max})", { max: lenMax }))}">${Array.from({ length: lenMax - 5 }, (_, k) => k + 6).map(n => `<option value="${n}"${n === S.lines.lenN ? " selected" : ""}>${n}</option>`).join("")}</select>`
     : "";
-<<<<<<< HEAD
-  $("#lens").innerHTML = ["all", "2", "3", "4", "5", "6+"].map(x => `<button data-len="${x}" class="${S.lines.len == x ? "on" : ""}">${x === "all" ? t("All") : t("{n} letters",{n:x})}</button>${x === "6+" ? lenSelect : ""}`).join("");
-  $("#lban").innerHTML = `<span class="bd" style="background:${LC(g)}">${LN(g)}</span> <b>${esc(S.lang === "ko" ? D.L[g].e : D.L[g].k)}</b> <span class="mu">${t("{n} stops",{n:GS[g].length})}${D.L[g].x ? " · " + t("express service") : ""}</span>`;
-=======
   $("#lens").innerHTML = ["all", "2", "3", "4", "5", "6+"].map(x => `<button data-len="${x}" class="${S.lines.len == x ? "on" : ""}">${x === "all" ? t("All") : x === "6+" ? t("6+ letters") : t("{n} letters",{n:x})}</button>${x === "6+" ? lenSelect : ""}`).join("");
   $("#lban").innerHTML = A
     ? `<span class="bd" style="background:#0284c7">🌐</span> <b>${t("All Lines")}</b> <span class="mu">· ${t("{n} stations",{n:ST.length})}</span>`
     : `<span class="bd" style="background:${LC(g)}">${LN(g)}</span> <b>${esc(S.lang === "ko" ? D.L[g].e : D.L[g].k)}</b> <span class="mu">${t("{n} stops",{n:GS[g].length})}${D.L[g].x ? " · " + t("express service") : ""}</span>`;
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
 
   // Group into connected Trunk & Branch sections in route order
   const branches = RT.filter(r => r.g === g && r.id !== "5a");
@@ -1712,6 +1697,8 @@ function applyLanguage() {
   document.title = S.lang === "ko" ? "서울 지하철 허브" : "Seoul Metro Hub";
   $("#lg").setAttribute("aria-pressed", S.lang === "ko" ? "true" : "false");
   applyStaticI18n();
+  $("#cl").options[0].textContent = t("Korean character count");
+  $("#cl").options[1].textContent = t("English letter count");
   $("#lg").title = S.lang === "ko" ? "Switch to English" : "한국어로 전환";
   const sl = $("#sch-lang"); if (sl) sl.textContent = S.svgLang === "ko" ? "🌐 SVG: 한국어" : "🌐 SVG: English";
   updateSchBackground();

@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
- "run": "2026-11-27T19:58:38.375Z",
-=======
  "run": "2026-12-04T14:32:41.748Z",
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
  "total": 192,
  "pass": 192,
  "fail": 0,
@@ -1080,11 +1076,7 @@
    "prof": "iphone-land",
    "name": "content scrolls in full",
    "pass": true,
-<<<<<<< HEAD
-   "detail": "scrollTop=217"
-=======
    "detail": "scrollTop=206"
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "iphone-land",

@@ -283,11 +283,7 @@
    "prof": "desktop",
    "name": "desktop: the browser actually requested map_korea.pdf",
    "pass": true,
-<<<<<<< HEAD
-   "detail": "http://localhost:35557/map_korea.pdf"
-=======
    "detail": "http://localhost:34765/map_korea.pdf"
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "desktop",
@@ -1133,11 +1129,7 @@
    "prof": "desktop@/seoul-metro-hub/",
    "name": "desktop: the browser actually requested map_korea.pdf",
    "pass": true,
-<<<<<<< HEAD
-   "detail": "http://localhost:37277/seoul-metro-hub/map_korea.pdf"
-=======
    "detail": "http://localhost:44607/seoul-metro-hub/map_korea.pdf"
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "desktop@/seoul-metro-hub/",

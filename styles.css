@@ -562,16 +562,9 @@ body.picking #route-sum { display: none !important; }
   .rd-st-leg ol { columns: 1; }
   .rd-min { font-size: 16px; }
 }
-<<<<<<< HEAD
-/* Character-length filter: exact-length dropdown that appears beside the "6+" button */
-#lens { align-items: center; }
-#len-sel { min-width: 68px; }
-=======
-
 /* Character-length filter: exact-length dropdown that appears beside the "6+" button */
 #lens { align-items: center; }
 #len-sel { min-width: 68px; }
 
 /* Lines grid: the secondary text of the selected tile must stay readable on the highlight colour */
 #lgrid button.on .mu { color: inherit; opacity: .92; }
->>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
