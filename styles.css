@@ -538,6 +538,8 @@ body.picking #route-sum { display: none !important; }
 .route-option.selected .rt-type { color: var(--ac); }
 .rt-time { font-size: 34px; font-weight: 800; line-height: 1.1; margin: 2px 0 4px; }
 .rt-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; }
+.rt-ridership { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: var(--el); font-size: 12px; }
+.rt-ridership b { color: var(--ac); }
 .rt-diff { margin-top: 4px; font-size: 13px; color: var(--mu); }
 .rt-basis { margin-top: 2px; font-size: 12px; }
 .route-detail { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--ac); border-radius: 12px; background: var(--pn); }
@@ -553,7 +555,19 @@ body.picking #route-sum { display: none !important; }
 .rd-stations summary { cursor: pointer; font-weight: 600; }
 .rd-st-leg { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
 .rd-st-leg ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 24px; font-size: 13px; }
-.rd-st-leg li.end { font-weight: 700; }
+.rd-st-leg li { break-inside: avoid; padding: 3px 0 6px; }
+.rd-st-leg li.end > b { font-weight: 800; }
+.rd-stats, .rd-distance { display: block; color: var(--mu); font-size: 11px; }
+.rd-distance { color: var(--ac); }
+.line-ridership { color: var(--mu); font-size: 11px; }
+.line-distance { margin: -2px 0 2px 54px; padding: 2px 8px; border-left: 2px solid var(--ac); color: var(--ac); font-size: 11px; }
+.line-distance span { color: var(--mu); }
+.station-usage { margin: 10px 0; }
+.station-usage > b { display: block; margin-bottom: 6px; }
+.usage-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 8px; }
+.usage-grid > div { display: flex; flex-direction: column; min-width: 0; }
+.usage-grid > div > b { font-size: 13px; }
+.station-usage > .mu { display: block; margin-top: 6px; }
 .rd-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .rd-links .lk { padding: 8px 12px; }
 @media (max-width: 900px) {

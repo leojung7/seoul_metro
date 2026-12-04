@@ -3,6 +3,7 @@
 // ============================================================================
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const RIDERSHIP = window.RIDERSHIP;
 
 const hub = s => s.ln.length > 1;
 const LC = g => D.L[g].c;
@@ -44,6 +45,40 @@ const t = (k, v) => {
   return v ? out.replace(/\{(\w+)\}/g, (_, n) => (v[n] ?? "")) : out;
 };
 const LN = g => (S.lang === "ko" ? D.L[g].k : D.L[g].e);          // line label in the current language
+const ridershipFor = s => RIDERSHIP.stations[String(s.i)] || null;
+const formatRiders = n => Math.round(n).toLocaleString(S.lang === "ko" ? "ko-KR" : "en-US");
+const ridersPerDay = d => `${formatRiders(d.dailyRidership)} ${t("riders/day")}`;
+function ridershipCategory(d) {
+  if (!d || d.rank == null) return null;
+  const n = RIDERSHIP.meta.rankedStations;
+  const groups = [
+    { share: 0.01, stars: 5, label: "Top 1%" },
+    { share: 0.05, stars: 4, label: "Top 5%" },
+    { share: 0.10, stars: 3, label: "Top 10%" },
+    { share: 0.25, stars: 2, label: "Top 25%" }
+  ];
+  const group = groups.find(x => d.rank <= Math.ceil(n * x.share));
+  return group ? `${"★".repeat(group.stars)} ${t(group.label)}` : `★ ${t("Remaining Stations")}`;
+}
+const ridershipPeriod = () => {
+  const [year, month] = RIDERSHIP.meta.sourceMonth.split("-").map(Number);
+  return S.lang === "ko" ? `${year}년 ${month}월` : new Date(year, month - 1).toLocaleString("en-US", { month: "short", year: "numeric" });
+};
+function stationUsageHTML(s) {
+  const d = ridershipFor(s);
+  const period = ridershipPeriod();
+  if (!d) return `<section class="card station-usage"><b>📊 ${t("Station Usage")}</b><div class="mu">${t("No official ridership data is available for this station.")}</div><div class="mu">${t("Official monthly source: {month}", { month: period })}</div></section>`;
+  const rank = d.rank == null ? t("Not ranked") : `#${d.rank}`;
+  const category = ridershipCategory(d);
+  const coverage = d.coverageDays < RIDERSHIP.meta.periodDays
+    ? `<div class="mu">${t("Coverage: {days} of {total} days", { days: d.coverageDays, total: RIDERSHIP.meta.periodDays })}</div>`
+    : "";
+  return `<section class="card station-usage"><b>📊 ${t("Station Usage")}</b><div class="usage-grid">
+    <div><span class="mu">${t("Average Daily Boardings + Alightings")}</span><b>${ridersPerDay(d)}</b></div>
+    <div><span class="mu">${t("Network Rank")}</span><b>${rank}</b></div>
+    <div><span class="mu">${t("Category")}</span><b>${category || t("Not ranked")}</b></div>
+  </div>${coverage}<div class="mu">${t("Official monthly source: {month}", { month: period })}</div></section>`;
+}
 // "Isu (이수)" in English mode, "이수" in Korean mode. Names that already contain brackets use " · " instead.
 const bi = (en, ko) => (S.lang === "ko" ? ko : (en === ko ? en : (/[()]/.test(en + ko) ? `${en} · ${ko}` : `${en} (${ko})`)));
 // primary name first in the current language, other language as secondary text
@@ -355,6 +390,7 @@ function infoHTML(s) {
     <button id="id">${t("🔴 Destination")}</button>
     <button id="ig">${t("🌍 Show on map")}</button>
   </div>
+  ${stationUsageHTML(s)}
   ${intervalCard(s)}
   <div class="card station-media">
     <b>${t("📷 Maps & media")}</b>
@@ -1075,6 +1111,33 @@ const countLen = (name, mode) => {
   return mode === "ko" ? base.replace(/\s/g, "").length : (base.match(/\p{L}/gu) || []).length;
 };
 const cl = (s, g) => { const n = dnames(s, g); return S.lines.cl === "ko" ? countLen(n.ko, "ko") : countLen(n.en, "en"); };
+function officialSegmentDistance(g, a, b) {
+  if (!g || !a || !b || !a.cd[g] || !b.cd[g]) return null;
+  const [from, to] = [a.cd[g], b.cd[g]].sort();
+  const key = `${g}|${from}|${to}`;
+  const distance = TT.dist[key] || (TT.ride[key] && TT.ride[key][1]);
+  return Number.isFinite(distance) && distance > 0 ? distance : null;
+}
+function areAdjacentOnLine(g, a, b) {
+  return RT.some(route => {
+    if (route.g !== g) return false;
+    for (let i = 0; i < route.a.length - 1; i++) {
+      if ((route.a[i] === a.i && route.a[i + 1] === b.i) || (route.a[i] === b.i && route.a[i + 1] === a.i)) return true;
+    }
+    return route.loop && route.id !== "6l" && route.a.length > 1
+      && ((route.a[0] === a.i && route.a[route.a.length - 1] === b.i) || (route.a[0] === b.i && route.a[route.a.length - 1] === a.i));
+  });
+}
+function adjacentOfficialDistance(a, b) {
+  const g = a.ln.find(line => b.ln.includes(line) && areAdjacentOnLine(line, a, b));
+  if (!g) return null;
+  const km = officialSegmentDistance(g, a, b);
+  return km == null ? null : { g, km };
+}
+function lineDistanceHTML(g, a, b) {
+  const km = officialSegmentDistance(g, a, b);
+  return km == null ? "" : `<div class="line-distance" aria-label="${esc(t("Official"))} ${km.toFixed(1)} km">↓ ${km.toFixed(1)} km <span>✅ ${t("Official")}</span></div>`;
+}
 
 // The longest station name per counting language, calculated from the loaded dataset (nothing is hard-coded).
 // Every name a station can show is considered: its default name plus each line-specific display name.
@@ -1103,7 +1166,9 @@ const variantLen = v => (S.lines.cl === "ko" ? countLen(v.ko, "ko") : countLen(v
 // g = the line being browsed (line-specific names/colour); in All Lines g is null and v is the chosen name variant.
 const lineRow = (s, g, cls = "", v = null) => {
   const n = v || dnames(s, g), len = v ? variantLen(v) : cl(s, g);
-  return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g || s.ln[0])}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${len}${S.lang === "ko" ? "자" : ""}</span><br>${bdg(s)}</div></div>`;
+  const usage = ridershipFor(s);
+  const usageText = usage ? `${ridersPerDay(usage)}${usage.coverageDays < RIDERSHIP.meta.periodDays ? ` · ${t("Partial")}` : ""}` : t("No official ridership data");
+  return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g || s.ln[0])}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${len}${S.lang === "ko" ? "자" : ""}</span><br><span class="line-ridership">${esc(usageText)}</span><br>${bdg(s)}</div></div>`;
 };
 
 function drawLines() {
@@ -1119,6 +1184,23 @@ function drawLines() {
 
   const q = S.lines.q.trim().toLowerCase();
   const chosen = new Map();                         // All Lines: station index -> the name variant that satisfied the length filter
+  const lineNameFor = s => A ? (chosen.get(s.i) || dnames(s, null)) : dnames(s, g);
+  const sortStations = (a, b) => {
+    const mode = S.lines.so;
+    if (mode === "en" || mode === "ko") return lineNameFor(a)[mode].localeCompare(lineNameFor(b)[mode], mode);
+    if (mode === "longest" || mode === "shortest") {
+      const field = S.lines.cl;
+      const delta = countLen(lineNameFor(a)[field], field) - countLen(lineNameFor(b)[field], field);
+      return (mode === "longest" ? -delta : delta) || a.i - b.i;
+    }
+    if (mode === "ridership-high" || mode === "ridership-low") {
+      const x = ridershipFor(a), y = ridershipFor(b);
+      if (!x || !y) return !x && !y ? a.i - b.i : x ? -1 : 1;
+      const delta = x.dailyRidership - y.dailyRidership;
+      return (mode === "ridership-high" ? -delta : delta) || a.i - b.i;
+    }
+    return 0;
+  };
   const m = S.lines.len, lenOk = L => (m === "6+" ? L === S.lines.lenN : (m === "all" || L === +m));   // "6+" = exactly the length picked in the dropdown (6 … longest name)
   const matchFn = s => {
     if (S.lines.tr && !hub(s)) return false;
@@ -1149,27 +1231,32 @@ function drawLines() {
     // each line's own order, each station listed at its first appearance. The track line is meaningless across lines, so use the flat style.
     const f = ST.filter(matchFn);
     totalShown = f.length;
-    const nameOf = s => chosen.get(s.i) || dnames(s, null);
-    if (S.lines.so === "en") f.sort((a, b) => nameOf(a).en.localeCompare(nameOf(b).en, "en"));
-    else if (S.lines.so === "ko") f.sort((a, b) => nameOf(a).ko.localeCompare(nameOf(b).ko, "ko"));
+    if (S.lines.so !== "o") f.sort(sortStations);
     $("#lst").classList.add("flat");
-    $("#lst").innerHTML = f.map(s => lineRow(s, null, "", nameOf(s))).join("") || `<div class="mu" style="padding:30px;text-align:center">${t("No stations match.")}</div>`;
-  } else if (S.lines.so === "o") {
+    $("#lst").innerHTML = f.map((s, i) => {
+      const next = f[i + 1], adjacent = next && adjacentOfficialDistance(s, next);
+      return lineRow(s, null, "", lineNameFor(s)) + (S.lines.so === "o" && adjacent ? lineDistanceHTML(adjacent.g, s, next) : "");
+    }).join("") || `<div class="mu" style="padding:30px;text-align:center">${t("No stations match.")}</div>`;
+  } else if (S.lines.so === "o" || S.lines.so.startsWith("ridership-")) {
     $("#lst").classList.remove("flat");
     $("#lst").innerHTML = branches.map(br => {
       const sts = br.a.map(i => ST[i]).filter(matchFn);
+      if (S.lines.so !== "o") sts.sort(sortStations);
       sts.forEach(s => shownIds.add(s.i));
       if (!sts.length) return "";
       const title = S.lang === "ko" ? br.label.ko : br.label.en;
-      const rows = sts.map((s, idx) => lineRow(s, g, idx === 0 ? "first" : idx === sts.length - 1 ? "last" : "")).join("");
+      const rows = sts.map((s, idx) => {
+        const next = sts[idx + 1], pos = br.a.indexOf(s.i);
+        const distance = S.lines.so === "o" && next && br.a[pos + 1] === next.i ? lineDistanceHTML(g, s, next) : "";
+        return lineRow(s, g, idx === 0 ? "first" : idx === sts.length - 1 ? "last" : "") + distance;
+      }).join("");
       return `<div class="branch-hdr" style="--c:${LC(g)}"><span>${title}</span><span class="mu">${t("{n} stations",{n:sts.length})}</span></div>${rows}`;
     }).join("") || `<div class="mu" style="padding:30px;text-align:center">${t("No stations match.")}</div>`;
     totalShown = shownIds.size;
   } else {
     const f = GS[g].map(i => ST[i]).filter(matchFn);
     totalShown = f.length;
-    if (S.lines.so === "en") f.sort((a, b) => dname(a, g, "en").localeCompare(dname(b, g, "en"), "en"));
-    else f.sort((a, b) => dname(a, g, "ko").localeCompare(dname(b, g, "ko"), "ko"));
+    f.sort(sortStations);
     $("#lst").classList.add("flat");
     $("#lst").innerHTML = f.map(s => lineRow(s, g)).join("");
   }
@@ -1326,6 +1413,12 @@ function diffText(route, fastest) {
   parts.push(`${dk >= 0 ? "+" : "−"}${Math.abs(dk).toFixed(1)} km`);
   return `${t("vs fastest")}: ${parts.join(" · ")}`;
 }
+function routeTopStation(route) {
+  return [...new Set(route.path)]
+    .map(i => ST[i])
+    .filter(s => s && ridershipFor(s) && ridershipFor(s).rank != null)
+    .sort((a, b) => ridershipFor(a).rank - ridershipFor(b).rank || a.i - b.i)[0] || null;
+}
 // ---- external map links (origin / destination = the selected route's stations) ----
 const mapName = (s, g) => { const n = dnames(s, g).ko.replace(/\s*\([^)]*\)/g, "").trim(); return /역$/.test(n) ? n : n + "역"; };
 function externalLinks(route) {
@@ -1356,11 +1449,16 @@ function routeOptionHTML(route, a, b, index, selected, fastest) {
   const stats = T
     ? `<div class="rt-stats"><span>🔄 ${t(route.tr === 1 ? "{n} transfer" : "{n} transfers", { n: route.tr })}</span><span>🚉 ${t("{n} stations", { n: route.stops })}</span><span>📏 ${fmtKm(route.km, approxKm)}</span></div>`
     : `<div class="route-metrics"><span>🚉 ${t("Stops")}: ${route.stops}</span><span>🔄 ${t("Transfers")}: ${route.tr}</span><span>📏 ${t("Distance")}: ≈ ${route.km.toFixed(1)} km</span></div>`;
+  const top = routeTopStation(route);
+  const topHTML = top
+    ? `<div class="rt-ridership">📊 <span>${t("Highest-ranked station on this route")}</span> <b>${esc(snm(top, top.ln[0]))}</b> · #${ridershipFor(top).rank} <span class="mu">(${ridersPerDay(ridershipFor(top))})</span></div>`
+    : `<div class="rt-ridership mu">📊 ${t("No fully ranked ridership station on this route.")}</div>`;
   const diff = diffText(route, fastest);
   return `<article class="route-option ${selected ? "selected" : ""}" data-route-idx="${index}" tabindex="0" aria-label="${esc(routeLabel(route) + (T ? ", " + fmtMin(T.totalMin) : ""))}">
     <div class="route-option-head"><b class="rt-type">${esc(routeLabel(route))}</b>${selected ? `<span class="route-tag">${t("Selected")}</span>` : ""}</div>
     ${T ? `<div class="rt-time" data-total-min="${T.totalMin}">${esc(fmtMin(T.totalMin))}</div>` : ""}
     ${stats}
+    ${topHTML}
     ${diff ? `<div class="rt-diff">${esc(diff)}</div>` : ""}
     <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0">${rides.map(x => lineBadge(x.g)).join('<span class="mu">→</span>')}</div>
     ${T ? `<div class="mu rt-basis">${esc(timeBasisText(T))}</div>` : `<div class="mu">${t("Route path and distance are calculated from station positions. No live service information (arrivals, delays) is shown.")}</div>`}
@@ -1385,7 +1483,15 @@ function routeDetailHTML(route, index) {
   }).join("");
   const stations = T.legs.filter(l => l.type === "ride").map(l => {
     const ids = [l.edges[0].a, ...l.edges.map(e => e.b)];
-    return `<div class="rd-st-leg"><span class="bd" style="background:${LC(l.g)}">${esc(LN(l.g))}</span><ol>${ids.map((i, k) => `<li${k === 0 || k === ids.length - 1 ? ' class="end"' : ""}>${esc(snm(ST[i], l.g))}</li>`).join("")}</ol></div>`;
+    const items = ids.map((i, k) => {
+      const station = ST[i], data = ridershipFor(station), next = k < ids.length - 1 ? ST[ids[k + 1]] : null;
+      const stationStats = data
+        ? `${ridersPerDay(data)} · ${data.rank == null ? t("Not ranked") : `#${data.rank}`}${data.coverageDays < RIDERSHIP.meta.periodDays ? ` · ${t("Partial")}` : ""}`
+        : t("No official ridership data");
+      const distance = next && officialSegmentDistance(l.g, station, next);
+      return `<li${k === 0 || k === ids.length - 1 ? ' class="end"' : ""}><b>${esc(snm(station, l.g))}</b><span class="rd-stats">${esc(stationStats)}</span>${distance == null ? "" : `<span class="rd-distance">↕ ${distance.toFixed(1)} km · ${t("Official distance")}</span>`}</li>`;
+    }).join("");
+    return `<div class="rd-st-leg"><span class="bd" style="background:${LC(l.g)}">${esc(LN(l.g))}</span><ol>${items}</ol></div>`;
   }).join("");
   return `<section class="route-detail" id="route-detail" data-route-idx="${index}" aria-live="polite">
     <div class="rd-head"><b>${esc(t("Selected route"))}: ${esc(routeLabel(route))}</b></div>
