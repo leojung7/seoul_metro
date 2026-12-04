@@ -80,17 +80,17 @@
         <div class="mu" id="dnote"></div>
         <div id="lgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:6px;margin:10px 0"></div>
         <div class="card">
-          <b>🔠 Character-length filter (글자수)</b> <span class="mu" id="fcnt"></span>
+          <b>🔠 Character-length filter</b> <span class="mu" id="fcnt"></span>
           <div style="margin:6px 0;display:flex;gap:5px;flex-wrap:wrap" id="lens"></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <select id="cl"><option value="ko">한글 글자수</option><option value="en">English letters</option></select>
-            <select id="so">
+            <select id="cl" aria-label="Character count language"><option value="ko">Korean character count</option><option value="en">English letter count</option></select>
+            <select id="so" aria-label="Sort order">
               <option value="o">Sort: route order (connected)</option>
               <option value="en">Sort: A → Z (English)</option>
               <option value="ko">Sort: 가나다 (Korean)</option>
             </select>
             <label class="mu" style="display:flex;align-items:center;gap:4px">
-              <input type="checkbox" id="tr" style="padding:0"> Transfers only (환승역)
+              <input type="checkbox" id="tr" style="padding:0"> Transfers only
             </label>
           </div>
           <input id="lf" placeholder="Filter by station or line name…" style="width:100%;margin-top:6px">

@@ -1091,21 +1091,49 @@ function computeLengthStats() {
 }
 let LEN_STATS = computeLengthStats();
 console.log(`[length-filter] longest station name computed from ${LEN_STATS.stations} stations: Korean = ${LEN_STATS.ko.max} ("${LEN_STATS.ko.name}"), English = ${LEN_STATS.en.max} ("${LEN_STATS.en.name}"); the "6+" dropdown lists 6..${LEN_STATS[S.lines.cl].max} for the current counting language (${S.lines.cl}).`);
+<<<<<<< HEAD
 const lineRow = (s, g, cls = "") => { const n = dnames(s, g); return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g)}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${cl(s, g)}${S.lang === "ko" ? "자" : ""}</span><br>${bdg(s)}</div></div>`; };
+=======
+// All Lines view has no single line, so a station's line-specific names are treated as "name variants":
+// its default name plus every display name it has on a line (e.g. 총신대입구 and 이수(총신대입구)).
+// A station matches a length filter when ANY of its variants has that length, and the matching variant is the one shown.
+const nameVariants = s => {
+  const out = [{ ...dnames(s, null), g: null }];
+  for (const n of allDisplayNames(s)) if (!out.some(v => v.ko === n.ko && v.en === n.en)) out.push({ ko: n.ko, en: n.en, g: n.g });
+  return out;
+};
+const variantLen = v => (S.lines.cl === "ko" ? countLen(v.ko, "ko") : countLen(v.en, "en"));
+// g = the line being browsed (line-specific names/colour); in All Lines g is null and v is the chosen name variant.
+const lineRow = (s, g, cls = "", v = null) => {
+  const n = v || dnames(s, g), len = v ? variantLen(v) : cl(s, g);
+  return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g || s.ln[0])}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${len}${S.lang === "ko" ? "자" : ""}</span><br>${bdg(s)}</div></div>`;
+};
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
 
 function drawLines() {
-  const g = S.lines.g, A = S.lines.all;
-  $("#lgrid").innerHTML = LO.map(k => `<button data-g="${k}" class="${!A && g === k ? "on" : ""}" style="text-align:left;display:flex;gap:8px;align-items:center">
+  const g = S.lines.g, A = !!S.lines.all;          // A = "All Lines" mode (g is then only the line to return to)
+  const allTile = `<button data-g="*" class="${A ? "on" : ""}" aria-pressed="${A}" style="text-align:left;display:flex;gap:8px;align-items:center">
+    <span class="bd" style="background:#0284c7;min-width:26px;text-align:center">🌐</span>
+    <span style="min-width:0"><b style="font-size:12px">${t("All Lines")}</b><br><span class="mu">${t("{n} stations",{n:ST.length})}</span></span>
+  </button>`;
+  $("#lgrid").innerHTML = allTile + LO.map(k => `<button data-g="${k}" class="${!A && g === k ? "on" : ""}" style="text-align:left;display:flex;gap:8px;align-items:center">
     <span class="bd" style="background:${LC(k)};min-width:26px;text-align:center">${/^\d$/.test(k) ? k : k.slice(0, 3)}</span>
     <span style="min-width:0"><b style="font-size:12px">${LN(k)}</b><br><span class="mu">${t("{n} stations",{n:GS[k].length})}</span></span>
   </button>`).join("");
 
   const q = S.lines.q.trim().toLowerCase();
+  const chosen = new Map();                         // All Lines: station index -> the name variant that satisfied the length filter
+  const m = S.lines.len, lenOk = L => (m === "6+" ? L === S.lines.lenN : (m === "all" || L === +m));   // "6+" = exactly the length picked in the dropdown (6 … longest name)
   const matchFn = s => {
     if (S.lines.tr && !hub(s)) return false;
+<<<<<<< HEAD
     const L = cl(s, g), m = S.lines.len;
     if (m === "6+") { if (L !== S.lines.lenN) return false; }     // "6+" mode: exactly the length picked in the dropdown (6 … longest name)
     else if (m !== "all" && L !== +m) return false;
+=======
+    if (A) { const v = nameVariants(s).find(x => lenOk(variantLen(x))); if (!v) return false; chosen.set(s.i, v); }
+    else if (!lenOk(cl(s, g))) return false;
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
     return !q || s.ko.includes(q) || s.en.toLowerCase().includes(q) || allDisplayNames(s).some(n => n.ko.includes(q) || n.en.toLowerCase().includes(q)) || s.ln.some(k => D.L[k].k.toLowerCase().includes(q) || D.L[k].e.toLowerCase().includes(q));
   };
 
@@ -1115,15 +1143,33 @@ function drawLines() {
   const lenSelect = S.lines.len === "6+"
     ? `<select id="len-sel" aria-label="${esc(t("Exact length (6–{max})", { max: lenMax }))}" title="${esc(t("Exact length (6–{max})", { max: lenMax }))}">${Array.from({ length: lenMax - 5 }, (_, k) => k + 6).map(n => `<option value="${n}"${n === S.lines.lenN ? " selected" : ""}>${n}</option>`).join("")}</select>`
     : "";
+<<<<<<< HEAD
   $("#lens").innerHTML = ["all", "2", "3", "4", "5", "6+"].map(x => `<button data-len="${x}" class="${S.lines.len == x ? "on" : ""}">${x === "all" ? t("All") : t("{n} letters",{n:x})}</button>${x === "6+" ? lenSelect : ""}`).join("");
   $("#lban").innerHTML = `<span class="bd" style="background:${LC(g)}">${LN(g)}</span> <b>${esc(S.lang === "ko" ? D.L[g].e : D.L[g].k)}</b> <span class="mu">${t("{n} stops",{n:GS[g].length})}${D.L[g].x ? " · " + t("express service") : ""}</span>`;
+=======
+  $("#lens").innerHTML = ["all", "2", "3", "4", "5", "6+"].map(x => `<button data-len="${x}" class="${S.lines.len == x ? "on" : ""}">${x === "all" ? t("All") : x === "6+" ? t("6+ letters") : t("{n} letters",{n:x})}</button>${x === "6+" ? lenSelect : ""}`).join("");
+  $("#lban").innerHTML = A
+    ? `<span class="bd" style="background:#0284c7">🌐</span> <b>${t("All Lines")}</b> <span class="mu">· ${t("{n} stations",{n:ST.length})}</span>`
+    : `<span class="bd" style="background:${LC(g)}">${LN(g)}</span> <b>${esc(S.lang === "ko" ? D.L[g].e : D.L[g].k)}</b> <span class="mu">${t("{n} stops",{n:GS[g].length})}${D.L[g].x ? " · " + t("express service") : ""}</span>`;
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
 
   // Group into connected Trunk & Branch sections in route order
   const branches = RT.filter(r => r.g === g && r.id !== "5a");
   let totalShown = 0;
   const shownIds = new Set();    // a junction station (e.g. 성수, 신도림) is listed under its trunk AND its branch but is ONE station
 
-  if (S.lines.so === "o") {
+  if (A) {
+    // Whole network: ST holds each physical station exactly once (a transfer station is ONE record that belongs to several lines),
+    // so filtering ST directly guarantees no duplicates. "Route order" here is network order: Line 1 first, then 2, 3 … following
+    // each line's own order, each station listed at its first appearance. The track line is meaningless across lines, so use the flat style.
+    const f = ST.filter(matchFn);
+    totalShown = f.length;
+    const nameOf = s => chosen.get(s.i) || dnames(s, null);
+    if (S.lines.so === "en") f.sort((a, b) => nameOf(a).en.localeCompare(nameOf(b).en, "en"));
+    else if (S.lines.so === "ko") f.sort((a, b) => nameOf(a).ko.localeCompare(nameOf(b).ko, "ko"));
+    $("#lst").classList.add("flat");
+    $("#lst").innerHTML = f.map(s => lineRow(s, null, "", nameOf(s))).join("") || `<div class="mu" style="padding:30px;text-align:center">${t("No stations match.")}</div>`;
+  } else if (S.lines.so === "o") {
     $("#lst").classList.remove("flat");
     $("#lst").innerHTML = branches.map(br => {
       const sts = br.a.map(i => ST[i]).filter(matchFn);
@@ -1145,7 +1191,12 @@ function drawLines() {
   $("#fcnt").textContent = t("{n} stations",{n:totalShown});
 }
 
-$("#lgrid").onclick = e => { const b = e.target.closest("[data-g]"); if (b) { S.lines.g = b.dataset.g; S.lines.all = 0; drawLines(); } };
+$("#lgrid").onclick = e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  if (b.dataset.g === "*") S.lines.all = 1;                       // All Lines; S.lines.g is kept so choosing a line again is one click
+  else { S.lines.g = b.dataset.g; S.lines.all = 0; }
+  drawLines();
+};
 $("#lens").onclick = e => { const b = e.target.closest("[data-len]"); if (b) { S.lines.len = b.dataset.len; drawLines(); } };
 $("#lens").onchange = e => {
   const sel = e.target.closest("#len-sel"); if (!sel) return;

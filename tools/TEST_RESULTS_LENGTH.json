@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
  "run": "2026-11-27T19:57:27.283Z",
+=======
+ "run": "2026-12-02T21:26:11.813Z",
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
  "independent_expected_max": {
   "ko": 9,
   "en": 42
@@ -280,9 +284,15 @@
   },
   {
    "prof": "desktop",
+<<<<<<< HEAD
    "name": "Korean UI: \"6+글자\" button, dropdown present with a Korean accessible label",
    "pass": true,
    "detail": "{\"btn\":\"6+글자\",\"label\":\"정확한 글자 수 (6–42)\",\"has\":true}"
+=======
+   "name": "Korean UI: \"6글자 이상\" button, dropdown present with a Korean accessible label",
+   "pass": true,
+   "detail": "{\"btn\":\"6글자 이상\",\"label\":\"정확한 글자 수 (6–42)\",\"has\":true}"
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "desktop",
@@ -568,9 +578,15 @@
   },
   {
    "prof": "iphone",
+<<<<<<< HEAD
    "name": "Korean UI: \"6+글자\" button, dropdown present with a Korean accessible label",
    "pass": true,
    "detail": "{\"btn\":\"6+글자\",\"label\":\"정확한 글자 수 (6–42)\",\"has\":true}"
+=======
+   "name": "Korean UI: \"6글자 이상\" button, dropdown present with a Korean accessible label",
+   "pass": true,
+   "detail": "{\"btn\":\"6글자 이상\",\"label\":\"정확한 글자 수 (6–42)\",\"has\":true}"
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "iphone",
@@ -856,9 +872,15 @@
   },
   {
    "prof": "iphone-land",
+<<<<<<< HEAD
    "name": "Korean UI: \"6+글자\" button, dropdown present with a Korean accessible label",
    "pass": true,
    "detail": "{\"btn\":\"6+글자\",\"label\":\"정확한 글자 수 (6–42)\",\"has\":true}"
+=======
+   "name": "Korean UI: \"6글자 이상\" button, dropdown present with a Korean accessible label",
+   "pass": true,
+   "detail": "{\"btn\":\"6글자 이상\",\"label\":\"정확한 글자 수 (6–42)\",\"has\":true}"
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "iphone-land",

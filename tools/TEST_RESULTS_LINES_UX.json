@@ -1,0 +1,584 @@
+{
+ "run": "2026-12-04T14:30:17.618Z",
+ "total": 96,
+ "pass": 96,
+ "fail": 0,
+ "results": [
+  {
+   "prof": "desktop",
+   "name": "English mode: count selector = Korean character count / English letter count",
+   "pass": true,
+   "detail": "[\"Korean character count\",\"English letter count\"]"
+  },
+  {
+   "prof": "desktop",
+   "name": "English mode: sort options exactly as specified",
+   "pass": true,
+   "detail": "[\"Sort: route order (connected)\",\"Sort: A → Z (English)\",\"Sort: 가나다 (Korean)\"]"
+  },
+  {
+   "prof": "desktop",
+   "name": "English mode: \"Transfers only\" and length buttons All / 2…5 letters / 6+ letters",
+   "pass": true,
+   "detail": "{\"tr\":\"Transfers only\",\"lens\":[\"All\",\"2 letters\",\"3 letters\",\"4 letters\",\"5 letters\",\"6+ letters\"]}"
+  },
+  {
+   "prof": "desktop",
+   "name": "English mode: heading and placeholder contain no Korean text",
+   "pass": true,
+   "detail": "🔠 Character-length filter | Filter by station or line name…"
+  },
+  {
+   "prof": "desktop",
+   "name": "English mode: only the 가나다 sort option (by design) contains Hangul in the filter card",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "한 mode: count selector = 한글 글자수 / 영문 글자수 (immediately, no reload)",
+   "pass": true,
+   "detail": "[\"한글 글자수\",\"영문 글자수\"]"
+  },
+  {
+   "prof": "desktop",
+   "name": "한 mode: sort options 정렬: 노선 순서 / 정렬: A → Z (영문) / 정렬: 가나다",
+   "pass": true,
+   "detail": "[\"정렬: 노선 순서\",\"정렬: A → Z (영문)\",\"정렬: 가나다\"]"
+  },
+  {
+   "prof": "desktop",
+   "name": "한 mode: 환승역만 and 전체 / 2글자…5글자 / 6글자 이상",
+   "pass": true,
+   "detail": "{\"tr\":\"환승역만\",\"lens\":[\"전체\",\"2글자\",\"3글자\",\"4글자\",\"5글자\",\"6글자 이상\"]}"
+  },
+  {
+   "prof": "desktop",
+   "name": "한 mode: heading, accessible names and placeholder are Korean; no English UI words left in the filter card",
+   "pass": true,
+   "detail": "{\"head\":\"🔠 글자 수 필터\",\"aria\":[\"글자수 기준 언어\",\"정렬 방식\"]}"
+  },
+  {
+   "prof": "desktop",
+   "name": "4 consecutive toggles: every control re-localized each time; selections (count language, sort, transfers-only, 6+ and its dropdown) preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "\"🌐 All Lines · 654 stations\" is the first tile, before Line 1, plus the 24 line tiles",
+   "pass": true,
+   "detail": "{\"n\":25,\"first\":\"*\",\"text\":\"🌐 All Lines 654 stations\",\"second\":\"1\",\"same\":true,\"h\":[55,55],\"w\":[179,179]}"
+  },
+  {
+   "prof": "desktop",
+   "name": "All Lines tile uses the same card style as the line tiles",
+   "pass": true,
+   "detail": "{\"same\":true,\"h\":[55,55],\"w\":[179,179]}"
+  },
+  {
+   "prof": "desktop",
+   "name": "banner reads \"All Lines · 654 stations\"; the tile is highlighted",
+   "pass": true,
+   "detail": "🌐 All Lines · 654 stations"
+  },
+  {
+   "prof": "desktop",
+   "name": "all 654 stations listed, none twice; count label 654 stations",
+   "pass": true,
+   "detail": "{\"ban\":\"🌐 All Lines · 654 stations\",\"n\":654,\"uniq\":654,\"fc\":\"654 stations\",\"on\":\"*\",\"sorted\":true,\"hubRows\":120,\"flat\":true}"
+  },
+  {
+   "prof": "desktop",
+   "name": "transfer stations appear exactly once each (120 hubs, 120 hub rows)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "route order in All Lines = network order (stations ascending, one list, flat style)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "강남 (Line 2 + Shinbundang) is listed once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "All Lines + Korean count: every exact length 2…9 shows exactly the expected stations, count label accurate, row labels = selected length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "All Lines + English count: every exact length 2…42 shows exactly the expected stations, count label accurate, row labels = selected length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "6+ dropdown is present in All Lines mode with the full range",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "transfer-only works in All Lines (3-letter Korean names: 22 of 122)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "search (\"park\") works in All Lines: 17 stations, every one matches",
+   "pass": true,
+   "detail": "{\"sr\":{\"n\":17,\"fc\":17,\"ok\":true},\"wantPark\":17}"
+  },
+  {
+   "prof": "desktop",
+   "name": "sorting \"en\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "sorting \"ko\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "sorting \"o\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "All Lines + Korean 2-letter filter finds 총신대입구 by its Line 7 name 이수 and shows it",
+   "pass": true,
+   "detail": "{\"t\":\"Isu(Chongshin Univ.) 이수(총신대입구) 2 Line 4Line 7\",\"n\":2}"
+  },
+  {
+   "prof": "desktop",
+   "name": "All Lines + English 3-letter filter finds the same station by \"Isu\"",
+   "pass": true,
+   "detail": "Isu(Chongshin Univ.) 이수(총신대입구) 3 Line 4Line 7"
+  },
+  {
+   "prof": "desktop",
+   "name": "toggling EN → 한 while All Lines is active keeps it selected and re-renders tile + banner",
+   "pass": true,
+   "detail": "{\"e\":{\"ban\":\"🌐 All Lines · 654 stations\",\"tile\":\"🌐 All Lines 654 stations\",\"on\":\"*\"},\"k\":{\"ban\":\"🌐 전체 노선 · 역 654개\",\"tile\":\"🌐 전체 노선 역 654개\",\"on\":\"*\",\"n\":654}}"
+  },
+  {
+   "prof": "desktop",
+   "name": "Line 2 after All Lines: banner/line selection restored, branch sections kept (trunk + 2 branches, junction stations listed in both), distinct count 51",
+   "pass": true,
+   "detail": "{\"ban\":\"Line 2 2호선 51 stops\",\"rows\":53,\"uniq\":51,\"fc\":51,\"hdrs\":3,\"on\":\"2\",\"flat\":false}"
+  },
+  {
+   "prof": "desktop",
+   "name": "Line 7 keeps its line-specific name 이수(총신대입구)",
+   "pass": true,
+   "detail": "[\"Isu(Chongshin Univ.) 이수(총신대입구) 2 Line 4Line 7\"]"
+  },
+  {
+   "prof": "desktop",
+   "name": "desktop layout: grid inside the viewport, no horizontal overflow",
+   "pass": true,
+   "detail": "{\"sw\":1366,\"w\":1366,\"gridRight\":943,\"firstH\":55}"
+  },
+  {
+   "prof": "desktop",
+   "name": "no page errors / console errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "English mode: count selector = Korean character count / English letter count",
+   "pass": true,
+   "detail": "[\"Korean character count\",\"English letter count\"]"
+  },
+  {
+   "prof": "iphone",
+   "name": "English mode: sort options exactly as specified",
+   "pass": true,
+   "detail": "[\"Sort: route order (connected)\",\"Sort: A → Z (English)\",\"Sort: 가나다 (Korean)\"]"
+  },
+  {
+   "prof": "iphone",
+   "name": "English mode: \"Transfers only\" and length buttons All / 2…5 letters / 6+ letters",
+   "pass": true,
+   "detail": "{\"tr\":\"Transfers only\",\"lens\":[\"All\",\"2 letters\",\"3 letters\",\"4 letters\",\"5 letters\",\"6+ letters\"]}"
+  },
+  {
+   "prof": "iphone",
+   "name": "English mode: heading and placeholder contain no Korean text",
+   "pass": true,
+   "detail": "🔠 Character-length filter | Filter by station or line name…"
+  },
+  {
+   "prof": "iphone",
+   "name": "English mode: only the 가나다 sort option (by design) contains Hangul in the filter card",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "한 mode: count selector = 한글 글자수 / 영문 글자수 (immediately, no reload)",
+   "pass": true,
+   "detail": "[\"한글 글자수\",\"영문 글자수\"]"
+  },
+  {
+   "prof": "iphone",
+   "name": "한 mode: sort options 정렬: 노선 순서 / 정렬: A → Z (영문) / 정렬: 가나다",
+   "pass": true,
+   "detail": "[\"정렬: 노선 순서\",\"정렬: A → Z (영문)\",\"정렬: 가나다\"]"
+  },
+  {
+   "prof": "iphone",
+   "name": "한 mode: 환승역만 and 전체 / 2글자…5글자 / 6글자 이상",
+   "pass": true,
+   "detail": "{\"tr\":\"환승역만\",\"lens\":[\"전체\",\"2글자\",\"3글자\",\"4글자\",\"5글자\",\"6글자 이상\"]}"
+  },
+  {
+   "prof": "iphone",
+   "name": "한 mode: heading, accessible names and placeholder are Korean; no English UI words left in the filter card",
+   "pass": true,
+   "detail": "{\"head\":\"🔠 글자 수 필터\",\"aria\":[\"글자수 기준 언어\",\"정렬 방식\"]}"
+  },
+  {
+   "prof": "iphone",
+   "name": "4 consecutive toggles: every control re-localized each time; selections (count language, sort, transfers-only, 6+ and its dropdown) preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "\"🌐 All Lines · 654 stations\" is the first tile, before Line 1, plus the 24 line tiles",
+   "pass": true,
+   "detail": "{\"n\":25,\"first\":\"*\",\"text\":\"🌐 All Lines 654 stations\",\"second\":\"1\",\"same\":true,\"h\":[55,55],\"w\":[178,178]}"
+  },
+  {
+   "prof": "iphone",
+   "name": "All Lines tile uses the same card style as the line tiles",
+   "pass": true,
+   "detail": "{\"same\":true,\"h\":[55,55],\"w\":[178,178]}"
+  },
+  {
+   "prof": "iphone",
+   "name": "banner reads \"All Lines · 654 stations\"; the tile is highlighted",
+   "pass": true,
+   "detail": "🌐 All Lines · 654 stations"
+  },
+  {
+   "prof": "iphone",
+   "name": "all 654 stations listed, none twice; count label 654 stations",
+   "pass": true,
+   "detail": "{\"ban\":\"🌐 All Lines · 654 stations\",\"n\":654,\"uniq\":654,\"fc\":\"654 stations\",\"on\":\"*\",\"sorted\":true,\"hubRows\":120,\"flat\":true}"
+  },
+  {
+   "prof": "iphone",
+   "name": "transfer stations appear exactly once each (120 hubs, 120 hub rows)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "route order in All Lines = network order (stations ascending, one list, flat style)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "강남 (Line 2 + Shinbundang) is listed once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "All Lines + Korean count: every exact length 2…9 shows exactly the expected stations, count label accurate, row labels = selected length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "All Lines + English count: every exact length 2…42 shows exactly the expected stations, count label accurate, row labels = selected length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "6+ dropdown is present in All Lines mode with the full range",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "transfer-only works in All Lines (3-letter Korean names: 22 of 122)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "search (\"park\") works in All Lines: 17 stations, every one matches",
+   "pass": true,
+   "detail": "{\"sr\":{\"n\":17,\"fc\":17,\"ok\":true},\"wantPark\":17}"
+  },
+  {
+   "prof": "iphone",
+   "name": "sorting \"en\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "sorting \"ko\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "sorting \"o\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "All Lines + Korean 2-letter filter finds 총신대입구 by its Line 7 name 이수 and shows it",
+   "pass": true,
+   "detail": "{\"t\":\"Isu(Chongshin Univ.) 이수(총신대입구) 2 Line 4Line 7\",\"n\":2}"
+  },
+  {
+   "prof": "iphone",
+   "name": "All Lines + English 3-letter filter finds the same station by \"Isu\"",
+   "pass": true,
+   "detail": "Isu(Chongshin Univ.) 이수(총신대입구) 3 Line 4Line 7"
+  },
+  {
+   "prof": "iphone",
+   "name": "toggling EN → 한 while All Lines is active keeps it selected and re-renders tile + banner",
+   "pass": true,
+   "detail": "{\"e\":{\"ban\":\"🌐 All Lines · 654 stations\",\"tile\":\"🌐 All Lines 654 stations\",\"on\":\"*\"},\"k\":{\"ban\":\"🌐 전체 노선 · 역 654개\",\"tile\":\"🌐 전체 노선 역 654개\",\"on\":\"*\",\"n\":654}}"
+  },
+  {
+   "prof": "iphone",
+   "name": "Line 2 after All Lines: banner/line selection restored, branch sections kept (trunk + 2 branches, junction stations listed in both), distinct count 51",
+   "pass": true,
+   "detail": "{\"ban\":\"Line 2 2호선 51 stops\",\"rows\":53,\"uniq\":51,\"fc\":51,\"hdrs\":3,\"on\":\"2\",\"flat\":false}"
+  },
+  {
+   "prof": "iphone",
+   "name": "Line 7 keeps its line-specific name 이수(총신대입구)",
+   "pass": true,
+   "detail": "[\"Isu(Chongshin Univ.) 이수(총신대입구) 2 Line 4Line 7\"]"
+  },
+  {
+   "prof": "iphone",
+   "name": "mobile layout: grid inside the viewport, no horizontal overflow, touch-sized tile",
+   "pass": true,
+   "detail": "{\"sw\":390,\"w\":390,\"gridRight\":376,\"firstH\":55}"
+  },
+  {
+   "prof": "iphone",
+   "name": "no page errors / console errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "English mode: count selector = Korean character count / English letter count",
+   "pass": true,
+   "detail": "[\"Korean character count\",\"English letter count\"]"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "English mode: sort options exactly as specified",
+   "pass": true,
+   "detail": "[\"Sort: route order (connected)\",\"Sort: A → Z (English)\",\"Sort: 가나다 (Korean)\"]"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "English mode: \"Transfers only\" and length buttons All / 2…5 letters / 6+ letters",
+   "pass": true,
+   "detail": "{\"tr\":\"Transfers only\",\"lens\":[\"All\",\"2 letters\",\"3 letters\",\"4 letters\",\"5 letters\",\"6+ letters\"]}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "English mode: heading and placeholder contain no Korean text",
+   "pass": true,
+   "detail": "🔠 Character-length filter | Filter by station or line name…"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "English mode: only the 가나다 sort option (by design) contains Hangul in the filter card",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "한 mode: count selector = 한글 글자수 / 영문 글자수 (immediately, no reload)",
+   "pass": true,
+   "detail": "[\"한글 글자수\",\"영문 글자수\"]"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "한 mode: sort options 정렬: 노선 순서 / 정렬: A → Z (영문) / 정렬: 가나다",
+   "pass": true,
+   "detail": "[\"정렬: 노선 순서\",\"정렬: A → Z (영문)\",\"정렬: 가나다\"]"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "한 mode: 환승역만 and 전체 / 2글자…5글자 / 6글자 이상",
+   "pass": true,
+   "detail": "{\"tr\":\"환승역만\",\"lens\":[\"전체\",\"2글자\",\"3글자\",\"4글자\",\"5글자\",\"6글자 이상\"]}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "한 mode: heading, accessible names and placeholder are Korean; no English UI words left in the filter card",
+   "pass": true,
+   "detail": "{\"head\":\"🔠 글자 수 필터\",\"aria\":[\"글자수 기준 언어\",\"정렬 방식\"]}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "4 consecutive toggles: every control re-localized each time; selections (count language, sort, transfers-only, 6+ and its dropdown) preserved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "\"🌐 All Lines · 654 stations\" is the first tile, before Line 1, plus the 24 line tiles",
+   "pass": true,
+   "detail": "{\"n\":25,\"first\":\"*\",\"text\":\"🌐 All Lines 654 stations\",\"second\":\"1\",\"same\":true,\"h\":[55,55],\"w\":[176,176]}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "All Lines tile uses the same card style as the line tiles",
+   "pass": true,
+   "detail": "{\"same\":true,\"h\":[55,55],\"w\":[176,176]}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "banner reads \"All Lines · 654 stations\"; the tile is highlighted",
+   "pass": true,
+   "detail": "🌐 All Lines · 654 stations"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "all 654 stations listed, none twice; count label 654 stations",
+   "pass": true,
+   "detail": "{\"ban\":\"🌐 All Lines · 654 stations\",\"n\":654,\"uniq\":654,\"fc\":\"654 stations\",\"on\":\"*\",\"sorted\":true,\"hubRows\":120,\"flat\":true}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "transfer stations appear exactly once each (120 hubs, 120 hub rows)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "route order in All Lines = network order (stations ascending, one list, flat style)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "강남 (Line 2 + Shinbundang) is listed once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "All Lines + Korean count: every exact length 2…9 shows exactly the expected stations, count label accurate, row labels = selected length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "All Lines + English count: every exact length 2…42 shows exactly the expected stations, count label accurate, row labels = selected length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "6+ dropdown is present in All Lines mode with the full range",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "transfer-only works in All Lines (3-letter Korean names: 22 of 122)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "search (\"park\") works in All Lines: 17 stations, every one matches",
+   "pass": true,
+   "detail": "{\"sr\":{\"n\":17,\"fc\":17,\"ok\":true},\"wantPark\":17}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "sorting \"en\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "sorting \"ko\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "sorting \"o\" works in All Lines (654 stations, correct order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "All Lines + Korean 2-letter filter finds 총신대입구 by its Line 7 name 이수 and shows it",
+   "pass": true,
+   "detail": "{\"t\":\"Isu(Chongshin Univ.) 이수(총신대입구) 2 Line 4Line 7\",\"n\":2}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "All Lines + English 3-letter filter finds the same station by \"Isu\"",
+   "pass": true,
+   "detail": "Isu(Chongshin Univ.) 이수(총신대입구) 3 Line 4Line 7"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "toggling EN → 한 while All Lines is active keeps it selected and re-renders tile + banner",
+   "pass": true,
+   "detail": "{\"e\":{\"ban\":\"🌐 All Lines · 654 stations\",\"tile\":\"🌐 All Lines 654 stations\",\"on\":\"*\"},\"k\":{\"ban\":\"🌐 전체 노선 · 역 654개\",\"tile\":\"🌐 전체 노선 역 654개\",\"on\":\"*\",\"n\":654}}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "Line 2 after All Lines: banner/line selection restored, branch sections kept (trunk + 2 branches, junction stations listed in both), distinct count 51",
+   "pass": true,
+   "detail": "{\"ban\":\"Line 2 2호선 51 stops\",\"rows\":53,\"uniq\":51,\"fc\":51,\"hdrs\":3,\"on\":\"2\",\"flat\":false}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "Line 7 keeps its line-specific name 이수(총신대입구)",
+   "pass": true,
+   "detail": "[\"Isu(Chongshin Univ.) 이수(총신대입구) 2 Line 4Line 7\"]"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "mobile layout: grid inside the viewport, no horizontal overflow, touch-sized tile",
+   "pass": true,
+   "detail": "{\"sw\":750,\"w\":750,\"gridRight\":736,\"firstH\":55}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "no page errors / console errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

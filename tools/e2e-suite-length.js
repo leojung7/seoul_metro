@@ -105,7 +105,11 @@ async function run(prof){
   await safe('ui',async()=>{
     await p.evaluate(()=>{if(S.lang!=='ko')document.querySelector('#lg').click()});await wait(250);
     const ko=await p.evaluate(()=>({btn:document.querySelector('#lens [data-len="6+"]').textContent,label:document.querySelector('#len-sel').getAttribute('aria-label'),has:!!document.querySelector('#len-sel')}));
+<<<<<<< HEAD
     ok('Korean UI: "6+글자" button, dropdown present with a Korean accessible label',ko.has&&/6\+/.test(ko.btn)&&/글자/.test(ko.label),JSON.stringify(ko));
+=======
+    ok('Korean UI: "6글자 이상" button, dropdown present with a Korean accessible label',ko.has&&/6글자 이상/.test(ko.btn)&&/글자/.test(ko.label),JSON.stringify(ko));
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
     await p.evaluate(()=>{if(S.lang!=='en')document.querySelector('#lg').click()});await wait(250);
     const box=await p.evaluate(()=>{const s=document.querySelector('#len-sel'),r=s.getBoundingClientRect(),l=document.querySelector('#lens').getBoundingClientRect();return {l:Math.round(r.left),r:Math.round(r.right),w:innerWidth,lensRight:Math.round(l.right),h:Math.round(r.height),sw:document.documentElement.scrollWidth}});
     ok(`${mobile?'mobile':'desktop'} layout: dropdown inside the viewport, no horizontal overflow, touch-sized`,box.l>=0&&box.r<=box.w&&box.sw<=box.w+1&&(!mobile||box.h>=40),JSON.stringify(box));

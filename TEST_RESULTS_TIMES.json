@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
  "run": "2026-11-27T20:02:46.512Z",
+=======
+ "run": "2026-12-02T21:30:29.701Z",
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
  "total": 183,
  "pass": 183,
  "fail": 0,
@@ -176,7 +180,11 @@
    "prof": "desktop",
    "name": "route search stays fast (worst case of the sample)",
    "pass": true,
+<<<<<<< HEAD
    "detail": "33 ms"
+=======
+   "detail": "30 ms"
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "desktop",
@@ -512,7 +520,11 @@
    "prof": "iphone",
    "name": "route search stays fast (worst case of the sample)",
    "pass": true,
+<<<<<<< HEAD
    "detail": "53 ms"
+=======
+   "detail": "29 ms"
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "iphone",
@@ -848,7 +860,11 @@
    "prof": "iphone-land",
    "name": "route search stays fast (worst case of the sample)",
    "pass": true,
+<<<<<<< HEAD
    "detail": "30 ms"
+=======
+   "detail": "51 ms"
+>>>>>>> 5f2e0a1 (Add reconciliation data and official reference integration)
   },
   {
    "prof": "iphone-land",
