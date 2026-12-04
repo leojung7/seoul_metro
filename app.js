@@ -1233,6 +1233,7 @@ const nameVariants = s => {
   for (const n of allDisplayNames(s)) if (!out.some(v => v.ko === n.ko && v.en === n.en)) out.push({ ko: n.ko, en: n.en, g: n.g });
   return out;
 };
+const ALL_LINES_PREFERRED_VARIANTS = { "총신대입구": "7" };
 const variantLen = v => (S.lines.cl === "ko" ? countLen(v.ko, "ko") : countLen(v.en, "en"));
 // g = the line being browsed (line-specific names/colour); in All Lines g is null and v is the chosen name variant.
 const lineRow = (s, g, cls = "", v = null) => {
@@ -1295,7 +1296,14 @@ function drawLines() {
   const m = S.lines.len, lenOk = L => (m === "6+" ? L === S.lines.lenN : (m === "all" || L === +m));   // "6+" = exactly the length picked in the dropdown (6 … longest name)
   const matchFn = s => {
     if (S.lines.tr && !hub(s)) return false;
-    if (A) { const v = nameVariants(s).find(x => lenOk(variantLen(x))); if (!v) return false; chosen.set(s.i, v); }
+    if (A) {
+      const variants = nameVariants(s);
+      const preferredLine = m === "all" && S.lines.cl === "en" ? ALL_LINES_PREFERRED_VARIANTS[s.ko] : null;
+      const preferred = preferredLine && variants.find(x => x.g === preferredLine);
+      const v = preferred || variants.find(x => lenOk(variantLen(x)));
+      if (!v) return false;
+      chosen.set(s.i, v);
+    }
     else if (!lenOk(cl(s, g))) return false;
     return !q || s.ko.includes(q) || s.en.toLowerCase().includes(q) || allDisplayNames(s).some(n => n.ko.includes(q) || n.en.toLowerCase().includes(q)) || s.ln.some(k => D.L[k].k.toLowerCase().includes(q) || D.L[k].e.toLowerCase().includes(q));
   };
