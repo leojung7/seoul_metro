@@ -540,10 +540,29 @@ body.picking #route-sum { display: none !important; }
 .rt-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; }
 .rt-ridership { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: var(--el); font-size: 12px; }
 .rt-ridership b { color: var(--ac); }
+.rt-ridership-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 5px 10px; margin-top: 5px; }
+.rt-ridership-stats span, .rd-ridership-grid span { display: flex; flex-direction: column; min-width: 0; }
+.rt-ridership-stats b { overflow-wrap: anywhere; }
+.rt-frequency { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: var(--el); font-size: 12px; }
+.rt-frequency > b { display: block; }
+.rt-frequency-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 5px 10px; margin-top: 5px; }
+.rt-frequency-grid span { display: flex; flex-direction: column; min-width: 0; }
+.rt-frequency-grid span > b { color: var(--ac); }
+.rt-frequency-major { margin-top: 4px; overflow-wrap: anywhere; }
+.rt-frequency .mu { display: block; margin-top: 3px; }
+.route-ridership-chart { margin-top: 8px; }
+.route-ridership-chart > b { display: block; margin-bottom: 2px; font-size: 12px; }
+.route-ridership-chart svg { display: block; width: 100%; height: auto; max-height: 180px; }
+.route-chart-label, .route-chart-value { fill: var(--tx); font-size: 10px; }
+.route-chart-value { fill: var(--mu); }
+.route-bar { fill: var(--ac); }
 .rt-diff { margin-top: 4px; font-size: 13px; color: var(--mu); }
 .rt-basis { margin-top: 2px; font-size: 12px; }
 .route-detail { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--ac); border-radius: 12px; background: var(--pn); }
 .rd-head { font-size: 15px; margin-bottom: 8px; }
+.rd-ridership { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: var(--el); }
+.rd-ridership-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 6px 10px; margin-top: 4px; font-size: 12px; }
+.rd-ridership-grid b { color: var(--ac); }
 .rd-legs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .rd-leg { padding: 8px 10px; border-left: 4px solid var(--bd); border-radius: 6px; background: color-mix(in srgb, var(--bd) 18%, transparent); }
 .rd-xfer { border-left-color: #f59e0b; }
@@ -560,6 +579,20 @@ body.picking #route-sum { display: none !important; }
 .rd-stats, .rd-distance { display: block; color: var(--mu); font-size: 11px; }
 .rd-distance { color: var(--ac); }
 .line-ridership { color: var(--mu); font-size: 11px; }
+.line-interval { display: block; margin-top: 3px; color: var(--mu); font-size: 11px; overflow-wrap: anywhere; }
+.line-interval > b { color: var(--tx); }
+.train-interval { margin: 10px 0; }
+.train-interval > b { display: block; margin-bottom: 6px; }
+.interval-day-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
+.interval-day-button { padding: 4px 7px; font-size: 11px; }
+.interval-day-button[aria-pressed="true"] { border-color: var(--ac); color: var(--ac); }
+.interval-line { padding: 5px 0; border-top: 1px solid var(--bd); }
+.interval-line-heading { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+.interval-row { display: grid; grid-template-columns: minmax(108px,.8fr) minmax(0,1.5fr); gap: 8px; padding: 2px 0; font-size: 12px; }
+.interval-period small { display: block; color: var(--mu); font-size: 10px; }
+.interval-values { display: flex; flex-wrap: wrap; gap: 2px 8px; overflow-wrap: anywhere; }
+.interval-values .mu { margin: 0; }
+.interval-source { margin-top: 7px; }
 .line-distance { margin: -2px 0 2px 54px; padding: 2px 8px; border-left: 2px solid var(--ac); color: var(--ac); font-size: 11px; }
 .line-distance span { color: var(--mu); }
 .station-usage { margin: 10px 0; }
@@ -568,6 +601,11 @@ body.picking #route-sum { display: none !important; }
 .usage-grid > div { display: flex; flex-direction: column; min-width: 0; }
 .usage-grid > div > b { font-size: 13px; }
 .station-usage > .mu { display: block; margin-top: 6px; }
+.hourly-unavailable { margin-top: 6px; }
+.hourly-ridership-svg { display: block; width: 100%; height: auto; max-height: 145px; margin-top: 6px; }
+.hour-bar { fill: var(--ac); }
+.hour-label { fill: var(--mu); font-size: 8px; text-anchor: middle; }
+.chart-axis { stroke: var(--bd); stroke-width: 1; }
 .rd-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .rd-links .lk { padding: 8px 12px; }
 @media (max-width: 900px) {
@@ -575,6 +613,9 @@ body.picking #route-sum { display: none !important; }
   .rd-st-leg { flex-direction: column; gap: 4px; }
   .rd-st-leg ol { columns: 1; }
   .rd-min { font-size: 16px; }
+}
+@media (max-width: 430px) {
+  .interval-row { grid-template-columns: 1fr; gap: 1px; }
 }
 /* Character-length filter: exact-length dropdown that appears beside the "6+" button */
 #lens { align-items: center; }

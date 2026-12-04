@@ -4,6 +4,7 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const RIDERSHIP = window.RIDERSHIP;
+const TRAIN_INTERVALS = window.TRAIN_INTERVALS;
 
 const hub = s => s.ln.length > 1;
 const LC = g => D.L[g].c;
@@ -31,7 +32,8 @@ const S = {
   hubs: 0,
   pickTarget: null, // 'ra' | 'rb' when picking on map
   lines: { g: "1", all: 0, len: "all", lenN: 6, q: "", tr: 0, cl: "ko", so: "o" },
-  day: "wd"
+  day: "wd",
+  intervalDay: "DAY"
 };
 
 // ---------------------------------------------------------------------------
@@ -46,8 +48,16 @@ const t = (k, v) => {
 };
 const LN = g => (S.lang === "ko" ? D.L[g].k : D.L[g].e);          // line label in the current language
 const ridershipFor = s => RIDERSHIP.stations[String(s.i)] || null;
-const formatRiders = n => Math.round(n).toLocaleString(S.lang === "ko" ? "ko-KR" : "en-US");
+const formatRiders = n => n > 0 && n < 1
+  ? "<1"
+  : Math.round(n).toLocaleString(S.lang === "ko" ? "ko-KR" : "en-US");
 const ridersPerDay = d => `${formatRiders(d.dailyRidership)} ${t("riders/day")}`;
+const hasHourlyRidership = d => !!d && Array.isArray(d.hourly) && d.hourly.length === 24
+  && d.hourly.every(h => Number.isFinite(h.total) && h.total >= 0);
+const formatHourRange = hour => String(hour || "").replace("-", "–");
+const hasPartialCoverage = d => Number.isFinite(d.coverageDays)
+  && Number.isFinite(RIDERSHIP.meta.periodDays)
+  && d.coverageDays < RIDERSHIP.meta.periodDays;
 function ridershipCategory(d) {
   if (!d || d.rank == null) return null;
   const n = RIDERSHIP.meta.rankedStations;
@@ -64,20 +74,36 @@ const ridershipPeriod = () => {
   const [year, month] = RIDERSHIP.meta.sourceMonth.split("-").map(Number);
   return S.lang === "ko" ? `${year}년 ${month}월` : new Date(year, month - 1).toLocaleString("en-US", { month: "short", year: "numeric" });
 };
+function stationHourlyChartHTML(d) {
+  if (!hasHourlyRidership(d)) return `<div class="mu hourly-unavailable">${t("Hourly ridership data unavailable")}</div>`;
+  const max = Math.max(...d.hourly.map(h => h.total));
+  const baseline = 94, maxHeight = 66, step = 14, barWidth = 9;
+  const bars = d.hourly.map((h, index) => {
+    const height = max ? h.total / max * maxHeight : 0;
+    const x = 10 + index * step, y = baseline - height;
+    const title = `${formatHourRange(h.hour)} · ${t("Monthly riders")}: ${formatRiders(h.total)}`;
+    return `<g><title>${esc(title)}</title><rect class="hour-bar" data-hour="${esc(h.hour)}" data-value="${h.total}" x="${x}" y="${y.toFixed(2)}" width="${barWidth}" height="${height.toFixed(2)}" rx="2"></rect>${index % 2 === 0 ? `<text class="hour-label" x="${x + barWidth / 2}" y="112">${esc(h.hour.slice(0, 2))}</text>` : ""}</g>`;
+  }).join("");
+  return `<svg class="hourly-ridership-svg" viewBox="0 0 360 124" role="img" aria-label="${esc(t("Official hourly ridership chart"))}"><title>${esc(t("Official hourly ridership chart"))}</title><line class="chart-axis" x1="6" y1="${baseline}" x2="352" y2="${baseline}"></line>${bars}</svg>`;
+}
 function stationUsageHTML(s) {
   const d = ridershipFor(s);
   const period = ridershipPeriod();
-  if (!d) return `<section class="card station-usage"><b>📊 ${t("Station Usage")}</b><div class="mu">${t("No official ridership data is available for this station.")}</div><div class="mu">${t("Official monthly source: {month}", { month: period })}</div></section>`;
+  if (!d) return `<section class="card station-usage"><b>📊 ${t("Station Usage")}</b><div class="mu">${t("No official ridership data is available for this station.")}</div><div class="mu hourly-unavailable">${t("Hourly ridership data unavailable")}</div><div class="mu">${t("Official monthly source: {month}", { month: period })}</div></section>`;
   const rank = d.rank == null ? t("Not ranked") : `#${d.rank}`;
   const category = ridershipCategory(d);
-  const coverage = d.coverageDays < RIDERSHIP.meta.periodDays
+  const coverage = hasPartialCoverage(d)
     ? `<div class="mu">${t("Coverage: {days} of {total} days", { days: d.coverageDays, total: RIDERSHIP.meta.periodDays })}</div>`
     : "";
+  const peak = hasHourlyRidership(d)
+    ? `<div><span class="mu">${t("Peak Hour")}</span><b>${esc(formatHourRange(d.peakHour))}</b></div><div><span class="mu">${t("Peak Riders")}</span><b>${formatRiders(d.peakHourRidership)} ${t("riders/day")}</b></div>`
+    : "";
   return `<section class="card station-usage"><b>📊 ${t("Station Usage")}</b><div class="usage-grid">
-    <div><span class="mu">${t("Average Daily Boardings + Alightings")}</span><b>${ridersPerDay(d)}</b></div>
+    <div><span class="mu">${t("Average Daily Riders")}</span><b>${ridersPerDay(d)}</b></div>
     <div><span class="mu">${t("Network Rank")}</span><b>${rank}</b></div>
     <div><span class="mu">${t("Category")}</span><b>${category || t("Not ranked")}</b></div>
-  </div>${coverage}<div class="mu">${t("Official monthly source: {month}", { month: period })}</div></section>`;
+    ${peak}
+  </div>${coverage}${stationHourlyChartHTML(d)}<div class="mu">${t("Official monthly source: {month}", { month: period })}</div></section>`;
 }
 // "Isu (이수)" in English mode, "이수" in Korean mode. Names that already contain brackets use " · " instead.
 const bi = (en, ko) => (S.lang === "ko" ? ko : (en === ko ? en : (/[()]/.test(en + ko) ? `${en} · ${ko}` : `${en} (${ko})`)));
@@ -347,15 +373,54 @@ const SVG_MATCH_AUDIT = (() => {
 // Internal constant for the route search cost of an interchange walk. It is NOT shown to users.
 const WALK = () => 4;
 
-// "Typical interval (not real-time)": a general guide for metro Lines 2-8 only. Other lines vary too much
-// by train type and time of day to state a number honestly, so they say so instead.
-const TYPICAL_INTERVAL = { peak: "3–5", off: "6–10" };
-const hasTypicalInterval = g => /^[2-8]$/.test(g); // Lines 1 and 9 mix express/regional services, so no single range is stated
+const INTERVAL_PERIODS = [
+  { id: "morning", label: "Morning Peak", range: "07:00–09:00" },
+  { id: "midday", label: "Midday", range: "10:00–16:00" },
+  { id: "evening", label: "Evening Peak", range: "17:00–19:00" },
+  { id: "late", label: "Late Evening", range: "20:00+" }
+];
+const INTERVAL_DIRECTIONS = ["UP", "DOWN", "IN", "OUT"];
+function intervalDayData(s, g, day) {
+  const stations = TRAIN_INTERVALS && TRAIN_INTERVALS.stations;
+  const station = stations && stations[String(s.i)];
+  const line = station && station[String(g)];
+  return line && line[day] ? line[day] : null;
+}
+function intervalText(record) {
+  return record && record.intervalCount > 0 && Number.isFinite(record.averageSeconds)
+    ? fmtMin((record.averageSeconds / 60).toFixed(1))
+    : t("Unavailable");
+}
+function intervalDirectionsHTML(dayData, period) {
+  if (!dayData) return `<span class="mu">${t("Unavailable in supplied timetable")}</span>`;
+  const directions = INTERVAL_DIRECTIONS.filter(direction => dayData[direction]);
+  if (!directions.length) return `<span class="mu">${t("Unavailable in supplied timetable")}</span>`;
+  return directions.map(direction =>
+    `<span><b>${esc(t(direction))}</b> ${esc(intervalText(dayData[direction][period]))}</span>`
+  ).join(" · ");
+}
 function intervalCard(s) {
-  const rows = s.ln.slice(0, 6).map(g => `<div style="display:flex;justify-content:space-between;gap:8px;margin:3px 0"><span>${lineBadge(g)}</span><span style="text-align:right">${hasTypicalInterval(g)
-    ? `${t("Peak")}: <b>${TYPICAL_INTERVAL.peak} ${t("min")}</b> · ${t("Off-peak")}: <b>${TYPICAL_INTERVAL.off} ${t("min")}</b>`
-    : `<span class="mu">${t("Varies by line, train type and time of day")}</span>`}</span></div>`).join("");
-  return `<div class="card"><b>🚇 ${t("Typical interval (not real-time)")}</b>${rows}<div class="mu">${t("General guide only. No live arrivals are shown; check the operator for current timetables.")}</div></div>`;
+  const day = S.intervalDay;
+  const days = [
+    ["DAY", "Weekday"],
+    ["SAT", "Saturday"],
+    ["END", "Sunday/Holiday"]
+  ];
+  const dayButtons = days.map(([code, label]) =>
+    `<button type="button" class="interval-day-button" data-interval-day="${code}" aria-pressed="${day === code}">${t(label)}</button>`
+  ).join("");
+  const rows = s.ln.map(g => {
+    const dayData = intervalDayData(s, g, day);
+    const periods = INTERVAL_PERIODS.map(period =>
+      `<div class="interval-row"><span class="interval-period">${t(period.label)} <small>${period.range}</small></span><span class="interval-values">${intervalDirectionsHTML(dayData, period.id)}</span></div>`
+    ).join("");
+    return `<section class="interval-line"><div class="interval-line-heading">${lineBadge(g)}</div>${periods}</section>`;
+  }).join("");
+  return `<section class="card train-interval"><b>🚇 ${t("Typical Train Interval")}</b>
+    <div class="interval-day-tabs" role="group" aria-label="${esc(t("Timetable day type"))}">${dayButtons}</div>
+    ${rows}
+    <div class="mu interval-source">${t("Source")}: ${t("Official timetable")} · ${t("Intervals are averages of consecutive scheduled departures in each direction.")}</div>
+  </section>`;
 }
 
 // ============================================================================
@@ -424,6 +489,12 @@ function infoHTML(s) {
 function wireInfo(s) {
   const $i = x => ib()?.querySelector(x) || null;
   const bind = (selector, handler) => { const el = $i(selector); if (el) el.onclick = handler; return el; };
+  ib().querySelectorAll("[data-interval-day]").forEach(button => {
+    button.onclick = () => {
+      S.intervalDay = button.dataset.intervalDay;
+      render(s);
+    };
+  });
   bind("#ifav", () => {
     const k = S.fav.indexOf(s.ko);
     k >= 0 ? S.fav.splice(k, 1) : S.fav.push(s.ko);
@@ -1167,9 +1238,29 @@ const variantLen = v => (S.lines.cl === "ko" ? countLen(v.ko, "ko") : countLen(v
 const lineRow = (s, g, cls = "", v = null) => {
   const n = v || dnames(s, g), len = v ? variantLen(v) : cl(s, g);
   const usage = ridershipFor(s);
-  const usageText = usage ? `${ridersPerDay(usage)}${usage.coverageDays < RIDERSHIP.meta.periodDays ? ` · ${t("Partial")}` : ""}` : t("No official ridership data");
-  return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g || s.ln[0])}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${len}${S.lang === "ko" ? "자" : ""}</span><br><span class="line-ridership">${esc(usageText)}</span><br>${bdg(s)}</div></div>`;
+  const usageText = usage
+    ? `${ridersPerDay(usage)}${hasPartialCoverage(usage) ? ` · ${t("Partial")}` : ""}`
+    : `${t("No official ridership data")} · ${t("Hourly ridership data unavailable")}`;
+  const peakText = usage && hasHourlyRidership(usage)
+    ? `${t("Peak")}: ${formatHourRange(usage.peakHour)}`
+    : usage ? t("Hourly ridership data unavailable") : "";
+  const intervals = lineIntervalHTML(s, g);
+  return `<div class="row ${cls}" data-i="${s.i}" role="button" tabindex="0"><div class="trk" style="--c:${LC(g || s.ln[0])}"><b class="${hub(s) ? "h" : ""}"></b></div><div style="flex:1;min-width:0">${nameHTML(n.ko, n.en)} <span class="mu">${len}${S.lang === "ko" ? "자" : ""}</span><br><span class="line-ridership">${esc(usageText)}${peakText ? `<br>${esc(peakText)}` : ""}</span>${intervals}<br>${bdg(s)}</div></div>`;
 };
+
+function lineIntervalHTML(s, g) {
+  const lines = g ? [g] : s.ln;
+  const items = lines.map(line => {
+    const dayData = intervalDayData(s, line, "DAY");
+    const lineLabel = g ? "" : `${esc(LN(line))}: `;
+    if (!dayData) return `${lineLabel}${esc(t("Unavailable in supplied timetable"))}`;
+    const values = INTERVAL_DIRECTIONS
+      .filter(direction => dayData[direction])
+      .map(direction => `${esc(t(direction))} ${esc(intervalText(dayData[direction].morning))}`);
+    return `${lineLabel}${values.length ? values.join(" / ") : esc(t("Unavailable in supplied timetable"))}`;
+  });
+  return `<span class="line-interval"><b>${t("Weekday AM")}</b>: ${items.join(" · ")}</span>`;
+}
 
 function drawLines() {
   const g = S.lines.g, A = !!S.lines.all;          // A = "All Lines" mode (g is then only the line to return to)
@@ -1419,6 +1510,115 @@ function routeTopStation(route) {
     .filter(s => s && ridershipFor(s) && ridershipFor(s).rank != null)
     .sort((a, b) => ridershipFor(a).rank - ridershipFor(b).rank || a.i - b.i)[0] || null;
 }
+function routeRidershipStations(route) {
+  return [...new Set(route.path)]
+    .map(i => ST[i])
+    .filter(s => s && ridershipFor(s))
+    .sort((a, b) => ridershipFor(b).dailyRidership - ridershipFor(a).dailyRidership || a.i - b.i);
+}
+function routeLinePairs(route) {
+  const pairs = new Map();
+  (route.hops || []).forEach(hop => {
+    if (!D.L[hop.g]) return;
+    if (ST[hop.a]) pairs.set(`${hop.a}|${hop.g}`, { station: ST[hop.a], line: hop.g });
+    if (ST[hop.b]) pairs.set(`${hop.b}|${hop.g}`, { station: ST[hop.b], line: hop.g });
+  });
+  if (!pairs.size && route.time && Array.isArray(route.time.legs)) {
+    route.time.legs.filter(leg => leg.type === "ride").forEach(leg => {
+      (leg.edges || []).forEach(edge => {
+        if (ST[edge.a]) pairs.set(`${edge.a}|${leg.g}`, { station: ST[edge.a], line: leg.g });
+        if (ST[edge.b]) pairs.set(`${edge.b}|${leg.g}`, { station: ST[edge.b], line: leg.g });
+      });
+    });
+  }
+  return [...pairs.values()];
+}
+function routeIntervalValues(route) {
+  return routeLinePairs(route).flatMap(({ station, line }) => {
+    const dayData = intervalDayData(station, line, "DAY");
+    if (!dayData) return [];
+    return INTERVAL_DIRECTIONS
+      .filter(direction => dayData[direction])
+      .map(direction => ({
+        station,
+        line,
+        direction,
+        record: dayData[direction].morning
+      }))
+      .filter(item => item.record && item.record.intervalCount > 0 && Number.isFinite(item.record.averageSeconds));
+  });
+}
+function routeStationIntervalSummary(route, station) {
+  const lines = [...new Set(routeLinePairs(route)
+    .filter(pair => pair.station.i === station.i)
+    .map(pair => pair.line))];
+  if (!lines.length) return t("Unavailable in supplied timetable");
+  return lines.map(line => {
+    const dayData = intervalDayData(station, line, "DAY");
+    if (!dayData) return `${LN(line)}: ${t("Unavailable in supplied timetable")}`;
+    const values = INTERVAL_DIRECTIONS
+      .filter(direction => dayData[direction])
+      .map(direction => `${t(direction)} ${intervalText(dayData[direction].morning)}`);
+    return `${LN(line)}: ${values.length ? values.join(" / ") : t("Unavailable in supplied timetable")}`;
+  }).join(" · ");
+}
+function routeFrequencyHTML(route) {
+  const values = routeIntervalValues(route).sort((a, b) => a.record.averageSeconds - b.record.averageSeconds);
+  const major = routeRidershipStations(route).slice(0, 3);
+  const best = values.length ? intervalText(values[0].record) : t("Unavailable in supplied timetable");
+  const worst = values.length ? intervalText(values[values.length - 1].record) : t("Unavailable in supplied timetable");
+  const stations = major.length
+    ? major.map(station => esc(snm(station, station.ln[0]))).join(" · ")
+    : t("No ridership data on this route.");
+  return `<div class="rt-frequency">
+    <b>🚇 ${t("Route Service Frequency")}</b>
+    <div class="rt-frequency-grid"><span>${t("Best Interval")}<b>${esc(best)}</b></span><span>${t("Worst Interval")}<b>${esc(worst)}</b></span></div>
+    <div class="rt-frequency-major"><b>${t("Major Stations")}:</b> ${stations}</div>
+    <div class="mu">${t("Among available official timetable values for weekday morning peak on this route.")}</div>
+  </div>`;
+}
+function routeRidershipChartHTML(route) {
+  const stations = routeRidershipStations(route).slice(0, 5);
+  if (!stations.length) return `<div class="mu hourly-unavailable">${t("Hourly ridership data unavailable")}</div>`;
+  const max = Math.max(...stations.map(s => ridershipFor(s).dailyRidership));
+  const labelWidth = 128, barStart = 136, barMax = 218, valueStart = 364, rowHeight = 23;
+  const rows = stations.map((station, index) => {
+    const data = ridershipFor(station), names = dnames(station, station.ln[0]);
+    const label = S.lang === "ko" ? names.ko : names.en;
+    const width = max > 0 ? data.dailyRidership / max * barMax : 0;
+    const y = 16 + index * rowHeight;
+    const title = `${snm(station, station.ln[0])} · ${ridersPerDay(data)}`;
+    return `<g><title>${esc(title)}</title><text class="route-chart-label" x="${labelWidth}" y="${y + 11}" text-anchor="end">${esc(label)}</text><rect class="route-bar" data-station="${station.i}" data-value="${data.dailyRidership}" x="${barStart}" y="${y}" width="${width.toFixed(2)}" height="13" rx="3"></rect><text class="route-chart-value" x="${valueStart}" y="${y + 11}">${formatRiders(data.dailyRidership)}</text></g>`;
+  }).join("");
+  return `<div class="route-ridership-chart"><b>${t("Route ridership by station")}</b><svg viewBox="0 0 460 ${stations.length * rowHeight + 4}" role="img" aria-label="${esc(t("Route ridership by station"))}"><title>${esc(t("Route ridership by station"))}</title>${rows}</svg></div>`;
+}
+function routeRidershipSummaryHTML(route) {
+  const top = routeTopStation(route);
+  if (!top) return `<div class="rt-ridership mu">📊 ${t("No fully ranked ridership station on this route.")}</div>`;
+  const data = ridershipFor(top), hourly = hasHourlyRidership(data);
+  const peakHour = hourly ? formatHourRange(data.peakHour) : t("Hourly ridership data unavailable");
+  const peakRiders = hourly ? `${formatRiders(data.peakHourRidership)} ${t("riders/day")}` : t("Hourly ridership data unavailable");
+  return `<div class="rt-ridership">
+    <div>📊 <span>${t("Highest Ridership Station")}</span> <b>${esc(snm(top, top.ln[0]))}</b> · #${data.rank}</div>
+    <div class="rt-ridership-stats"><span>${t("Peak Hour")}<b>${esc(peakHour)}</b></span><span>${t("Peak Riders")}<b>${esc(peakRiders)}</b></span><span>${t("Route Importance")}<b>${esc(ridershipCategory(data) || t("Not ranked"))}</b></span></div>
+  </div>`;
+}
+function routeRidershipDetailHTML(route) {
+  const top = routeTopStation(route);
+  if (!top) return `<div class="rd-ridership mu">${t("No fully ranked ridership station on this route.")}</div>`;
+  const data = ridershipFor(top), hourly = hasHourlyRidership(data);
+  const typicalInterval = routeStationIntervalSummary(route, top);
+  return `<section class="rd-ridership">
+    <b>${t("Highest Ridership Station")}</b>
+    <div class="rd-ridership-grid">
+      <span>${esc(snm(top, top.ln[0]))}<b>${ridersPerDay(data)}</b></span>
+      <span>${t("Network Rank")}<b>#${data.rank}</b></span>
+      <span>${t("Peak Hour")}<b>${hourly ? esc(formatHourRange(data.peakHour)) : t("Hourly ridership data unavailable")}</b></span>
+      <span>${t("Peak Riders")}<b>${hourly ? `${formatRiders(data.peakHourRidership)} ${t("riders/day")}` : t("Hourly ridership data unavailable")}</b></span>
+      <span>${t("Typical Interval (weekday AM)")}<b>${esc(typicalInterval)}</b></span>
+    </div>
+  </section>`;
+}
 // ---- external map links (origin / destination = the selected route's stations) ----
 const mapName = (s, g) => { const n = dnames(s, g).ko.replace(/\s*\([^)]*\)/g, "").trim(); return /역$/.test(n) ? n : n + "역"; };
 function externalLinks(route) {
@@ -1449,16 +1649,16 @@ function routeOptionHTML(route, a, b, index, selected, fastest) {
   const stats = T
     ? `<div class="rt-stats"><span>🔄 ${t(route.tr === 1 ? "{n} transfer" : "{n} transfers", { n: route.tr })}</span><span>🚉 ${t("{n} stations", { n: route.stops })}</span><span>📏 ${fmtKm(route.km, approxKm)}</span></div>`
     : `<div class="route-metrics"><span>🚉 ${t("Stops")}: ${route.stops}</span><span>🔄 ${t("Transfers")}: ${route.tr}</span><span>📏 ${t("Distance")}: ≈ ${route.km.toFixed(1)} km</span></div>`;
-  const top = routeTopStation(route);
-  const topHTML = top
-    ? `<div class="rt-ridership">📊 <span>${t("Highest-ranked station on this route")}</span> <b>${esc(snm(top, top.ln[0]))}</b> · #${ridershipFor(top).rank} <span class="mu">(${ridersPerDay(ridershipFor(top))})</span></div>`
-    : `<div class="rt-ridership mu">📊 ${t("No fully ranked ridership station on this route.")}</div>`;
+  const topHTML = routeRidershipSummaryHTML(route);
+  const frequencyHTML = routeFrequencyHTML(route);
   const diff = diffText(route, fastest);
   return `<article class="route-option ${selected ? "selected" : ""}" data-route-idx="${index}" tabindex="0" aria-label="${esc(routeLabel(route) + (T ? ", " + fmtMin(T.totalMin) : ""))}">
     <div class="route-option-head"><b class="rt-type">${esc(routeLabel(route))}</b>${selected ? `<span class="route-tag">${t("Selected")}</span>` : ""}</div>
     ${T ? `<div class="rt-time" data-total-min="${T.totalMin}">${esc(fmtMin(T.totalMin))}</div>` : ""}
     ${stats}
     ${topHTML}
+    ${frequencyHTML}
+    ${routeRidershipChartHTML(route)}
     ${diff ? `<div class="rt-diff">${esc(diff)}</div>` : ""}
     <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0">${rides.map(x => lineBadge(x.g)).join('<span class="mu">→</span>')}</div>
     ${T ? `<div class="mu rt-basis">${esc(timeBasisText(T))}</div>` : `<div class="mu">${t("Route path and distance are calculated from station positions. No live service information (arrivals, delays) is shown.")}</div>`}
@@ -1486,15 +1686,17 @@ function routeDetailHTML(route, index) {
     const items = ids.map((i, k) => {
       const station = ST[i], data = ridershipFor(station), next = k < ids.length - 1 ? ST[ids[k + 1]] : null;
       const stationStats = data
-        ? `${ridersPerDay(data)} · ${data.rank == null ? t("Not ranked") : `#${data.rank}`}${data.coverageDays < RIDERSHIP.meta.periodDays ? ` · ${t("Partial")}` : ""}`
-        : t("No official ridership data");
+        ? `${ridersPerDay(data)} · ${data.rank == null ? t("Not ranked") : `#${data.rank}`}${hasPartialCoverage(data) ? ` · ${t("Partial")}` : ""}${hasHourlyRidership(data) ? ` · ${t("Peak")}: ${formatHourRange(data.peakHour)}` : ` · ${t("Hourly ridership data unavailable")}`}`
+        : `${t("No official ridership data")} · ${t("Hourly ridership data unavailable")}`;
+      const intervalSummary = routeStationIntervalSummary(route, station);
       const distance = next && officialSegmentDistance(l.g, station, next);
-      return `<li${k === 0 || k === ids.length - 1 ? ' class="end"' : ""}><b>${esc(snm(station, l.g))}</b><span class="rd-stats">${esc(stationStats)}</span>${distance == null ? "" : `<span class="rd-distance">↕ ${distance.toFixed(1)} km · ${t("Official distance")}</span>`}</li>`;
+      return `<li${k === 0 || k === ids.length - 1 ? ' class="end"' : ""}><b>${esc(snm(station, l.g))}</b><span class="rd-stats">${esc(stationStats)}</span><span class="rd-stats">${t("Weekday AM")}: ${esc(intervalSummary)}</span>${distance == null ? "" : `<span class="rd-distance">↕ ${distance.toFixed(1)} km · ${t("Official distance")}</span>`}</li>`;
     }).join("");
     return `<div class="rd-st-leg"><span class="bd" style="background:${LC(l.g)}">${esc(LN(l.g))}</span><ol>${items}</ol></div>`;
   }).join("");
   return `<section class="route-detail" id="route-detail" data-route-idx="${index}" aria-live="polite">
     <div class="rd-head"><b>${esc(t("Selected route"))}: ${esc(routeLabel(route))}</b></div>
+    ${routeRidershipDetailHTML(route)}
     <ol class="rd-legs">${legRows}</ol>
     <div class="rd-row rd-total"><b>${esc(t("Total"))}</b><b class="rd-min" data-total-min="${T.totalMin}">${esc(fmtMin(T.totalMin))}</b></div>
     <div class="mu rd-sub">${esc(t("{r} running + {d} standing at stations + {x} transfers", { r: fmtMin(Math.round(T.runSec / 60)), d: fmtMin(Math.round(T.dwellSec / 60)), x: fmtMin(Math.round(T.transferSec / 60)) }))}</div>

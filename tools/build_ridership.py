@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ridership.js from the official monthly CARD_SUBWAY_MONTH CSV."""
+"""Build the legacy October 2026 dataset from the official CARD_SUBWAY_MONTH CSV."""
 
 import argparse
 import calendar
@@ -263,7 +263,11 @@ def main():
         default=ROOT / "data-sources" / "ridership" / "CARD_SUBWAY_MONTH_202610.csv",
     )
     parser.add_argument("--station-data", type=Path, default=ROOT / "data.js")
-    parser.add_argument("--output", type=Path, default=ROOT / "ridership.js")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "ridership-monthly-202610.js",
+    )
     args = parser.parse_args()
     payload = build(args.source, args.station_data, args.output)
     print(json.dumps(payload["meta"], ensure_ascii=True, indent=2))

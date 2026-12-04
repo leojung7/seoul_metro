@@ -163,8 +163,10 @@ async function suite(prof){
    const txt=await p.evaluate(()=>{select(ST.findIndex(s=>s.ko==='강남'),true);const a=document.querySelector('#ib').innerText;tab('route');document.querySelector('#ra').value='서울역';document.querySelector('#rb').value='사당';document.querySelector('#go').click();const b=document.querySelector('#rres').innerText;tab('guide');const g=document.querySelector('#p-guide').innerText;tab('geo');return a+'\n'+b+'\n'+g});
    const bad=/next train|다음 열차|crowd|혼잡|occupan|점유|arrival|도착 예정|fare|요금|\bmin\b.*estimated|시뮬/i.exec(txt.replace(/No live arrivals[^.]*\./i,'').replace(/실시간 도착 정보는[^.]*\./,'').replace(/live train arrivals, real-time delays, crowding,[^.]*\./i,'').replace(/실시간 열차 도착, 지연, 혼잡도[^.]*\./,'').replace(/\(arrivals, delays\)/i,'').replace(/\(도착, 지연\)/,'').replace(/not real-time/gi,''));
    ok(`[${lang}] station/route/guide panels show no simulated data`,!bad,bad&&bad[0]);
-   const ti=await p.evaluate(()=>{select(ST.findIndex(s=>s.ko==='강남'),true);return document.querySelector('#ib').innerText});
-   ok(`[${lang}] typical interval is labelled "not real-time"`,lang==='en'?/Typical interval \(not real-time\)/.test(ti)&&/3–5/.test(ti)&&/6–10/.test(ti):/실시간 아님/.test(ti)&&/3–5/.test(ti),ti.split('\n').filter(l=>/interval|배차/i.test(l)).join('|'));
+   const ti=await p.evaluate(()=>{const s=ST.find(x=>x.ko==='강남');select(s.i,true);const line=TRAIN_INTERVALS.stations[String(s.i)]['2'].DAY;const source=Object.values(line).map(x=>x.morning).find(x=>x.intervalCount>0);return {text:document.querySelector('#ib').innerText,expected:(source.averageSeconds/60).toFixed(1),sourceAvailable:!!source}});
+   const intervalLabel=lang==='en'?'Typical Train Interval':'일반 열차 운행 간격';
+   const intervalValue=lang==='en'?`${ti.expected} min`:`${ti.expected}분`;
+   ok(`[${lang}] station interval matches official weekday timetable data`,ti.sourceAvailable&&ti.text.includes(intervalLabel)&&ti.text.includes(intervalValue),ti.text.split('\n').filter(l=>/interval|간격|첨두/i.test(l)).join('|'));
    ok(`[${lang}] no countdown timers running`,await p.evaluate(()=>!document.querySelector('#nt, .countdown, [data-countdown]')));
   }
   if(await p.evaluate(()=>S.lang)==='ko')await p.click('#lg');
