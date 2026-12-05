@@ -1029,9 +1029,29 @@ function geoPathBetween(g, A, B) {
     for (const seg of geoSegs(g)) {
       const pa = projectOnSeg(seg, A), pb = projectOnSeg(seg, B);
       if (pa.d > 0.08 || pb.d > 0.08 || Math.abs(pa.t - pb.t) < 1e-6) continue;
-      const lo = Math.min(pa.t, pb.t), hi = Math.max(pa.t, pb.t), mid = [];
-      seg.pts.forEach((pt, j) => { if (seg.cum[j] > lo + 1e-6 && seg.cum[j] < hi - 1e-6) mid.push(pt); });
-      if (pa.t > pb.t) mid.reverse();
+      const pointsBetween = (lo, hi) => seg.pts.filter((_, j) => seg.cum[j] > lo + 1e-6 && seg.cum[j] < hi - 1e-6);
+      let mid;
+      if (hv({ lat: seg.pts[0][0], lng: seg.pts[0][1] }, { lat: seg.pts[seg.pts.length - 1][0], lng: seg.pts[seg.pts.length - 1][1] }) < 0.08) {
+        const total = seg.cum[seg.cum.length - 1], first = seg.pts[0], last = seg.pts[seg.pts.length - 1];
+        const forward = pa.t < pb.t
+          ? pointsBetween(pa.t, pb.t)
+          : [...pointsBetween(pa.t, total), last, first, ...pointsBetween(0, pb.t)];
+        const backward = pa.t > pb.t
+          ? pointsBetween(pb.t, pa.t).reverse()
+          : [...pointsBetween(0, pa.t).reverse(), first, last, ...pointsBetween(pb.t, total).reverse()];
+        const pathLength = points => {
+          const coords = [[A.lat, A.lng], ...points, [B.lat, B.lng]];
+          return coords.slice(1).reduce((sum, point, i) => sum + hv(
+            { lat: coords[i][0], lng: coords[i][1] },
+            { lat: point[0], lng: point[1] }
+          ), 0);
+        };
+        mid = pathLength(forward) <= pathLength(backward) ? forward : backward;
+      } else {
+        const lo = Math.min(pa.t, pb.t), hi = Math.max(pa.t, pb.t);
+        mid = pointsBetween(lo, hi);
+        if (pa.t > pb.t) mid.reverse();
+      }
       out = [[A.lat, A.lng], ...mid, [B.lat, B.lng]]; break;
     }
   }
@@ -1050,6 +1070,49 @@ function geoRoutePath(hops) {
 let MAP = null, GL, TL;
 const STATION_HIT_RADIUS = 22;
 let GEO_VISIBLE_STATIONS = [];
+const GEO_SHARED_TRACK_GROUPS = [
+  ["4", "수인분당선"],
+  ["경춘선", "경의선"],
+  ["서해선", "경의선"],
+  ["수인분당선", "경의선"]
+];
+const GEO_ADJACENT_LINES = new Map();
+RT.forEach(route => {
+  for (let i = 1; i < route.a.length; i++) {
+    const key = `${Math.min(route.a[i - 1], route.a[i])}|${Math.max(route.a[i - 1], route.a[i])}`;
+    if (!GEO_ADJACENT_LINES.has(key)) GEO_ADJACENT_LINES.set(key, new Set());
+    GEO_ADJACENT_LINES.get(key).add(route.g);
+  }
+});
+
+function geoSharedTrackKey(g, a, b) {
+  const pair = `${Math.min(a, b)}|${Math.max(a, b)}`;
+  const lines = GEO_ADJACENT_LINES.get(pair);
+  if (!lines) return null;
+  const group = GEO_SHARED_TRACK_GROUPS.find(members => members.includes(g) && members.every(line => lines.has(line)));
+  return group ? `${group.slice().sort().join("|")}|${pair}` : null;
+}
+
+function geoBaseRouteRuns(filter) {
+  const renderedSharedTracks = new Set(), runs = [];
+  RT.forEach(route => {
+    if ((filter !== "*" && route.g !== filter) || !D.L[route.g]) return;
+    let hops = [];
+    const flush = () => {
+      if (hops.length) runs.push({ route, hops });
+      hops = [];
+    };
+    for (let i = 1; i < route.a.length; i++) {
+      const a = route.a[i - 1], b = route.a[i];
+      const shared = filter === "*" ? geoSharedTrackKey(route.g, a, b) : null;
+      if (shared && renderedSharedTracks.has(shared)) { flush(); continue; }
+      if (shared) renderedSharedTracks.add(shared);
+      hops.push({ a, b, g: route.g });
+    }
+    flush();
+  });
+  return runs;
+}
 
 function nearestGeoStation(point) {
   if (!MAP || !point) return null;
@@ -1153,13 +1216,9 @@ function drawGeo() {
   if (!MAP) return;
   GL.clearLayers();
   const f = $("#gl").value;
-  const on = g => f === "*" || f === g;
 
-  // Network lines are built from each route's ORDERED stations (RT), so every marker lies on its line by construction.
-  // The hand-drawn D.G curve is used between two stations only where both really sit on it (see geoPathBetween).
-  RT.forEach(r => {
-    if (!on(r.g) || !D.L[r.g]) return;
-    const hops = []; for (let k = 1; k < r.a.length; k++) hops.push({ a: r.a[k - 1], b: r.a[k], g: r.g });
+  // Shared rail corridors render once in All Lines mode; line-specific filters retain their own route styling.
+  geoBaseRouteRuns(f).forEach(({ route: r, hops }) => {
     const pts = geoRoutePath(hops);
     if (pts.length > 1) L.polyline(pts, { color: LC(r.g), weight: f === "*" ? 3.5 : 5.5, opacity: S.route ? 0.45 : 0.88, lineJoin: "round", lineCap: "round", interactive: false }).addTo(GL);
   });
