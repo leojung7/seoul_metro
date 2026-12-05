@@ -19,17 +19,18 @@
       const tl=(o&&o.paddingTopLeft)||(o&&o.padding)||[20,20],br=(o&&o.paddingBottomRight)||(o&&o.padding)||[20,20];const aw=Math.max(40,w-tl[0]-br[0]),ah=Math.max(40,h-tl[1]-br[1]);const sx=aw/Math.max(1e-9,(x1-x0)),sy=ah/Math.max(1e-9,(y1-y0));
       let z=Math.log2(Math.min(sx,sy)/256);z=Math.min(z,(o&&o.maxZoom)||18);this.z=z;const k=256*Math.pow(2,z);const mx=(x0+x1)/2,my=(y0+y1)/2;const ox=(tl[0]-br[0])/2,oy=(tl[1]-br[1])/2;/* centre the bbox inside the padded area */const [cx,cy]=[mx-ox/k,my-oy/k];const lng=cx*360-180,n=Math.PI-2*Math.PI*cy,lat=180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n)));this.c=[lat,lng];this.render();return this}
     invalidateSize(){this.render()}panTo(c){this.c=c;this.render()}removeLayer(l){if(this.tiles)this.tiles=this.tiles.filter(x=>x!==l)}addLayer(){}tileUrls(){return (this.tiles||[]).map(t=>t.url)}
-    getZoom(){return this.z}getCenter(){return {lat:this.c[0],lng:this.c[1]}}
+    getZoom(){return this.z}getCenter(){return {lat:this.c[0],lng:this.c[1]}}getContainer(){return this.el}
+    latLngToContainerPoint(ll){const [x,y]=this._P(ll);return {x,y}}
     render(){const w=this.el.clientWidth||400,h=this.el.clientHeight||400;const k=256*Math.pow(2,this.z);const [cx,cy]=merc(...this.c);
       const P=ll=>{const [x,y]=merc(ll[0],ll[1]);return [w/2+(x-cx)*k,h/2+(y-cy)*k]};this._P=P;
-      let out='',pins='';for(const g of this.groups)for(const l of g.layers){
+      let out='',pins='',layerId=0;for(const g of this.groups)for(const l of g.layers){
         if(l.kind==='poly'){out+=`<polyline fill="none" stroke="${l.o.color}" stroke-width="${l.o.weight}" stroke-opacity="${l.o.opacity??1}" stroke-linecap="round" stroke-linejoin="round" points="${l.ll.map(p=>P(p).join(',')).join(' ')}"/>`}
-        else if(l.kind==='cm'){const [x,y]=P(l.ll);out+=`<circle data-st="1" data-sid="${l.o.sid??""}" cx="${x}" cy="${y}" r="${l.o.radius}" fill="${l.o.fillColor}" stroke="${l.o.color}" stroke-width="${l.o.weight}"/>`}
+        else if(l.kind==='cm'){const [x,y]=P(l.ll),station=Number.isInteger(l.o.sid);out+=`<circle data-layer="${layerId++}"${station?` data-st="1" data-sid="${l.o.sid}"`:''}${l.o.className?` class="${l.o.className}"`:''} cx="${x}" cy="${y}" r="${l.o.radius}" fill="${l.o.fillColor}" fill-opacity="${l.o.fillOpacity??1}" stroke="${l.o.color||'none'}" stroke-width="${l.o.weight||0}" style="pointer-events:all"/>`}
         else if(l.kind==='mk'){const [x,y]=P(l.ll);const html=l.o.icon&&l.o.icon.html||'';pins+=`<g data-pin="1" style="pointer-events:${(l.o.interactive===false||/pointer-events:\s*none/.test(document.querySelector('style#__pe')?.textContent||'')&&false)?'none':'auto'}"><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#000"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12">${html.replace(/<[^>]+>/g,'')}</text></g>`}}
       out+=pins;
       this.svg.innerHTML=out;
       // click handling on circles
-      const circles=[...this.svg.querySelectorAll('circle[data-st]')];let ci=0;for(const g of this.groups)for(const l of g.layers){if(l.kind==='cm'){const c=circles[ci++];if(c&&l._h&&l._h.click)c.addEventListener('click',l._h.click)}}}
+      const circles=[...this.svg.querySelectorAll('circle[data-layer]')];let ci=0;for(const g of this.groups)for(const l of g.layers){if(l.kind==='cm'){const c=circles[ci++];if(c&&l._h&&l._h.click)c.addEventListener('click',e=>{const r=this.el.getBoundingClientRect();l._h.click({containerPoint:{x:e.clientX-r.left,y:e.clientY-r.top},latlng:{lat:l.ll[0],lng:l.ll[1]},originalEvent:e})})}}}
   }
   Grp.prototype.addTo=function(m){this._map=m;m.groups.push(this);return this};
   const origClear=Grp.prototype.clearLayers;Grp.prototype.clearLayers=function(){this.layers=[];};

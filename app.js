@@ -679,7 +679,27 @@ sheetEl.addEventListener("touchcancel", endSheetDrag);
 // ============================================================================
 const sv = $("#sch");
 let VB = [0, 0, 5724, 6516];
-const vb = () => sv.setAttribute("viewBox", VB.join(" "));
+const updateSchematicHitRadii = () => {
+  const scale = sv.getScreenCTM() && sv.getScreenCTM().a;
+  if (!Number.isFinite(scale) || scale <= 0) return;
+  const radius = STATION_HIT_RADIUS / scale;
+  $("#sch-hits").querySelectorAll(".sch-hit-target").forEach(circle => circle.setAttribute("r", radius));
+};
+const vb = () => { sv.setAttribute("viewBox", VB.join(" ")); updateSchematicHitRadii(); };
+function nearestSchematicStation(x, y) {
+  const matrix = sv.getScreenCTM();
+  if (!matrix) return null;
+  const point = sv.createSVGPoint();
+  let nearest = null, distance = STATION_HIT_RADIUS + 0.1;
+  $("#sch-hits").querySelectorAll(":scope > g[data-i]").forEach(g => {
+    const target = g.querySelector(".sch-hit-target");
+    if (!target) return;
+    point.x = +target.getAttribute("cx"); point.y = +target.getAttribute("cy");
+    const screen = point.matrixTransform(matrix), d = Math.hypot(screen.x - x, screen.y - y);
+    if (d < distance) { nearest = ST[+g.dataset.i]; distance = d; }
+  });
+  return nearest;
+}
 
 function updateSchBackground() {
   const file = S.svgLang === "ko" ? "Seoul_subway_linemap_ko.svg" : "Seoul_subway_linemap_en.svg";
@@ -740,6 +760,8 @@ const routeMissing = w => [...new Set((w || []).filter(x => x.reason === "missin
 const routeApprox = w => (w || []).filter(x => x.reason === "straight_connector_used" || x.reason === "bridged_missing_position").length;
 function drawSch() {
   if (!$("#sch-bg").innerHTML) updateSchBackground();
+  const screenScale = sv.getScreenCTM() && sv.getScreenCTM().a;
+  const hitRadius = Number.isFinite(screenScale) && screenScale > 0 ? STATION_HIT_RADIUS / screenScale : 28;
   const ov = getRouteOverlay();
   const routeWarnings = ov.warnings;
   if (ov.parts.length || ov.dashed.length) {
@@ -759,7 +781,7 @@ function drawSch() {
     ? t("{m}/{t} on map ({v} verified · {a} approx.) · {u} not placed · {x} on this route", { m: _A.matched, t: ST.length, v: _A.verified, a: _A.approximate, u: _A.unmatched, x: miss })
     : t("{m}/{t} on map ({v} verified · {a} approx.) · {u} not placed", { m: _A.matched, t: ST.length, v: _A.verified, a: _A.approximate, u: _A.unmatched });
 
-  // Interactive clickable hit targets for every station with a verified SVG identity.
+  // The non-scaling transparent stroke keeps a 44 px target at every zoom without changing the map's appearance.
   $("#sch-hits").innerHTML = ST.map(s => {
     const p = svgPosition(s);
     if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return "";
@@ -767,8 +789,8 @@ function drawSch() {
     const sel = S.sel === s;
     const dim = S.hubs && !hb;
     const rVis = sel ? 22 : hb ? 13 : 8;
-    return `<g data-i="${s.i}" style="cursor:pointer;opacity:${dim ? 0.15 : 1}">
-      <circle cx="${p.x}" cy="${p.y}" r="28" fill="transparent"/>
+    return `<g data-i="${s.i}" role="button" tabindex="0" aria-label="${esc(stationLabel(s, S.lang))}, ${esc(s.ln.map(LN).join(", "))}" style="cursor:pointer;opacity:${dim ? 0.15 : 1}">
+      <circle class="sch-hit-target" cx="${p.x}" cy="${p.y}" r="${hitRadius}" fill="transparent" pointer-events="fill"/>
       <circle cx="${p.x}" cy="${p.y}" r="${rVis}" fill="${sel ? "#f85149" : hb ? "#ffffff" : LC(s.ln[0])}" fill-opacity="${sel ? 0.9 : 0.45}" stroke="${sel ? "#fff" : "#0f172a"}" stroke-width="${sel ? 5 : 2.5}"${p.approx ? ' stroke-dasharray="6 5"' : ""}/>
     </g>`;
   }).join("");
@@ -932,13 +954,20 @@ panzoom(sv, () => VB, v => { VB = v; vb(); });
 // Hover tooltip + click on SVG schematic
 const tip = $("#sch-tip");
 sv.addEventListener("click", e => {
-  const g = e.target.closest("[data-i]");
-  if (g) handleStationClick(+g.dataset.i, false);
+  const g = e.target.closest("#sch-hits > g[data-i]");
+  if (!g) return;
+  const s = e.detail === 0 ? null : nearestSchematicStation(e.clientX, e.clientY);
+  handleStationClick(s ? s.i : +g.dataset.i, false);
+});
+sv.addEventListener("keydown", e => {
+  const g = e.target.closest("#sch-hits > g[data-i]");
+  if (!g || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  handleStationClick(+g.dataset.i, false);
 });
 sv.addEventListener("mousemove", e => {
-  const g = e.target.closest("[data-i]");
-  if (!g) { tip.hidden = true; return; }
-  const s = ST[+g.dataset.i];
+  const s = nearestSchematicStation(e.clientX, e.clientY);
+  if (!s) { tip.hidden = true; unpreview(); return; }
   tip.hidden = false;
   tip.style.left = Math.min(innerWidth - 220, e.clientX + 14) + "px";
   tip.style.top = Math.max(62, e.clientY - 28) + "px";
@@ -1019,6 +1048,24 @@ function geoRoutePath(hops) {
 // 3. GEO MAP (OPENSTREETMAP + CONTINUOUS ORDERED STATION POLYLINES)
 // ============================================================================
 let MAP = null, GL, TL;
+const STATION_HIT_RADIUS = 22;
+let GEO_VISIBLE_STATIONS = [];
+
+function nearestGeoStation(point) {
+  if (!MAP || !point) return null;
+  let nearest = null, distance = STATION_HIT_RADIUS + 0.1;
+  GEO_VISIBLE_STATIONS.forEach(s => {
+    const p = MAP.latLngToContainerPoint([s.lat, s.lng]);
+    const d = Math.hypot(p.x - point.x, p.y - point.y);
+    if (d < distance) { nearest = s; distance = d; }
+  });
+  return nearest;
+}
+
+function selectGeoStation(e) {
+  const s = nearestGeoStation(e.containerPoint);
+  if (s) handleStationClick(s.i, false);
+}
 
 // Korean mode uses OSM's detailed local-language tiles. English mode uses Esri's global street tiles, which include
 // Latin-script place labels at city scale in Korea. Esri has no usable Seoul tiles at closer zooms, so switch to OSM there
@@ -1145,10 +1192,30 @@ function drawGeo() {
   const rm = S.routeMeta || {};
   const rank = i => (i === rm.origin || i === rm.dest) ? 3 : (rm.transfers || []).includes(i) ? 2 : onRoute.has(i) ? 1 : 0;   // start/end on top
   const ordered = ST.slice().sort((a, b) => rank(a.i) - rank(b.i));
+  GEO_VISIBLE_STATIONS = [];
   ordered.forEach(s => {
     if (f !== "*" && !s.ln.includes(f)) return;
     n++;
+    GEO_VISIBLE_STATIONS.push(s);
     const h = hub(s);
+    const hit = L.circleMarker([s.lat, s.lng], {
+      radius: STATION_HIT_RADIUS,
+      stroke: false,
+      fillColor: "#000",
+      fillOpacity: 0.001,
+      interactive: true,
+      keyboard: false,
+      className: "geo-hit-target"
+    }).addTo(GL);
+    hit.on("click", selectGeoStation);
+    hit.on("mouseover", e => {
+      const nearest = nearestGeoStation(e.containerPoint);
+      if (nearest) {
+        preview(nearest.i);
+        MAP.openTooltip(tipHTML(nearest, f !== "*" ? f : null), e.latlng);
+      }
+    });
+    hit.on("mouseout", () => { if (MAP._tooltip) MAP.closeTooltip(); unpreview(); });
     const m = L.circleMarker([s.lat, s.lng], {
       sid: s.i,
       radius: onRoute.has(s.i) ? 8 : h ? 6.5 : 4,
@@ -1159,7 +1226,7 @@ function drawGeo() {
       fillOpacity: s.geoEst ? 0.55 : 1
     }).addTo(GL);
     m.bindTooltip(tipHTML(s, f !== "*" ? f : null) + (s.geoEst ? "<br><i>≈ approximate position</i>" : ""));
-    m.on("click", () => handleStationClick(s.i, false));
+    m.on("click", selectGeoStation);
     m.on("mouseover", () => preview(s.i));
     m.on("mouseout", unpreview);
   });
@@ -1320,7 +1387,7 @@ function drawLines() {
     : `<span class="bd" style="background:${LC(g)}">${LN(g)}</span> <b>${esc(S.lang === "ko" ? D.L[g].e : D.L[g].k)}</b> <span class="mu">${t("{n} stops",{n:GS[g].length})}${D.L[g].x ? " · " + t("express service") : ""}</span>`;
 
   // Group into connected Trunk & Branch sections in route order
-  const branches = RT.filter(r => r.g === g && r.id !== "5a");
+  const branches = RT.filter(r => r.g === g);
   let totalShown = 0;
   const shownIds = new Set();    // a junction station (e.g. 성수, 신도림) is listed under its trunk AND its branch but is ONE station
 
@@ -1895,7 +1962,7 @@ function renderCoverage() {
     ${t("🟡 {a} approximate positions (dashed ring on the map)",{a:A.approximate})}<br>
     ${t("⛔ {u} have no position on the schematic (listed below; still shown on the Geo map)",{u:A.unmatched})}</div>
     <div style="display:flex;gap:8px;align-items:center;margin:6px 0"><button type="button" id="cov-csv">${t("⬇ Export CSV")}</button><span class="mu">${t("Tap a station below to see it on the Geo map.")}</span></div>
-    <div style="max-height:46vh;overflow-y:auto;border-top:1px solid var(--bd)">${A.unmatchedStations.map(x => `<div class="pk-row" data-cov="${x.id}" role="button" tabindex="0"><div>${nameHTML(x.ko, x.en)}</div><div class="mu">${esc(lineTxt(x))}</div></div>`).join("")}</div>`;
+    <div class="coverage-list" style="border-top:1px solid var(--bd)">${A.unmatchedStations.map(x => `<div class="pk-row" data-cov="${x.id}" role="button" tabindex="0"><div>${nameHTML(x.ko, x.en)}</div><div class="mu">${esc(lineTxt(x))}</div></div>`).join("")}</div>`;
 }
 function coverageCSV() {
   const rows = ST.map(s => { const q = svgPosition(s); return [s.i, s.ko, s.en, s.ln.map(g => D.L[g].e).join("/"), q ? (q.approx ? "ESTIMATED" : "verified") : "UNMATCHED", s.geoEst ? "ESTIMATED" : "verified"]

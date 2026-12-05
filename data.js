@@ -66,6 +66,6 @@ ST.forEach(s => s.ln.sort((a, b) => D.L[a].o - D.L[b].o));
 const GS = {};
 LO.forEach(g => {
   const seen = new Set(), ordered = [];
-  RT.filter(r => r.g === g && r.id !== "5a").forEach(r => r.a.forEach(idx => { if (!seen.has(idx)) { seen.add(idx); ordered.push(idx); } }));
+  RT.filter(r => r.g === g).forEach(r => r.a.forEach(idx => { if (!seen.has(idx)) { seen.add(idx); ordered.push(idx); } }));
   GS[g] = ordered;
 });

@@ -207,7 +207,7 @@
 
 <!-- STATION PICKER MODAL (TYPING / BROWSE BY LINE / PICK ON MAP) -->
 <div id="picker-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
-  <div class="modal-card">
+  <div class="modal-card picker-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <b id="picker-title">Select Station</b>
       <button id="picker-close" type="button" aria-label="Close station picker">✕</button>
@@ -224,12 +224,12 @@
     <div id="pk-line-box" hidden>
       <div id="pk-line-chips" style="display:flex;gap:4px;flex-wrap:wrap;max-height:110px;overflow-y:auto;margin-bottom:8px"></div>
     </div>
-    <div id="pk-list" style="max-height:320px;overflow-y:auto;border-top:1px solid var(--bd);margin-top:6px"></div>
+    <div id="pk-list" class="picker-list" style="border-top:1px solid var(--bd);margin-top:6px"></div>
   </div>
 </div>
 
 <div id="cov-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="cov-title">
-  <div class="modal-card">
+  <div class="modal-card coverage-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <b id="cov-title">Schematic coverage</b>
       <button id="cov-close" type="button" aria-label="Close coverage">✕</button>
@@ -256,6 +256,6 @@
 <script src="route-engine.js"></script>
 <script src="ridership.js"></script>
 <script src="train-intervals.js"></script>
-<script src="app.js?v=50d6845"></script>
+<script src="app.js?v=v19-usability"></script>
 </body>
 </html>
