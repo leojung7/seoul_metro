@@ -144,6 +144,7 @@ window.KO = {
   "No position on the schematic map for this station.": "이 역은 노선도에 위치가 없습니다.",
   "🌍 Show on Geo map": "🌍 지도에서 보기",
   "Approximate map position (not surveyed).": "지도 위치는 근사값입니다 (실측 아님).",
+  "≈ approximate position": "≈ 근사 위치",
   "🌍 Show on map ": "🌍 지도에서 보기 ",
   "Peak": "출퇴근 시간", "Off-peak": "그 외 시간", "min": "분",
   "📷 Maps & media": "📷 지도와 미디어",

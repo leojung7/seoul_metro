@@ -433,17 +433,17 @@ function infoHTML(s) {
   const xfer = hub(s) ? `<span class="bd" style="background:#b45309">${t("🔀 Transfer available")}</span>` : "";
   const ja = s.ja && s.ja !== "nan" ? ` · ${esc(s.ja)}` : "";
   // English mode: "Gangnam (강남)"; Korean mode: "강남" with the English name as secondary text.
-  const heading = (en, ko, big) => S.lang === "ko"
-    ? `<h2 style="margin:0;font-size:${big}px">${esc(ko)}</h2><div class="mu">${esc(en)}${ja}</div>`
-    : `<h2 style="margin:0;font-size:${big}px">${esc(bi(en, ko))}</h2>${big > 20 && ja ? `<div class="mu">${ja.slice(3)}</div>` : ""}`;
+  const heading = (en, ko, isMain) => S.lang === "ko"
+    ? `<h2 class="station-title${isMain ? "" : " station-title-sub"}">${esc(ko)}</h2><div class="mu">${esc(en)}${ja}</div>`
+    : `<h2 class="station-title${isMain ? "" : " station-title-sub"}">${esc(bi(en, ko))}</h2>${isMain && ja ? `<div class="mu">${ja.slice(3)}</div>` : ""}`;
   const title = s.displayNames
-    ? lineNameGroups(s).map((r, k) => `<div style="margin-top:${k ? 8 : 0}px">${badgesFor(r.gs)}${heading(r.en, r.ko, k ? 18 : 22)}</div>`).join("")
-    : heading(s.en, s.ko, 22);
-  return `<div style="display:flex;justify-content:space-between;gap:8px">
-    <div style="min-width:0">${title}</div>
-    <div style="display:flex;gap:5px;flex:none">
-      <button id="ifav" aria-label="${esc(t("⭐ Favorites"))}">${S.fav.includes(s.ko) ? "⭐" : "☆"}</button>
-      <button id="ix" title="${esc(t("Close"))}">✕</button>
+    ? lineNameGroups(s).map((r, k) => `<div style="margin-top:${k ? 8 : 0}px">${badgesFor(r.gs)}${heading(r.en, r.ko, k === 0)}</div>`).join("")
+    : heading(s.en, s.ko, true);
+  return `<div class="station-detail-head">
+    <div class="station-detail-title">${title}</div>
+    <div class="station-detail-actions">
+      <button id="ifav" class="station-action" aria-label="${esc(t("⭐ Favorites"))}">${S.fav.includes(s.ko) ? "⭐" : "☆"}</button>
+      <button id="ix" class="station-action" title="${esc(t("Close"))}" aria-label="${esc(t("Close"))}">✕</button>
     </div>
   </div>
   <div style="margin:6px 0">${bdg(s)} ${xfer}</div>
@@ -1068,6 +1068,8 @@ function geoRoutePath(hops) {
 // 3. GEO MAP (OPENSTREETMAP + CONTINUOUS ORDERED STATION POLYLINES)
 // ============================================================================
 let MAP = null, GL, TL;
+let GEO_TOOLTIP = null;
+let GEO_TOOLTIP_STATION_ID = null;
 const STATION_HIT_RADIUS = 22;
 let GEO_VISIBLE_STATIONS = [];
 const GEO_SHARED_TRACK_GROUPS = [
@@ -1189,12 +1191,30 @@ function rebuildGeoSelect() {
 function initGeo() {
   if (MAP) { setTimeout(() => MAP.invalidateSize(), 80); return; }
   MAP = L.map("map").setView([37.5547, 126.9707], 11);
-  MAP.on("zoomend", () => {
-    if (S.lang === "en" && MAP.getZoom() > TILE_ESRI.maxNativeZoom && TL_LANG === "en") {
-      toast(t("Close-up basemap labels use the local map language; English app labels remain active."), 4200);
-    }
-    setTiles(S.lang);
-  });
+  const mapContainer = MAP.getContainer?.();
+  if (mapContainer) mapContainer.addEventListener("mouseleave", closeGeoTooltip);
+  if (typeof MAP.on === "function") {
+    MAP.on("movestart zoomstart dragstart", closeGeoTooltip);
+    MAP.on("mousemove", e => {
+      if (e.originalEvent?.target?.closest?.(".leaflet-control")) {
+        closeGeoTooltip();
+        return;
+      }
+      const nearest = nearestGeoStation(e.containerPoint);
+      if (!nearest) {
+        closeGeoTooltip();
+        return;
+      }
+      const f = $("#gl")?.value || "*";
+      showGeoTooltip(nearest, f !== "*" ? f : null, [nearest.lat, nearest.lng]);
+    });
+    MAP.on("zoomend", () => {
+      if (S.lang === "en" && MAP.getZoom() > TILE_ESRI.maxNativeZoom && TL_LANG === "en") {
+        toast(t("Close-up basemap labels use the local map language; English app labels remain active."), 4200);
+      }
+      setTiles(S.lang);
+    });
+  }
   L.control.scale({ imperial: false }).addTo(MAP);
   setTiles(S.lang);
   GL = L.layerGroup().addTo(MAP);
@@ -1212,8 +1232,44 @@ function initGeo() {
   drawGeo();
 }
 
+function geoTooltipHTML(s, lineFilter) {
+  const base = tipHTML(s, lineFilter);
+  return s.geoEst ? `${base}<br><i>${esc(t("≈ approximate position"))}</i>` : base;
+}
+
+function ensureGeoTooltip() {
+  if (!MAP || typeof L.tooltip !== "function") return null;
+  if (!GEO_TOOLTIP) {
+    GEO_TOOLTIP = L.tooltip({ direction: "top", offset: [0, -8], opacity: 0.96, className: "geo-station-tooltip" });
+  }
+  return GEO_TOOLTIP;
+}
+
+function showGeoTooltip(s, lineFilter, latlng) {
+  if (!MAP || !s) return;
+  preview(s.i);
+  const tip = ensureGeoTooltip();
+  if (!tip) return;
+  const pos = latlng || [s.lat, s.lng];
+  if (GEO_TOOLTIP_STATION_ID !== s.i || !MAP.hasLayer(tip)) {
+    tip.setContent(geoTooltipHTML(s, lineFilter));
+    GEO_TOOLTIP_STATION_ID = s.i;
+  }
+  tip.setLatLng(pos);
+  if (!MAP.hasLayer(tip)) MAP.addLayer(tip);
+}
+
+function closeGeoTooltip() {
+  GEO_TOOLTIP_STATION_ID = null;
+  if (MAP && GEO_TOOLTIP && MAP.hasLayer(GEO_TOOLTIP)) {
+    MAP.removeLayer(GEO_TOOLTIP);
+  }
+  unpreview();
+}
+
 function drawGeo() {
   if (!MAP) return;
+  closeGeoTooltip();
   GL.clearLayers();
   const f = $("#gl").value;
 
@@ -1269,12 +1325,9 @@ function drawGeo() {
     hit.on("click", selectGeoStation);
     hit.on("mouseover", e => {
       const nearest = nearestGeoStation(e.containerPoint);
-      if (nearest) {
-        preview(nearest.i);
-        MAP.openTooltip(tipHTML(nearest, f !== "*" ? f : null), e.latlng);
-      }
+      if (nearest) showGeoTooltip(nearest, f !== "*" ? f : null, [nearest.lat, nearest.lng]);
     });
-    hit.on("mouseout", () => { if (MAP._tooltip) MAP.closeTooltip(); unpreview(); });
+    hit.on("mouseout", closeGeoTooltip);
     const m = L.circleMarker([s.lat, s.lng], {
       sid: s.i,
       radius: onRoute.has(s.i) ? 8 : h ? 6.5 : 4,
@@ -1284,10 +1337,9 @@ function drawGeo() {
       fillColor: h ? "#fff" : LC(s.ln[0]),
       fillOpacity: s.geoEst ? 0.55 : 1
     }).addTo(GL);
-    m.bindTooltip(tipHTML(s, f !== "*" ? f : null) + (s.geoEst ? "<br><i>≈ approximate position</i>" : ""));
     m.on("click", selectGeoStation);
-    m.on("mouseover", () => preview(s.i));
-    m.on("mouseout", unpreview);
+    m.on("mouseover", () => showGeoTooltip(s, f !== "*" ? f : null, [s.lat, s.lng]));
+    m.on("mouseout", closeGeoTooltip);
   });
   renderRouteSummary();
   $("#gcnt").textContent = t("{n} stations · {v} verified", { n, v: GEO_TRUST.verified });
@@ -2096,6 +2148,7 @@ function showOfficialPdf() {
 const redraw = () => { if (S.tab === "sch") drawSch(); else if (S.tab === "geo") drawGeo(); };
 function tab(t) {
   S.tab = t;
+  if (t !== "geo") closeGeoTooltip();
   // A tall station sheet must never cover another view: hide it for Route/Official/Guide, shrink it to a peek elsewhere.
   if (isMobile() && sheetState() !== "hidden") {
     if (t === "route" || t === "off" || t === "guide") setSheet(null);
