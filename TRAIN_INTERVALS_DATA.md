@@ -61,3 +61,11 @@ Run the focused calculation tests with:
 ```powershell
 python -m unittest discover -s tools -p "test_build_train_intervals.py"
 ```
+
+## Multi-operator upgrade
+
+Since the multi-operator upgrade the same output also covers Shinbundang, Suin-Bundang, Gyeongui-Jungang, Gyeonggang, Gyeongchun, AREX, Seohae, Ui-Sinseol, Yongin EverLine, Gimpo Goldline, Incheon Line 1, Uijeongbu LRT and Sillim (per-train times, or published headway bands for Yongin EverLine). GTX-A has no timetable in the supplied files and Incheon Line 2 only publishes a headway range, so neither is counted as covered.
+
+Each window now also carries `firstSeconds` and `lastSeconds` (additive; the original three keys are unchanged and verified against an independent recomputation). Windows with `basis: "stated-headway"` come from a published headway band and have no count or first/last.
+
+See `TIMETABLE_PIPELINE.md` for the architecture, rules and reports.

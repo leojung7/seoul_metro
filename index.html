@@ -30,6 +30,7 @@
   <button type="button" role="menuitem" data-tab="off" class="mobile-menu-tab">📄 Official PDF</button>
   <button type="button" role="menuitem" data-tab="guide" class="mobile-menu-tab">🧭 Visitor guide</button>
   <button type="button" role="menuitem" id="th" title="Toggle Dark / Light theme">🌙 Theme</button>
+  <button type="button" role="menuitem" id="tt-btn">📊 Timetable coverage</button>
   <div class="mm-sep" role="separator"></div>
   <div class="mm-h">⭐ Favorites <span id="fc">0</span></div>
   <div id="fav-list" class="mm-favs"></div>
@@ -238,6 +239,16 @@
   </div>
 </div>
 
+<div id="tt-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="tt-title">
+  <div class="modal-card coverage-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b id="tt-title">Timetable coverage</b>
+      <button id="tt-close" type="button" aria-label="Close timetable coverage">✕</button>
+    </div>
+    <div id="tt-body"></div>
+  </div>
+</div>
+
 <div id="search-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Station search">
   <div class="modal-card search-card">
     <div class="search-head"><b>Search stations</b><button id="search-close" type="button" aria-label="Close search">✕</button></div>
@@ -256,6 +267,7 @@
 <script src="route-engine.js"></script>
 <script src="ridership.js"></script>
 <script src="train-intervals.js"></script>
-<script src="app.js?v=v20-geo-duplicates"></script>
+<script src="timetable-coverage.js"></script>
+<script src="app.js?v=v21-timetable-coverage"></script>
 </body>
 </html>

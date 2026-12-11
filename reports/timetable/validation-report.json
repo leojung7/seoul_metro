@@ -1,0 +1,1262 @@
+{
+ "coverage": [
+  {
+   "operator": "Seoul Metro",
+   "lineKeys": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "totalStations": 458,
+   "covered": 458,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 458,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 458,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Shinbundang Line",
+   "lineKeys": [
+    "신분당선"
+   ],
+   "totalStations": 16,
+   "covered": 16,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 16,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 16,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Suin-Bundang Line",
+   "lineKeys": [
+    "수인분당선"
+   ],
+   "totalStations": 63,
+   "covered": 63,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 63,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 63,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Gyeongui-Jungang Line",
+   "lineKeys": [
+    "경의선"
+   ],
+   "totalStations": 57,
+   "covered": 57,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 57,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 57,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Gyeonggang Line",
+   "lineKeys": [
+    "경강선"
+   ],
+   "totalStations": 12,
+   "covered": 12,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 12,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 12,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Gyeongchun Line",
+   "lineKeys": [
+    "경춘선"
+   ],
+   "totalStations": 25,
+   "covered": 25,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 25,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 24,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "GTX-A",
+   "lineKeys": [
+    "GTX-A"
+   ],
+   "totalStations": 9,
+   "covered": 0,
+   "missing": 9,
+   "percent": 0.0,
+   "perTrainTimes": 0,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 0,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [
+    "서울역",
+    "대곡",
+    "연신내",
+    "수서",
+    "운정중앙",
+    "킨텍스",
+    "성남",
+    "구성",
+    "동탄"
+   ],
+   "note": "No timetable for this line exists in the supplied files.",
+   "noteKo": "제공된 파일에 이 노선의 시간표가 없습니다."
+  },
+  {
+   "operator": "AREX",
+   "lineKeys": [
+    "공항철도"
+   ],
+   "totalStations": 14,
+   "covered": 14,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 14,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 14,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Seohae Line",
+   "lineKeys": [
+    "서해선"
+   ],
+   "totalStations": 21,
+   "covered": 21,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 21,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 21,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Ui-Sinseol LRT",
+   "lineKeys": [
+    "우이신설경전철"
+   ],
+   "totalStations": 13,
+   "covered": 13,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 13,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 13,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Yongin EverLine",
+   "lineKeys": [
+    "용인경전철"
+   ],
+   "totalStations": 15,
+   "covered": 15,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 0,
+   "publishedHeadwayOnly": 15,
+   "withComputedHeadway": 0,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "The source publishes operating-hours/headway bands instead of train times. Only periods fully covered by one stated headway are shown (day types with bands: DAY, END); counts and first/last train are not available.",
+   "noteKo": "원자료에 열차별 시각 대신 운영시간·배차간격 구간만 공시되어 있습니다. 하나의 공시 간격이 시간대 전체를 덮는 경우만 표시하며(구간이 있는 요일 구분: DAY, END), 열차 수와 첫차/막차는 제공되지 않습니다."
+  },
+  {
+   "operator": "Gimpo Goldline",
+   "lineKeys": [
+    "김포도시철도"
+   ],
+   "totalStations": 10,
+   "covered": 10,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 10,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 10,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Incheon Line 1",
+   "lineKeys": [
+    "인천선"
+   ],
+   "totalStations": 33,
+   "covered": 33,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 33,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 33,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Incheon Line 2",
+   "lineKeys": [
+    "인천2호선"
+   ],
+   "totalStations": 27,
+   "covered": 0,
+   "missing": 27,
+   "percent": 0.0,
+   "perTrainTimes": 0,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 0,
+   "rangeOnlyNotCounted": 27,
+   "missingStations": [
+    "주안",
+    "석남",
+    "검단오류",
+    "왕길",
+    "검단사거리",
+    "마전",
+    "완정",
+    "독정",
+    "검암",
+    "검바위",
+    "아시아드경기장",
+    "서해구청",
+    "가정",
+    "가정중앙시장",
+    "서부여성회관",
+    "인천가좌",
+    "가재울",
+    "주안국가산단",
+    "시민공원",
+    "석바위시장",
+    "인천시청",
+    "석천사거리",
+    "모래내시장",
+    "만수",
+    "남동구청",
+    "인천대공원",
+    "운연"
+   ],
+   "note": "The source gives only a published headway range (3m~10m) per train row, with no per-train times, so no period average, train count or first/last train can be computed. Not counted as covered.",
+   "noteKo": "원자료에는 공시된 배차간격 범위(3m~10m)만 있고 열차별 시각이 없어 시간대별 평균 간격·열차 수·첫차/막차를 계산할 수 없습니다. 적용된 것으로 세지 않았습니다."
+  },
+  {
+   "operator": "Uijeongbu LRT",
+   "lineKeys": [
+    "의정부경전철"
+   ],
+   "totalStations": 15,
+   "covered": 15,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 15,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 15,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  },
+  {
+   "operator": "Sillim Line",
+   "lineKeys": [
+    "신림선"
+   ],
+   "totalStations": 11,
+   "covered": 11,
+   "missing": 0,
+   "percent": 100.0,
+   "perTrainTimes": 11,
+   "publishedHeadwayOnly": 0,
+   "withComputedHeadway": 11,
+   "rangeOnlyNotCounted": 0,
+   "missingStations": [],
+   "note": "",
+   "noteKo": ""
+  }
+ ],
+ "totals": {
+  "registryStations": 654,
+  "registryStationLinePairs": 799,
+  "coveredStationLinePairs": 763,
+  "uniqueStationsCovered": 628,
+  "percentStationLinePairs": 95.5
+ },
+ "quality": [
+  {
+   "code": "invalid-time",
+   "severity": "error",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Incheon Line 1",
+   "line": "인천지하철 1호선",
+   "message": "Time token could not be parsed; the stop keeps no value for it.",
+   "action": "flagged",
+   "count": 1,
+   "samples": [
+    {
+     "row": 167079,
+     "train": "1093",
+     "kind": "departure",
+     "value": "9:3"
+    }
+   ]
+  },
+  {
+   "code": "invalid-time",
+   "severity": "error",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Sillim Line",
+   "line": "수도권 경량도시철도 신림선",
+   "message": "Time token could not be parsed; the stop keeps no value for it.",
+   "action": "flagged",
+   "count": 1,
+   "samples": [
+    {
+     "row": 129525,
+     "train": "1383",
+     "kind": "arrival",
+     "value": ":0:59"
+    }
+   ]
+  },
+  {
+   "code": "packed-length-mismatch",
+   "severity": "error",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Incheon Line 1",
+   "line": "인천지하철 1호선",
+   "message": "Station and time tokens could not be paired by code or position; train kept out of the engine.",
+   "action": "excluded",
+   "count": 1,
+   "samples": [
+    {
+     "row": 166882,
+     "train": "1158",
+     "stations": 30,
+     "arrivals": 0,
+     "departures": 29
+    }
+   ]
+  },
+  {
+   "code": "train-times-inconsistent",
+   "severity": "error",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gimpo Goldline",
+   "line": "김포골드라인",
+   "message": "Times go backwards between stops and no single cell explains it (not midnight, not rounding). The train's own times contradict its stop order, so it is excluded from frequency calculations rather than guessed at; the records stay in the unified output.",
+   "action": "excluded-from-frequency",
+   "count": 2,
+   "samples": [
+    {
+     "row": 102416,
+     "train": "2511",
+     "day": "평일",
+     "stop": "사우(김포시청)역",
+     "previous": "29:32:39",
+     "then": "24:12:16"
+    },
+    {
+     "row": 102418,
+     "train": "2515",
+     "day": "평일",
+     "stop": "사우(김포시청)역",
+     "previous": "29:32:39",
+     "then": "24:33:16"
+    }
+   ]
+  },
+  {
+   "code": "train-times-inconsistent",
+   "severity": "error",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Incheon Line 1",
+   "line": "인천지하철 1호선",
+   "message": "Times go backwards between stops and no single cell explains it (not midnight, not rounding). The train's own times contradict its stop order, so it is excluded from frequency calculations rather than guessed at; the records stay in the unified output.",
+   "action": "excluded-from-frequency",
+   "count": 1,
+   "samples": [
+    {
+     "row": 167072,
+     "train": "1086",
+     "day": "평일",
+     "stop": "원인재",
+     "previous": "18:18:30",
+     "then": "09:20:30"
+    }
+   ]
+  },
+  {
+   "code": "train-times-inconsistent",
+   "severity": "error",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Sillim Line",
+   "line": "수도권 경량도시철도 신림선",
+   "message": "Times go backwards between stops and no single cell explains it (not midnight, not rounding). The train's own times contradict its stop order, so it is excluded from frequency calculations rather than guessed at; the records stay in the unified output.",
+   "action": "excluded-from-frequency",
+   "count": 30,
+   "samples": [
+    {
+     "row": 129547,
+     "train": "1011",
+     "day": "주말+공휴일",
+     "stop": "대방",
+     "previous": "06:40:00",
+     "then": "06:21:00"
+    },
+    {
+     "row": 129548,
+     "train": "1012",
+     "day": "주말+공휴일",
+     "stop": "서울대벤처타운",
+     "previous": "06:38:00",
+     "then": "06:21:00"
+    },
+    {
+     "row": 129549,
+     "train": "1013",
+     "day": "주말+공휴일",
+     "stop": "대방",
+     "previous": "06:50:00",
+     "then": "06:31:00"
+    },
+    {
+     "row": 129550,
+     "train": "1014",
+     "day": "주말+공휴일",
+     "stop": "서울대벤처타운",
+     "previous": "06:48:00",
+     "then": "06:31:00"
+    },
+    {
+     "row": 129551,
+     "train": "1015",
+     "day": "주말+공휴일",
+     "stop": "대방",
+     "previous": "07:00:00",
+     "then": "06:41:00"
+    },
+    {
+     "row": 129555,
+     "train": "1020",
+     "day": "주말+공휴일",
+     "stop": "서울대벤처타운",
+     "previous": "07:18:00",
+     "then": "07:01:00"
+    },
+    {
+     "row": 129556,
+     "train": "1021",
+     "day": "주말+공휴일",
+     "stop": "대방",
+     "previous": "07:19:00",
+     "then": "07:01:00"
+    },
+    {
+     "row": 129558,
+     "train": "1024",
+     "day": "주말+공휴일",
+     "stop": "서울대벤처타운",
+     "previous": "07:32:00",
+     "then": "07:15:00"
+    }
+   ]
+  },
+  {
+   "code": "missing-departure-mid-train",
+   "severity": "warning",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Incheon Line 1",
+   "line": "인천지하철 1호선",
+   "message": "A non-terminal stop has no departure time.",
+   "action": "flagged",
+   "count": 14,
+   "samples": [
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "예술회관"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "인천터미널"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "문학경기장"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "선학"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "신연수"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "원인재"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "동춘"
+    },
+    {
+     "row": 167079,
+     "train": "1093",
+     "station": "동막"
+    }
+   ]
+  },
+  {
+   "code": "outlier-time-removed",
+   "severity": "warning",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gimpo Goldline",
+   "line": "김포골드라인",
+   "message": "One time cell contradicts the rest of its train (removing only that cell makes the train consistent). The single value was blanked, not replaced; the rest of the train is used.",
+   "action": "corrected",
+   "count": 63,
+   "samples": [
+    {
+     "row": 102222,
+     "train": "2123",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102223,
+     "train": "2125",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102225,
+     "train": "2129",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102226,
+     "train": "2131",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102227,
+     "train": "2133",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102229,
+     "train": "2137",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102230,
+     "train": "2139",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    },
+    {
+     "row": 102232,
+     "train": "2143",
+     "day": "평일",
+     "stop": "걸포북변역",
+     "kind": "departure",
+     "removedValue": "05:32:39"
+    }
+   ]
+  },
+  {
+   "code": "outlier-time-removed",
+   "severity": "warning",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Incheon Line 1",
+   "line": "인천지하철 1호선",
+   "message": "One time cell contradicts the rest of its train (removing only that cell makes the train consistent). The single value was blanked, not replaced; the rest of the train is used.",
+   "action": "corrected",
+   "count": 28,
+   "samples": [
+    {
+     "row": 166757,
+     "train": "1033",
+     "day": "휴일",
+     "stop": "아라",
+     "kind": "departure",
+     "removedValue": "06:26:30"
+    },
+    {
+     "row": 166900,
+     "train": "1176",
+     "day": "휴일",
+     "stop": "임학",
+     "kind": "departure",
+     "removedValue": "14:44:30"
+    },
+    {
+     "row": 166902,
+     "train": "1178",
+     "day": "휴일",
+     "stop": "경인교대입구",
+     "kind": "departure",
+     "removedValue": "14:49:30"
+    },
+    {
+     "row": 166903,
+     "train": "1179",
+     "day": "휴일",
+     "stop": "부평시장",
+     "kind": "departure",
+     "removedValue": "14:49:30"
+    },
+    {
+     "row": 166906,
+     "train": "1182",
+     "day": "휴일",
+     "stop": "인천시청",
+     "kind": "departure",
+     "removedValue": "14:49:30"
+    },
+    {
+     "row": 166910,
+     "train": "1186",
+     "day": "휴일",
+     "stop": "테크노파크",
+     "kind": "departure",
+     "removedValue": "14:49:30"
+    },
+    {
+     "row": 166911,
+     "train": "1187",
+     "day": "휴일",
+     "stop": "신연수",
+     "kind": "departure",
+     "removedValue": "14:44:30"
+    },
+    {
+     "row": 166914,
+     "train": "1190",
+     "day": "휴일",
+     "stop": "간석오거리",
+     "kind": "departure",
+     "removedValue": "14:28:30"
+    }
+   ]
+  },
+  {
+   "code": "partial-explicit-trips-on-band-line",
+   "severity": "warning",
+   "source": "",
+   "operator": "",
+   "line": "용인경전철",
+   "message": "Line publishes headway bands; the few explicit trips (first/last runs) are not a full timetable and would distort counts, so they are not counted. They remain in the unified records.",
+   "action": "excluded-from-frequency",
+   "count": 112,
+   "samples": []
+  },
+  {
+   "code": "headway-range-arrival-departure-differ",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Incheon Line 2",
+   "line": "인천지하철 2호선",
+   "message": "Arrival and departure columns state different headway ranges; the departure column is used.",
+   "action": "flagged",
+   "count": 372,
+   "samples": [
+    {
+     "row": 167299,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167300,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167301,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167302,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167303,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167304,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167305,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    },
+    {
+     "row": 167306,
+     "arrival": "운행시격 3분20초~10분",
+     "departure": "운행시격 3분~10분"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "AREX",
+   "line": "인천국제공항선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 18,
+   "samples": [
+    {
+     "row": 166555,
+     "train": "A2261"
+    },
+    {
+     "row": 166559,
+     "train": "A2263"
+    },
+    {
+     "row": 166563,
+     "train": "A2265"
+    },
+    {
+     "row": 166567,
+     "train": "A2267"
+    },
+    {
+     "row": 166569,
+     "train": "A2268"
+    },
+    {
+     "row": 166572,
+     "train": "A2270"
+    },
+    {
+     "row": 166574,
+     "train": "A2271"
+    },
+    {
+     "row": 166575,
+     "train": "A2272"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gimpo Goldline",
+   "line": "김포골드라인",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 71,
+   "samples": [
+    {
+     "row": 102323,
+     "train": "2325"
+    },
+    {
+     "row": 102327,
+     "train": "2333"
+    },
+    {
+     "row": 102330,
+     "train": "2339"
+    },
+    {
+     "row": 102334,
+     "train": "2347"
+    },
+    {
+     "row": 102335,
+     "train": "2349"
+    },
+    {
+     "row": 102336,
+     "train": "2351"
+    },
+    {
+     "row": 102337,
+     "train": "2353"
+    },
+    {
+     "row": 102339,
+     "train": "2357"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gyeongchun Line",
+   "line": "경춘선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 12,
+   "samples": [
+    {
+     "row": 83905,
+     "train": "K8097"
+    },
+    {
+     "row": 83950,
+     "train": "K8099"
+    },
+    {
+     "row": 83992,
+     "train": "K8102"
+    },
+    {
+     "row": 84013,
+     "train": "K8104"
+    },
+    {
+     "row": 84026,
+     "train": "K8106"
+    },
+    {
+     "row": 84204,
+     "train": "K8217"
+    },
+    {
+     "row": 84215,
+     "train": "K8219"
+    },
+    {
+     "row": 86147,
+     "train": "K8081"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gyeonggang Line",
+   "line": "경강선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 4,
+   "samples": [
+    {
+     "row": 1402,
+     "train": "K7623"
+    },
+    {
+     "row": 1414,
+     "train": "K7624"
+    },
+    {
+     "row": 2531,
+     "train": "K7595"
+    },
+    {
+     "row": 2555,
+     "train": "K7598"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gyeongui-Jungang Line",
+   "line": "경의중앙선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 23,
+   "samples": [
+    {
+     "row": 30179,
+     "train": "K2242"
+    },
+    {
+     "row": 37319,
+     "train": "K5153"
+    },
+    {
+     "row": 37453,
+     "train": "K5156"
+    },
+    {
+     "row": 37505,
+     "train": "K5157"
+    },
+    {
+     "row": 37549,
+     "train": "K5158"
+    },
+    {
+     "row": 37642,
+     "train": "K5160"
+    },
+    {
+     "row": 37670,
+     "train": "K5161"
+    },
+    {
+     "row": 37711,
+     "train": "K5162"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Seohae Line",
+   "line": "서해선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 8,
+   "samples": [
+    {
+     "row": 124477,
+     "train": "K7161"
+    },
+    {
+     "row": 124498,
+     "train": "K7162"
+    },
+    {
+     "row": 126355,
+     "train": "K7309"
+    },
+    {
+     "row": 126372,
+     "train": "K7310"
+    },
+    {
+     "row": 127649,
+     "train": "K7161"
+    },
+    {
+     "row": 127670,
+     "train": "K7162"
+    },
+    {
+     "row": 129119,
+     "train": "K7285"
+    },
+    {
+     "row": 129136,
+     "train": "K7286"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Shinbundang Line",
+   "line": "신분당선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 16,
+   "samples": [
+    {
+     "row": 131527,
+     "train": "B295"
+    },
+    {
+     "row": 131528,
+     "train": "B309"
+    },
+    {
+     "row": 131529,
+     "train": "B318"
+    },
+    {
+     "row": 131530,
+     "train": "B222"
+    },
+    {
+     "row": 131531,
+     "train": "B156"
+    },
+    {
+     "row": 131532,
+     "train": "B058"
+    },
+    {
+     "row": 131533,
+     "train": "B247"
+    },
+    {
+     "row": 131534,
+     "train": "B278"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Sillim Line",
+   "line": "수도권 경량도시철도 신림선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 2,
+   "samples": [
+    {
+     "row": 129515,
+     "train": "1373"
+    },
+    {
+     "row": 129516,
+     "train": "1374"
+    }
+   ]
+  },
+  {
+   "code": "midnight-rollover",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Suin-Bundang Line",
+   "line": "수인분당선",
+   "message": "After-midnight times stored as 00:xx were moved to 24:xx (+24h) so the train's clock is monotonic.",
+   "action": "corrected",
+   "count": 22,
+   "samples": [
+    {
+     "row": 204320,
+     "train": "K6234"
+    },
+    {
+     "row": 204443,
+     "train": "K6241"
+    },
+    {
+     "row": 204504,
+     "train": "K6245"
+    },
+    {
+     "row": 204565,
+     "train": "K6249"
+    },
+    {
+     "row": 204589,
+     "train": "K6251"
+    },
+    {
+     "row": 204613,
+     "train": "K6253"
+    },
+    {
+     "row": 211107,
+     "train": "K6600"
+    },
+    {
+     "row": 211270,
+     "train": "K6603"
+    }
+   ]
+  },
+  {
+   "code": "train-starts-after-midnight",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "AREX",
+   "line": "인천국제공항선",
+   "message": "First time of the train is before 04:00; treated as the previous service day (+24h).",
+   "action": "corrected",
+   "count": 2,
+   "samples": [
+    {
+     "row": 166719,
+     "train": "A3293"
+    },
+    {
+     "row": 166720,
+     "train": "A3293"
+    }
+   ]
+  },
+  {
+   "code": "train-starts-after-midnight",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Gimpo Goldline",
+   "line": "김포골드라인",
+   "message": "First time of the train is before 04:00; treated as the previous service day (+24h).",
+   "action": "corrected",
+   "count": 6,
+   "samples": [
+    {
+     "row": 102417,
+     "train": "3513"
+    },
+    {
+     "row": 102418,
+     "train": "2515"
+    },
+    {
+     "row": 102419,
+     "train": "3517"
+    },
+    {
+     "row": 102676,
+     "train": "2514"
+    },
+    {
+     "row": 102677,
+     "train": "3516"
+    },
+    {
+     "row": 102678,
+     "train": "3518"
+    }
+   ]
+  },
+  {
+   "code": "train-starts-after-midnight",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Shinbundang Line",
+   "line": "신분당선",
+   "message": "First time of the train is before 04:00; treated as the previous service day (+24h).",
+   "action": "corrected",
+   "count": 2,
+   "samples": [
+    {
+     "row": 131535,
+     "train": "B296"
+    },
+    {
+     "row": 131536,
+     "train": "B248"
+    }
+   ]
+  },
+  {
+   "code": "train-starts-after-midnight",
+   "severity": "info",
+   "source": "전체_도시철도운행정보_20260630.xlsx",
+   "operator": "Sillim Line",
+   "line": "수도권 경량도시철도 신림선",
+   "message": "First time of the train is before 04:00; treated as the previous service day (+24h).",
+   "action": "corrected",
+   "count": 10,
+   "samples": [
+    {
+     "row": 129517,
+     "train": "1375"
+    },
+    {
+     "row": 129518,
+     "train": "1376"
+    },
+    {
+     "row": 129519,
+     "train": "1377"
+    },
+    {
+     "row": 129520,
+     "train": "1378"
+    },
+    {
+     "row": 129521,
+     "train": "1379"
+    },
+    {
+     "row": 129522,
+     "train": "1380"
+    },
+    {
+     "row": 129523,
+     "train": "1381"
+    },
+    {
+     "row": 129524,
+     "train": "1382"
+    }
+   ]
+  }
+ ],
+ "unmatchedStationNames": 0,
+ "duplicateStationFindings": 2,
+ "duplicateTrainRecords": 0,
+ "stats": {
+  "groups": 3943,
+  "windows": 15772,
+  "windowsWithInterval": 15692,
+  "skippedPartialDepartures": 112
+ }
+}

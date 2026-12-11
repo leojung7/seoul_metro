@@ -1,0 +1,37 @@
+﻿operator,lineKey,stationId,stationKo,stationEn,registryCode,reason
+GTX-A,GTX-A,36,서울역,Seoul Station,X106,no timetable source for this line in the supplied files
+GTX-A,GTX-A,155,대곡,Daegok,X103,no timetable source for this line in the supplied files
+GTX-A,GTX-A,162,연신내,Yeonsinnae,X105,no timetable source for this line in the supplied files
+GTX-A,GTX-A,187,수서,Suseo,X108,no timetable source for this line in the supplied files
+GTX-A,GTX-A,404,운정중앙,Unjeongjungang,X101,no timetable source for this line in the supplied files
+GTX-A,GTX-A,405,킨텍스,Kintex,X102,no timetable source for this line in the supplied files
+GTX-A,GTX-A,406,성남,Seongnam,X109,no timetable source for this line in the supplied files
+GTX-A,GTX-A,407,구성,Guseong,X110,no timetable source for this line in the supplied files
+GTX-A,GTX-A,408,동탄,Dongtan,X111,no timetable source for this line in the supplied files
+Incheon Line 2,인천2호선,94,주안,Juan,I218,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,279,석남,Seongnam,I213,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,559,검단오류,Geomdan Oryu,I201,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,560,왕길,Wanggil,I202,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,561,검단사거리,Geomdan Sageori,I203,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,562,마전,Majeon,I204,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,563,완정,Wanjeong,I205,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,564,독정,Dokjeong,I206,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,565,검암,Geomam,I207,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,566,검바위,Geombawi,I208,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,567,아시아드경기장,Asiad Stadium,I209,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,568,서해구청,Seohae-gu Office,I210,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,569,가정,Gajeong,I211,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,570,가정중앙시장,Gajeong Jungang Market,I212,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,571,서부여성회관,West Woman's Community Center,I214,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,572,인천가좌,Incheon Gajwa,I215,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,573,가재울,Gajaeul,I216,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,574,주안국가산단,Juan National Industrial Complex,I217,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,575,시민공원,Citizens Park,I219,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,576,석바위시장,Seokbawi Market,I220,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,577,인천시청,Incheon City Hall,I221,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,578,석천사거리,Seokcheon Sageori,I222,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,579,모래내시장,Moraenae Market,I223,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,580,만수,Mansu,I224,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,581,남동구청,Namdong-gu Office,I225,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,582,인천대공원,Incheon Grand Park,I226,"source states only a headway range, no per-train times"
+Incheon Line 2,인천2호선,583,운연,Unyeon,I227,"source states only a headway range, no per-train times"

@@ -1,0 +1,49 @@
+﻿sourceFile,sourceLine,rows,layoutRows,status
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,1호선,88573,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,2호선,61861,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,3호선,42753,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,4호선,47569,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,5호선,50124,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,6호선,29635,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,7호선,49617,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,8호선,19077,{},ingested
+서울교통공사_서울 도시철도 열차운행시각표_20260901.csv,9호선,33898,{},ingested
+전체_도시철도운행정보_20260630.xlsx,경강선,2565,"{""stop"": 2565}",ingested
+전체_도시철도운행정보_20260630.xlsx,경부선,26710,{},out-of-scope: Korail section of Seoul Line 1 - not in the requested operator list
+전체_도시철도운행정보_20260630.xlsx,경의중앙선,16485,"{""stop"": 16485}",ingested
+전체_도시철도운행정보_20260630.xlsx,경인선,36197,{},out-of-scope: Korail section of Seoul Line 1 - not in the requested operator list
+전체_도시철도운행정보_20260630.xlsx,경춘선,4321,"{""stop"": 4321}",ingested
+전체_도시철도운행정보_20260630.xlsx,광주1호선,15881,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,김포골드라인,866,"{""packed"": 866}",ingested
+전체_도시철도운행정보_20260630.xlsx,대구도시철도 1호선,824,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,대구도시철도 2호선,824,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,대구도시철도 3호선,888,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,대전 도시철도 1호선,460,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,동해선,4342,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,부산 도시철도 1호선,1046,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,부산 도시철도 2호선,998,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,부산 도시철도 3호선,904,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,부산 도시철도 4호선,884,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,부산김해경전철,394,{},out-of-scope: Outside the Seoul-area station registry
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 1호선,1576,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 2호선,1818,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 3호선,773,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 4호선,896,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 5호선,774,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 6호선,591,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 7호선,752,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 8호선,566,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서울 도시철도 9호선,880,{},out-of-scope: Superseded: the dated Seoul Metro CSV already supplies Lines 1-9 in full
+전체_도시철도운행정보_20260630.xlsx,서해선,5936,"{""stop"": 5936}",ingested
+전체_도시철도운행정보_20260630.xlsx,수도권 경량도시철도 신림선,696,"{""packed"": 696}",ingested
+전체_도시철도운행정보_20260630.xlsx,수도권 경량도시철도 우이신설선,940,"{""packed"": 940}",ingested
+전체_도시철도운행정보_20260630.xlsx,수도권 도시철도 7호선,416,{},out-of-scope: Line 7 extension - not in the requested operator list
+전체_도시철도운행정보_20260630.xlsx,수인분당선,25697,"{""stop"": 25697}",ingested
+전체_도시철도운행정보_20260630.xlsx,신분당선,866,"{""packed"": 866}",ingested
+전체_도시철도운행정보_20260630.xlsx,안산과천선,33067,{},out-of-scope: Korail section of Seoul Line 4 - not in the requested operator list
+전체_도시철도운행정보_20260630.xlsx,에버라인,526,"{""band"": 516, ""packed"": 10}",ingested
+전체_도시철도운행정보_20260630.xlsx,의정부,793,"{""packed"": 793}",ingested
+전체_도시철도운행정보_20260630.xlsx,인천국제공항선,794,"{""packed"": 794}",ingested
+전체_도시철도운행정보_20260630.xlsx,인천지하철 1호선,574,"{""packed"": 574}",ingested
+전체_도시철도운행정보_20260630.xlsx,인천지하철 2호선,840,"{""range"": 840}",ingested
+전체_도시철도운행정보_20260630.xlsx,일산선,29065,{},out-of-scope: Korail section of Seoul Line 3 - not in the requested operator list

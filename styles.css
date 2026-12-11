@@ -638,3 +638,14 @@ body.picking #route-sum { display: none !important; }
 
 /* Lines grid: the secondary text of the selected tile must stay readable on the highlight colour */
 #lgrid button.on .mu { color: inherit; opacity: .92; }
+
+/* Timetable coverage dashboard */
+.tt-wrap { overflow-x: auto; }
+.tt-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tt-table th, .tt-table td { padding: 6px 8px; border-top: 1px solid var(--bd); text-align: left; vertical-align: top; }
+.tt-table td.num, .tt-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tt-bar { display: inline-block; width: 90px; height: 8px; border-radius: 4px; background: var(--bd); vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.tt-bar i { display: block; height: 100%; background: var(--ac); }
+.tt-missing { margin: 4px 0 0; padding-left: 16px; }
+.tt-table details summary { cursor: pointer; color: var(--mu); font-size: 11px; margin-top: 2px; }
+.interval-values small { font-size: 10px; }

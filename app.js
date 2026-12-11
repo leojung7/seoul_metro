@@ -111,7 +111,7 @@ const bi = (en, ko) => (S.lang === "ko" ? ko : (en === ko ? en : (/[()]/.test(en
 const nameHTML = (ko, en) => (S.lang === "ko" ? `<b>${esc(ko)}</b> <span class="mu">${esc(en)}</span>` : `<b>${esc(en)}</b> <span class="mu">${esc(ko)}</span>`);
 const STATIC_ATTRS = ["placeholder", "title", "aria-label"];
 function applyStaticI18n() {
-  const skip = el => el.closest("#ib, #rres, #lst, #lgrid, #lban, #cov-body, #route-sum, #pk-list, #pk-line-chips, #mobile-search-results, #fav-list, #lens, #dl, #gl, #gcnt, #cnt, #dnote, #fcnt, #ttl, #sch-lang, #pick-banner-txt, #toast, svg, script, style, [data-noi18n]");
+  const skip = el => el.closest("#ib, #rres, #lst, #lgrid, #lban, #cov-body, #tt-body, #route-sum, #pk-list, #pk-line-chips, #mobile-search-results, #fav-list, #lens, #dl, #gl, #gcnt, #cnt, #dnote, #fcnt, #ttl, #sch-lang, #pick-banner-txt, #toast, svg, script, style, [data-noi18n]");
   const tr = (orig) => (S.lang === "ko" ? ((window.KO || {})[orig.trim()] ?? null) : null);
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -387,17 +387,44 @@ function intervalDayData(s, g, day) {
   return line && line[day] ? line[day] : null;
 }
 function intervalText(record) {
+  if (record && record.basis === "stated-headway" && Number.isFinite(record.averageSeconds)) {
+    return `${fmtMin((record.averageSeconds / 60).toFixed(1))} (${t("published")})`;
+  }
   return record && record.intervalCount > 0 && Number.isFinite(record.averageSeconds)
     ? fmtMin((record.averageSeconds / 60).toFixed(1))
     : t("Unavailable");
 }
-function intervalDirectionsHTML(dayData, period) {
+// Service clock seconds -> HH:MM (24:10 is shown as 00:10).
+const clockText = sec => `${String(Math.floor(sec / 3600) % 24).padStart(2, "0")}:${String(Math.floor(sec % 3600 / 60)).padStart(2, "0")}`;
+// Lines added from the multi-operator timetable have no official 상행/하행 wording in the data, so their
+// directions are labelled by the most common terminus of the trains in that direction.
+function intervalDirectionLabel(g, direction) {
+  const labels = TRAIN_INTERVALS && TRAIN_INTERVALS.meta && TRAIN_INTERVALS.meta.directionLabels;
+  const dest = labels && labels[g] && labels[g][direction] && labels[g][direction][0];
+  return dest ? `→ ${S.lang === "ko" ? dest.ko : dest.en}` : t(direction);
+}
+function intervalRangeHTML(g, day) {
+  const ranges = TRAIN_INTERVALS && TRAIN_INTERVALS.meta && TRAIN_INTERVALS.meta.headwayRanges;
+  const byDir = ranges && ranges[g] && ranges[g][day];
+  if (!byDir) return "";
+  const all = Object.values(byDir);
+  const lo = Math.min(...all.map(r => r.minSeconds)), hi = Math.max(...all.map(r => r.maxSeconds));
+  const m = sec => (sec / 60).toFixed(1).replace(/\.0$/, "");
+  return `<span>${t("Published headway range")}: ${esc(fmtMin(`${m(lo)}–${m(hi)}`))} <small class="mu">(${t("no per-train times in the source")})</small></span>`;
+}
+function intervalDirectionsHTML(dayData, period, g, day) {
+  const range = !dayData && g ? intervalRangeHTML(g, day) : "";
+  if (range) return range;
   if (!dayData) return `<span class="mu">${t("Unavailable in supplied timetable")}</span>`;
   const directions = INTERVAL_DIRECTIONS.filter(direction => dayData[direction]);
   if (!directions.length) return `<span class="mu">${t("Unavailable in supplied timetable")}</span>`;
-  return directions.map(direction =>
-    `<span><b>${esc(t(direction))}</b> ${esc(intervalText(dayData[direction][period]))}</span>`
-  ).join(" · ");
+  return directions.map(direction => {
+    const rec = dayData[direction][period];
+    const detail = rec && rec.departureCount
+      ? ` <small class="mu">${rec.departureCount} ${t("trains")} · ${clockText(rec.firstSeconds)}–${clockText(rec.lastSeconds)}</small>`
+      : "";
+    return `<span><b>${esc(g ? intervalDirectionLabel(g, direction) : t(direction))}</b> ${esc(intervalText(rec))}${detail}</span>`;
+  }).join(" · ");
 }
 function intervalCard(s) {
   const day = S.intervalDay;
@@ -412,14 +439,14 @@ function intervalCard(s) {
   const rows = s.ln.map(g => {
     const dayData = intervalDayData(s, g, day);
     const periods = INTERVAL_PERIODS.map(period =>
-      `<div class="interval-row"><span class="interval-period">${t(period.label)} <small>${period.range}</small></span><span class="interval-values">${intervalDirectionsHTML(dayData, period.id)}</span></div>`
+      `<div class="interval-row"><span class="interval-period">${t(period.label)} <small>${period.range}</small></span><span class="interval-values">${intervalDirectionsHTML(dayData, period.id, g, day)}</span></div>`
     ).join("");
     return `<section class="interval-line"><div class="interval-line-heading">${lineBadge(g)}</div>${periods}</section>`;
   }).join("");
   return `<section class="card train-interval"><b>🚇 ${t("Typical Train Interval")}</b>
     <div class="interval-day-tabs" role="group" aria-label="${esc(t("Timetable day type"))}">${dayButtons}</div>
     ${rows}
-    <div class="mu interval-source">${t("Source")}: ${t("Official timetable")} · ${t("Intervals are averages of consecutive scheduled departures in each direction.")}</div>
+    <div class="mu interval-source">${t("Source")}: ${t("Official timetable")} · ${t("Intervals are averages of consecutive scheduled departures in each direction.")} ${t("Trains and first/last times are counted inside each period.")}</div>
   </section>`;
 }
 
@@ -2091,6 +2118,48 @@ $("#cov-close").onclick = () => closeModal(covModal);
 $("#cov-body").onclick = e => { const r = e.target.closest("[data-cov]"); if (!r) return; closeModal(covModal); tab("geo"); select(+r.dataset.cov, true); };
 $("#cov-body").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-cov]")) { e.preventDefault(); e.target.closest("[data-cov]").click(); } });
 
+// ---- Timetable coverage dashboard: which operators/stations have timetable data (built by tools/build_train_intervals.py) ----
+const ttModal = $("#tt-modal");
+const ttOperatorName = o => o.lineKeys.length > 1 ? t("Seoul Metro (Lines 1–9)") : LN(o.lineKeys[0]);
+function ttNumbers() {
+  const C = window.TIMETABLE_COVERAGE;
+  return C ? C.operators.map(o => ({ o, name: ttOperatorName(o) })) : [];
+}
+function renderTimetableCoverage() {
+  const C = window.TIMETABLE_COVERAGE;
+  if (!C) { $("#tt-body").innerHTML = `<div class="card">${t("Timetable coverage data is not loaded.")}</div>`; return; }
+  const T = C.totals;
+  const rows = ttNumbers().map(({ o, name }) => {
+    const reasonHTML = o.missingStations.length
+      ? `<ul class="tt-missing">${o.missingStations.map(m => `<li>${esc(S.lang === "ko" ? m.ko : m.en)} <span class="mu">— ${esc(t(m.reason))}</span></li>`).join("")}</ul>`
+      : "";
+    const noteText = S.lang === "ko" && o.noteKo ? o.noteKo : o.note;
+    const note = noteText ? `<p class="mu">${esc(noteText)}</p>` : "";
+    const detail = (note || reasonHTML)
+      ? `<details><summary>${t("Details")}</summary>${note}${reasonHTML}</details>` : "";
+    return `<tr><td><b>${esc(name)}</b>${detail}</td><td class="num">${o.covered}</td><td class="num">${o.missing}</td>
+      <td><div class="tt-bar" role="img" aria-label="${o.percent}%"><i style="width:${o.percent}%"></i></div><span class="num">${o.percent}%</span></td></tr>`;
+  }).join("");
+  $("#tt-body").innerHTML = `<div class="card">${t("Station-line pairs with timetable data: {c} of {t} ({p}%)", { c: T.coveredStationLinePairs, t: T.registryStationLinePairs, p: T.percentStationLinePairs })}<br>
+    <span class="mu">${t("Unique stations with at least one covered line: {u} of {s}", { u: T.uniqueStationsCovered, s: T.registryStations })}</span></div>
+    <div style="display:flex;gap:8px;align-items:center;margin:6px 0"><button type="button" id="tt-csv">${t("⬇ Export CSV")}</button>
+    <span class="mu">${t("Covered = per-train departure times, or a published headway band. Nothing is estimated.")}</span></div>
+    <div class="tt-wrap"><table class="tt-table"><thead><tr><th>${t("Operator")}</th><th>${t("Covered")}</th><th>${t("Missing")}</th><th>${t("Complete")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function timetableCoverageCSV() {
+  const lines = ttNumbers().map(({ o, name }) => [name, o.total, o.covered, o.missing, o.percent, o.perTrainTimes, o.publishedHeadwayOnly, o.withComputedHeadway]
+    .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+  return "\ufeffoperator,total_stations,covered_stations,missing_stations,percent_complete,per_train_times,published_headway_only,with_computed_headway\n" + lines.join("\n") + "\n";
+}
+$("#tt-body").addEventListener("click", e => {
+  if (!e.target.closest("#tt-csv")) return;
+  const csv = timetableCoverageCSV(); window.__lastTimetableCoverageCSV = csv;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "timetable-coverage.csv";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#tt-btn").onclick = () => { renderTimetableCoverage(); openModal(ttModal, "#tt-close"); };
+$("#tt-close").onclick = () => closeModal(ttModal);
+
 $("#pick-a-btn").onclick = () => openStationPicker("ra");
 $("#pick-b-btn").onclick = () => openStationPicker("rb");
 $("#picker-close").onclick = () => closeModal($("#picker-modal"));
@@ -2211,6 +2280,7 @@ function applyLanguage() {
   if (!$("#picker-modal").hidden) { $("#picker-title").textContent = pkTarget === "ra" ? t("🟢 Select Origin Station") : t("🔴 Select Destination Station"); setPickerMode($(".pk-mode.on") ? $(".pk-mode.on").dataset.mode : "search"); }
   if (!$("#search-modal").hidden) renderMobileSearch();
   if (!$("#cov-modal").hidden) renderCoverage();
+  if (!$("#tt-modal").hidden) renderTimetableCoverage();
   if (!$("#pick-banner").hidden) $("#pick-banner-txt").textContent = t(pkTarget === "ra" ? "Tap any station on the map to set Origin (🟢)" : "Tap any station on the map to set Destination (🔴)");
   if (S.routes && S.routes.length && $("#rres") && $("#rres").innerHTML) { try { doRoute(true); } catch (e) { console.warn(e); } }   // keeps the selected option
   renderRouteSummary();

@@ -1,0 +1,764 @@
+﻿operator,lineKey,stationId,stationKo,stationEn,registryCode,evidence,dayTypes,departureRecords
+Seoul Metro,1,0,연천,Yeoncheon,100-3,per-train-times,DAY/END/SAT,59
+Seoul Metro,1,1,전곡,Jeongok,100-2,per-train-times,DAY/END/SAT,118
+Seoul Metro,1,2,청산,Cheongsan,100-1,per-train-times,DAY/END/SAT,118
+Seoul Metro,1,3,소요산,Soyosan,100,per-train-times,DAY/END/SAT,173
+Seoul Metro,1,4,동두천,Dongducheon,101,per-train-times,DAY/END/SAT,294
+Seoul Metro,1,5,보산,Bosan,102,per-train-times,DAY/END/SAT,360
+Seoul Metro,1,6,동두천중앙,Dongducheonjungang,103,per-train-times,DAY/END/SAT,360
+Seoul Metro,1,7,지행,Jihaeng,104,per-train-times,DAY/END/SAT,360
+Seoul Metro,1,8,덕정,Deokjeong,105,per-train-times,DAY/END/SAT,360
+Seoul Metro,1,9,덕계,Deokgye,106,per-train-times,DAY/END/SAT,360
+Seoul Metro,1,10,양주,Yangju,107,per-train-times,DAY/END/SAT,460
+Seoul Metro,1,11,녹양,Nogyang,108,per-train-times,DAY/END/SAT,559
+Seoul Metro,1,12,가능,Ganeung,109,per-train-times,DAY/END/SAT,559
+Seoul Metro,1,13,의정부,Uijeongbu,110,per-train-times,DAY/END/SAT,631
+Seoul Metro,1,14,회룡,Hoeryong,111,per-train-times,DAY/END/SAT,703
+Seoul Metro,1,15,망월사,Mangwolsa,112,per-train-times,DAY/END/SAT,703
+Seoul Metro,1,16,도봉산,Dobongsan,113,per-train-times,DAY/END/SAT,703
+Seoul Metro,1,17,도봉,Dobong,114,per-train-times,DAY/END/SAT,703
+Seoul Metro,1,18,방학,Banghak,115,per-train-times,DAY/END/SAT,703
+Seoul Metro,1,19,창동,Chang-dong,116,per-train-times,DAY/END/SAT,706
+Seoul Metro,1,20,녹천,Nokcheon,117,per-train-times,DAY/END/SAT,708
+Seoul Metro,1,21,월계,Wolgye,118,per-train-times,DAY/END/SAT,708
+Seoul Metro,1,22,광운대,Kwangwoon Univ.,119,per-train-times,DAY/END/SAT,902
+Seoul Metro,1,23,석계,Seokgye,120,per-train-times,DAY/END/SAT,1099
+Seoul Metro,1,24,신이문,Sinimun,121,per-train-times,DAY/END/SAT,1099
+Seoul Metro,1,25,외대앞,Hankuk Univ. of Foreign Studies,122,per-train-times,DAY/END/SAT,1099
+Seoul Metro,1,26,회기,Hoegi,123,per-train-times,DAY/END/SAT,1099
+Seoul Metro,1,27,청량리,Cheongnyangni,124,per-train-times,DAY/END/SAT,1224
+Seoul Metro,1,28,제기동,Jegi-dong,125,per-train-times,DAY/END/SAT,1348
+Seoul Metro,1,29,신설동,Sinseol-dong,126,per-train-times,DAY/END/SAT,1348
+Seoul Metro,1,30,동묘앞,Dongmyo,127,per-train-times,DAY/END/SAT,1374
+Seoul Metro,1,31,동대문,Dongdaemun,128,per-train-times,DAY/END/SAT,1408
+Seoul Metro,1,32,종로5가,Jongno 5(o)-ga,129,per-train-times,DAY/END/SAT,1408
+Seoul Metro,1,33,종로3가,Jongno 3(sam)-ga,130,per-train-times,DAY/END/SAT,1408
+Seoul Metro,1,34,종각,Jonggak,131,per-train-times,DAY/END/SAT,1408
+Seoul Metro,1,35,시청,City Hall,132,per-train-times,DAY/END/SAT,1408
+Seoul Metro,1,36,서울역,Seoul Station,133,per-train-times,DAY/END/SAT,1406
+Seoul Metro,1,37,남영,Namyeong,134,per-train-times,DAY/END/SAT,1394
+Seoul Metro,1,38,용산,Yongsan,135,per-train-times,DAY/END/SAT,1634
+Seoul Metro,1,39,노량진,Noryangjin,136,per-train-times,DAY/END/SAT,1877
+Seoul Metro,1,40,대방,Daebang,137,per-train-times,DAY/END/SAT,1874
+Seoul Metro,1,41,신길,Singil,138,per-train-times,DAY/END/SAT,1874
+Seoul Metro,1,42,영등포,Yeongdeungpo,139,per-train-times,DAY/END/SAT,1941
+Seoul Metro,1,43,신도림,Sindorim,140,per-train-times,DAY/END/SAT,1998
+Seoul Metro,1,44,구로,Guro,141,per-train-times,DAY/END/SAT,2029
+Seoul Metro,1,45,가산디지털단지,Gasan Digital Complex,P142,per-train-times,DAY/END/SAT,895
+Seoul Metro,1,46,독산,Doksan,P143,per-train-times,DAY/END/SAT,895
+Seoul Metro,1,47,금천구청,Geumcheon-Gu Office,P144,per-train-times,DAY/END/SAT,898
+Seoul Metro,1,48,석수,Seoksu,P145,per-train-times,DAY/END/SAT,775
+Seoul Metro,1,49,관악,Gwanak,P146,per-train-times,DAY/END/SAT,775
+Seoul Metro,1,50,안양,Anyang,P147,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,51,명학,Myeonghak,P148,per-train-times,DAY/END/SAT,775
+Seoul Metro,1,52,금정,Geumjeong,P149,per-train-times,DAY/END/SAT,775
+Seoul Metro,1,53,군포,Gunpo,P150,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,54,당정,Dangjeong,P151,per-train-times,DAY/END/SAT,775
+Seoul Metro,1,55,의왕,Uiwang,P152,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,56,성균관대,Sungkyunkwan Univ.,P153,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,57,화서,Hwaseo,P154,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,58,수원,Suwon,P155,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,59,세류,Seryu,P156,per-train-times,DAY/END/SAT,778
+Seoul Metro,1,60,병점,Byeongjeom,P157,per-train-times,DAY/END/SAT,772
+Seoul Metro,1,61,세마,Sema,P158,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,62,오산대,Osan College,P159,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,63,오산,Osan,P160,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,64,진위,Jinwi,P161,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,65,송탄,Songtan,P162,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,66,서정리,Seojeong-ri,P163,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,67,평택지제,PyeongtaekJije,P164,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,68,평택,Pyeongtaek,P165,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,69,성환,Seonghwan,P166,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,70,직산,Jiksan,P167,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,71,두정,Dujeong,P168,per-train-times,DAY/END/SAT,494
+Seoul Metro,1,72,천안,Cheonan,P169,per-train-times,DAY/END/SAT,359
+Seoul Metro,1,73,봉명,Bongmyeong,P170,per-train-times,DAY/END/SAT,226
+Seoul Metro,1,74,쌍용,Ssangyong,P171,per-train-times,DAY/END/SAT,226
+Seoul Metro,1,75,아산,Asan,P172,per-train-times,DAY/END/SAT,226
+Seoul Metro,1,76,탕정,Tangjeong,P173,per-train-times,DAY/END/SAT,226
+Seoul Metro,1,77,배방,Baebang,P174,per-train-times,DAY/END/SAT,226
+Seoul Metro,1,78,온양온천,Onyang oncheon,P176,per-train-times,DAY/END/SAT,226
+Seoul Metro,1,79,신창,Sinchang,P177,per-train-times,DAY/END/SAT,114
+Seoul Metro,1,80,구일,Guil,142,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,81,개봉,Gaebong,143,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,82,오류동,Oryu-dong,144,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,83,온수,Onsu,145,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,84,역곡,Yeokgok,146,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,85,소사,Sosa,147,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,86,부천,Bucheon,148,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,87,중동,Jung-dong,149,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,88,송내,Songnae,150,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,89,부개,Bugae,151,per-train-times,DAY/END/SAT,1163
+Seoul Metro,1,90,부평,Bupyeong,152,per-train-times,DAY/END/SAT,1150
+Seoul Metro,1,91,백운,Baegun,153,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,92,동암,Dongam,154,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,93,간석,Ganseok,155,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,94,주안,Juan,156,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,95,도화,Dohwa,157,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,96,제물포,Jemulpo,158,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,97,도원,Dowon,159,per-train-times,DAY/END/SAT,1136
+Seoul Metro,1,98,동인천,Dongincheon,160,per-train-times,DAY/END/SAT,900
+Seoul Metro,1,99,인천,Incheon,161,per-train-times,DAY/END/SAT,329
+Seoul Metro,1,100,광명,Gwangmyeong,P144-1,per-train-times,DAY/END/SAT,60
+Seoul Metro,1,101,서동탄,Seodongtan,P157-1,per-train-times,DAY/END/SAT,136
+Seoul Metro,2,29,신설동,Sinseol-dong,211-4,per-train-times,DAY/END/SAT,321
+Seoul Metro,2,35,시청,City Hall,201,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,43,신도림,Sindorim,234,per-train-times,DAY/END/SAT,1577
+Seoul Metro,2,102,을지로입구,Euljiro 1(il)-ga,202,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,103,을지로3가,Euljiro 3(sam)-ga,203,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,104,을지로4가,Euljiro 4(sa)-ga,204,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,105,동대문역사문화공원,Dongdaemun History  Culture Park,205,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,106,신당,Sindang,206,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,107,상왕십리,Sangwangsimni,207,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,108,왕십리,Wangsimni,208,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,109,한양대,Hanyang Univ.,209,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,110,뚝섬,Ttukseom,210,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,111,성수,Seongsu,211,per-train-times,DAY/END/SAT,1578
+Seoul Metro,2,112,건대입구,Konkuk Univ.,212,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,113,구의,Guui,213,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,114,강변,Gangbyeon,214,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,115,잠실나루,Jamsillaru,215,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,116,잠실,Jamsil,216,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,117,잠실새내,Jamsilsaenae,217,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,118,종합운동장,Sports Complex,218,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,119,삼성,Samseong,219,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,120,선릉,Seolleung,220,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,121,역삼,Yeoksam,221,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,122,강남,Gangnam,222,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,123,교대,Seoul Nat`l Univ. of Education,223,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,124,서초,Seocho,224,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,125,방배,Bangbae,225,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,126,사당,Sadang,226,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,127,낙성대,Nakseongdae,227,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,128,서울대입구,Seoul Nat`l Univ.,228,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,129,봉천,Bongcheon,229,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,130,신림,Sillim,230,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,131,신대방,Sindaebang,231,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,132,구로디지털단지,Guro Digital Complex,232,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,133,대림,Daerim,233,per-train-times,DAY/END/SAT,1261
+Seoul Metro,2,134,문래,Mullae,235,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,135,영등포구청,Yeongdeungpo-gu Office,236,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,136,당산,Dangsan,237,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,137,합정,Hapjeong,238,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,138,홍대입구,Hongik Univ.,239,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,139,신촌,Sinchon,240,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,140,이대,Ewha Womans Univ.,241,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,141,아현,Ahyeon,242,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,142,충정로,Chungjeongno,243,per-train-times,DAY/END/SAT,1253
+Seoul Metro,2,143,용답,Yongdap,211-1,per-train-times,DAY/END/SAT,642
+Seoul Metro,2,144,신답,Sindap,211-2,per-train-times,DAY/END/SAT,642
+Seoul Metro,2,145,용두,Yongdu,211-3,per-train-times,DAY/END/SAT,642
+Seoul Metro,2,146,도림천,Dorimcheon,234-1,per-train-times,DAY/END/SAT,642
+Seoul Metro,2,147,양천구청,Yangcheon-gu Office,234-2,per-train-times,DAY/END/SAT,644
+Seoul Metro,2,148,신정네거리,Sinjeongnegeori,234-3,per-train-times,DAY/END/SAT,644
+Seoul Metro,2,149,까치산,Kkachisan,234-4,per-train-times,DAY/END/SAT,322
+Seoul Metro,3,33,종로3가,Jongno 3(sam)-ga,329,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,103,을지로3가,Euljiro 3(sam)-ga,330,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,123,교대,Seoul Nat`l Univ. of Education,340,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,150,대화,Daehwa,309,per-train-times,DAY/END/SAT,348
+Seoul Metro,3,151,주엽,Juyeop,310,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,152,정발산,Jeongbalsan,311,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,153,마두,Madu,312,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,154,백석,Baekseok,313,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,155,대곡,Daegok,314,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,156,화정,Hwajeong,315,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,157,원당,Wondang,316,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,158,원흥,Wonheung,317,per-train-times,DAY/END/SAT,696
+Seoul Metro,3,159,삼송,Samsong,318,per-train-times,DAY/END/SAT,672
+Seoul Metro,3,160,지축,Jichuk,319,per-train-times,DAY/END/SAT,640
+Seoul Metro,3,161,구파발,Gupabal,320,per-train-times,DAY/END/SAT,851
+Seoul Metro,3,162,연신내,Yeonsinnae,321,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,163,불광,Bulgwang,322,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,164,녹번,Nokbeon,323,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,165,홍제,Hongje,324,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,166,무악재,Muakjae,325,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,167,독립문,Dongnimmun,326,per-train-times,DAY/END/SAT,1073
+Seoul Metro,3,168,경복궁,Gyeongbokgung,327,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,169,안국,Anguk,328,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,170,충무로,Chungmuro,331,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,171,동대입구,Dongguk Univ.,332,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,172,약수,Yaksu,333,per-train-times,DAY/END/SAT,1073
+Seoul Metro,3,173,금호,Geumho,334,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,174,옥수,Oksu,335,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,175,압구정,Apgujeong,336,per-train-times,DAY/END/SAT,1073
+Seoul Metro,3,176,신사,Sinsa,337,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,177,잠원,Jamwon,338,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,178,고속터미널,Express Bus Terminal,339,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,179,남부터미널,Nambu Bus Terminal,341,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,180,양재,Yangjae,342,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,181,매봉,Maebong,343,per-train-times,DAY/END/SAT,1076
+Seoul Metro,3,182,도곡,Dogok,344,per-train-times,DAY/END/SAT,1073
+Seoul Metro,3,183,대치,Daechi,345,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,184,학여울,Hangnyeoul,346,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,185,대청,Daecheong,347,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,186,일원,Irwon,348,per-train-times,DAY/END/SAT,1070
+Seoul Metro,3,187,수서,Suseo,349,per-train-times,DAY/END/SAT,1020
+Seoul Metro,3,188,가락시장,Garak Market,350,per-train-times,DAY/END/SAT,983
+Seoul Metro,3,189,경찰병원,National Police Hospital,351,per-train-times,DAY/END/SAT,983
+Seoul Metro,3,190,오금,Ogeum,352,per-train-times,DAY/END/SAT,498
+Seoul Metro,4,19,창동,Chang-dong,412,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,31,동대문,Dongdaemun,421,per-train-times,DAY/END/SAT,1248
+Seoul Metro,4,36,서울역,Seoul Station,426,per-train-times,DAY/END/SAT,1245
+Seoul Metro,4,52,금정,Geumjeong,443,per-train-times,DAY/END/SAT,681
+Seoul Metro,4,105,동대문역사문화공원,Dongdaemun History  Culture Park,422,per-train-times,DAY/END/SAT,1248
+Seoul Metro,4,126,사당,Sadang,433,per-train-times,DAY/END/SAT,959
+Seoul Metro,4,170,충무로,Chungmuro,423,per-train-times,DAY/END/SAT,1248
+Seoul Metro,4,191,진접,Jinjeop,405,per-train-times,DAY/END/SAT,194
+Seoul Metro,4,192,오남,Onam,406,per-train-times,DAY/END/SAT,388
+Seoul Metro,4,193,별내별가람,Byeollae Byeolgaram,408,per-train-times,DAY/END/SAT,388
+Seoul Metro,4,194,불암산,Buramsan,409,per-train-times,DAY/END/SAT,812
+Seoul Metro,4,195,상계,Sanggye,410,per-train-times,DAY/END/SAT,1237
+Seoul Metro,4,196,노원,Nowon,411,per-train-times,DAY/END/SAT,1240
+Seoul Metro,4,197,쌍문,Ssangmun,413,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,198,수유,Suyu,414,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,199,미아,Mia,415,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,200,미아사거리,Miasageori,416,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,201,길음,Gireum,417,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,202,성신여대입구,Sungshin Women`s Univ.,418,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,203,한성대입구,Hansung Univ.,419,per-train-times,DAY/END/SAT,1245
+Seoul Metro,4,204,혜화,Hyehwa,420,per-train-times,DAY/END/SAT,1248
+Seoul Metro,4,205,명동,Myeong-dong,424,per-train-times,DAY/END/SAT,1248
+Seoul Metro,4,206,회현,Hoehyeon,425,per-train-times,DAY/END/SAT,1248
+Seoul Metro,4,207,숙대입구,Sookmyung Women`s Univ.,427,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,208,삼각지,Samgakji,428,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,209,신용산,Sinyongsan,429,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,210,이촌,Ichon,430,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,211,동작,Dongjak,431,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,212,총신대입구,Chongshin Univ.,432,per-train-times,DAY/END/SAT,1242
+Seoul Metro,4,213,남태령,Namtaeryeong,434,per-train-times,DAY/END/SAT,679
+Seoul Metro,4,214,선바위,Seonbawi,435,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,215,경마공원,Seoul Racecourse Park,436,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,216,대공원,Seoul Grand Park,437,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,217,과천,Gwacheon,438,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,218,정부과천청사,Government Complex Gwacheon,439,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,219,인덕원,Indeogwon,440,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,220,평촌,Pyeongchon,441,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,221,범계,Beomgye,442,per-train-times,DAY/END/SAT,676
+Seoul Metro,4,222,산본,Sanbon,444,per-train-times,DAY/END/SAT,684
+Seoul Metro,4,223,수리산,Surisan,445,per-train-times,DAY/END/SAT,674
+Seoul Metro,4,224,대야미,Daeyami,446,per-train-times,DAY/END/SAT,674
+Seoul Metro,4,225,반월,Banwol,447,per-train-times,DAY/END/SAT,674
+Seoul Metro,4,226,상록수,Sangnoksu,448,per-train-times,DAY/END/SAT,681
+Seoul Metro,4,227,한대앞,Hanyang Univ. at Ansan,449,per-train-times,DAY/END/SAT,674
+Seoul Metro,4,228,중앙,Jungang,450,per-train-times,DAY/END/SAT,681
+Seoul Metro,4,229,고잔,Gojan,451,per-train-times,DAY/END/SAT,674
+Seoul Metro,4,230,초지,Choji,452,per-train-times,DAY/END/SAT,681
+Seoul Metro,4,231,안산,Ansan,453,per-train-times,DAY/END/SAT,631
+Seoul Metro,4,232,신길온천,Neunggil,454,per-train-times,DAY/END/SAT,579
+Seoul Metro,4,233,정왕,Jeongwang,455,per-train-times,DAY/END/SAT,586
+Seoul Metro,4,234,오이도,Oido,456,per-train-times,DAY/END/SAT,295
+Seoul Metro,5,33,종로3가,Jongno 3(sam)-ga,534,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,41,신길,Singil,525,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,104,을지로4가,Euljiro 4(sa)-ga,535,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,105,동대문역사문화공원,Dongdaemun History  Culture Park,536,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,108,왕십리,Wangsimni,540,per-train-times,DAY/END/SAT,1049
+Seoul Metro,5,135,영등포구청,Yeongdeungpo-gu Office,523,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,142,충정로,Chungjeongno,531,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,149,까치산,Kkachisan,518,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,190,오금,Ogeum,P552,per-train-times,DAY/END/SAT,546
+Seoul Metro,5,249,군자,Gunja,544,per-train-times,DAY/END/SAT,1049
+Seoul Metro,5,287,천호,Cheonho,547,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,303,김포공항,Gimpo Intl. Airport,512,per-train-times,DAY/END/SAT,1043
+Seoul Metro,5,315,여의도,Yeouido,526,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,331,올림픽공원,Olympic Park,P550,per-train-times,DAY/END/SAT,546
+Seoul Metro,5,334,방화,Banghwa,510,per-train-times,DAY/END/SAT,522
+Seoul Metro,5,335,개화산,Gaehwasan,511,per-train-times,DAY/END/SAT,1043
+Seoul Metro,5,336,송정,Songjeong,513,per-train-times,DAY/END/SAT,1043
+Seoul Metro,5,337,마곡,Magok,514,per-train-times,DAY/END/SAT,1043
+Seoul Metro,5,338,발산,Balsan,515,per-train-times,DAY/END/SAT,1043
+Seoul Metro,5,339,우장산,Ujangsan,516,per-train-times,DAY/END/SAT,1043
+Seoul Metro,5,340,화곡,Hwagok,517,per-train-times,DAY/END/SAT,1046
+Seoul Metro,5,341,신정,Sinjeong,519,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,342,목동,Mok-dong,520,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,343,오목교,Omokgyo,521,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,344,양평,Yangpyeong,522,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,345,영등포시장,Yeongdeungpo Market,524,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,346,여의나루,Yeouinaru,527,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,347,마포,Mapo,528,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,348,공덕,Gongdeok,529,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,349,애오개,Aeogae,530,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,350,서대문,Seodaemun,532,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,351,광화문,Gwanghwamun,533,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,352,청구,Cheonggu,537,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,353,신금호,Singeumho,538,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,354,행당,Haengdang,539,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,355,마장,Majang,541,per-train-times,DAY/END/SAT,1050
+Seoul Metro,5,356,답십리,Dapsimni,542,per-train-times,DAY/END/SAT,1050
+Seoul Metro,5,357,장한평,Janghanpyeong,543,per-train-times,DAY/END/SAT,1050
+Seoul Metro,5,358,아차산,Achasan,545,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,359,광나루,Gwangnaru,546,per-train-times,DAY/END/SAT,1048
+Seoul Metro,5,360,강동,Gangdong,548,per-train-times,DAY/END/SAT,1081
+Seoul Metro,5,361,길동,Gil-dong,549,per-train-times,DAY/END/SAT,541
+Seoul Metro,5,362,굽은다리,Gubeundari,550,per-train-times,DAY/END/SAT,541
+Seoul Metro,5,363,명일,Myeongil,551,per-train-times,DAY/END/SAT,541
+Seoul Metro,5,364,고덕,Godeok,552,per-train-times,DAY/END/SAT,541
+Seoul Metro,5,365,상일동,Sangil-dong,553,per-train-times,DAY/END/SAT,543
+Seoul Metro,5,366,강일,Gangil,554,per-train-times,DAY/END/SAT,508
+Seoul Metro,5,367,미사,Misa,555,per-train-times,DAY/END/SAT,517
+Seoul Metro,5,368,하남풍산,Hanam Pungsan,556,per-train-times,DAY/END/SAT,510
+Seoul Metro,5,369,하남시청,Hanam City Hall,557,per-train-times,DAY/END/SAT,510
+Seoul Metro,5,370,하남검단산,Hanam Geomdansan,558,per-train-times,DAY/END/SAT,264
+Seoul Metro,5,371,둔촌동,Dunchon-dong,P549,per-train-times,DAY/END/SAT,562
+Seoul Metro,5,372,방이,Bangi,P551,per-train-times,DAY/END/SAT,546
+Seoul Metro,5,373,개롱,Gaerong,P553,per-train-times,DAY/END/SAT,546
+Seoul Metro,5,374,거여,Geoyeo,P554,per-train-times,DAY/END/SAT,546
+Seoul Metro,5,375,마천,Macheon,P555,per-train-times,DAY/END/SAT,276
+Seoul Metro,6,23,석계,Seokgye,644,per-train-times,DAY/END/SAT,812
+Seoul Metro,6,30,동묘앞,Dongmyo,636,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,106,신당,Sindang,635,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,137,합정,Hapjeong,622,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,162,연신내,Yeonsinnae,614,per-train-times,DAY/END/SAT,407
+Seoul Metro,6,163,불광,Bulgwang,612,per-train-times,DAY/END/SAT,407
+Seoul Metro,6,172,약수,Yaksu,633,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,208,삼각지,Samgakji,628,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,241,태릉입구,Taereung,645,per-train-times,DAY/END/SAT,812
+Seoul Metro,6,348,공덕,Gongdeok,626,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,352,청구,Cheonggu,634,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,376,응암,Eungam,610,per-train-times,DAY/END/SAT,813
+Seoul Metro,6,377,역촌,Yeokchon,611,per-train-times,DAY/END/SAT,407
+Seoul Metro,6,378,독바위,Dokbawi,613,per-train-times,DAY/END/SAT,407
+Seoul Metro,6,379,구산,Gusan,615,per-train-times,DAY/END/SAT,407
+Seoul Metro,6,380,새절,Saejeol,616,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,381,증산,Jeungsan,617,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,382,디지털미디어시티,Digital Media City,618,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,383,월드컵경기장,World Cup Stadium,619,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,384,마포구청,Mapo-gu Office,620,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,385,망원,Mangwon,621,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,386,상수,Sangsu,623,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,387,광흥창,Gwangheungchang,624,per-train-times,DAY/END/SAT,816
+Seoul Metro,6,388,대흥,Daeheung,625,per-train-times,DAY/END/SAT,815
+Seoul Metro,6,389,효창공원앞,Hyochang park,627,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,390,녹사평,Noksapyeong,629,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,391,이태원,Itaewon,630,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,392,한강진,Hangangjin,631,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,393,버티고개,Beotigogae,632,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,394,창신,Changsin,637,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,395,보문,Bomun,638,per-train-times,DAY/END/SAT,814
+Seoul Metro,6,396,안암,Anam,639,per-train-times,DAY/END/SAT,815
+Seoul Metro,6,397,고려대,Korea Univ.,640,per-train-times,DAY/END/SAT,815
+Seoul Metro,6,398,월곡,Wolgok,641,per-train-times,DAY/END/SAT,815
+Seoul Metro,6,399,상월곡,Sangwolgok,642,per-train-times,DAY/END/SAT,815
+Seoul Metro,6,400,돌곶이,Dolgoji,643,per-train-times,DAY/END/SAT,812
+Seoul Metro,6,401,화랑대,Hwarangdae,646,per-train-times,DAY/END/SAT,812
+Seoul Metro,6,402,봉화산,Bonghwasan,647,per-train-times,DAY/END/SAT,551
+Seoul Metro,6,403,신내,Sinnae,648,per-train-times,DAY/END/SAT,147
+Seoul Metro,7,16,도봉산,Dobongsan,710,per-train-times,DAY/END/SAT,755
+Seoul Metro,7,45,가산디지털단지,Gasan Digital Complex,746,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,83,온수,Onsu,750,per-train-times,DAY/END/SAT,815
+Seoul Metro,7,112,건대입구,Konkuk Univ.,727,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,133,대림,Daerim,744,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,178,고속터미널,Express Bus Terminal,734,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,196,노원,Nowon,713,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,212,총신대입구,Chongshin Univ.,736,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,235,장암,Jangam,709,per-train-times,DAY/END/SAT,239
+Seoul Metro,7,236,수락산,Suraksan,711,per-train-times,DAY/END/SAT,1034
+Seoul Metro,7,237,마들,Madeul,712,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,238,중계,Junggye,714,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,239,하계,Hagye,715,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,240,공릉,Gongneung,716,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,241,태릉입구,Taereung,717,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,242,먹골,Meokgol,718,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,243,중화,Junghwa,719,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,244,상봉,Sangbong,720,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,245,면목,Myeonmok,721,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,246,사가정,Sagajeong,722,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,247,용마산,Yongmasan,723,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,248,중곡,Junggok,724,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,249,군자,Gunja,725,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,250,어린이대공원,Children's Grand Park,726,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,251,자양,Jayang,728,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,252,청담,Cheongdam,729,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,253,강남구청,Gangnam-gu Office,730,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,254,학동,Hak-dong,731,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,255,논현,Nonhyeon,732,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,256,반포,Banpo,733,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,257,내방,Naebang,735,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,258,남성,Namseong,737,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,259,숭실대입구,Soongsil Univ.,738,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,260,상도,Sangdo,739,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,261,장승배기,Jangseungbaegi,740,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,262,신대방삼거리,Sindaebangsamgeori,741,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,263,보라매,Boramae,742,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,264,신풍,Sinpung,743,per-train-times,DAY/END/SAT,1038
+Seoul Metro,7,265,남구로,Namguro,745,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,266,철산,Cheolsan,747,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,267,광명사거리,Gwangmyeongsageori,748,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,268,천왕,Cheonwang,749,per-train-times,DAY/END/SAT,1035
+Seoul Metro,7,269,까치울,Kkachiul,751,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,270,부천종합운동장,Bucheon Stadium,752,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,271,춘의,Chunui,753,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,272,신중동,Sinjung-dong,754,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,273,부천시청,Bucheon City Hall,755,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,274,상동,Sang-dong,756,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,275,삼산체육관,Samsan Gymnasium,757,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,276,굴포천,Gulpocheon,758,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,277,부평구청,Bupyeong-gu Office,759,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,278,산곡,Sangok,760,per-train-times,DAY/END/SAT,598
+Seoul Metro,7,279,석남,Seongnam,761,per-train-times,DAY/END/SAT,299
+Seoul Metro,8,116,잠실,Jamsil,814,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,188,가락시장,Garak Market,817,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,280,별내,Byeollae,804,per-train-times,DAY/END/SAT,395
+Seoul Metro,8,281,다산,Dasan,805,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,282,동구릉,Donggureung,806,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,283,구리,Guri,807,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,284,장자호수공원,Jangja Lake Park,808,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,285,암사역사공원,Amsa History Park,809,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,286,암사,Amsa,810,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,287,천호,Cheonho,811,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,288,강동구청,Gangdong-gu Office,812,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,289,몽촌토성,Mongchontoseong,813,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,290,석촌,Seokchon,815,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,291,송파,Songpa,816,per-train-times,DAY/END/SAT,796
+Seoul Metro,8,292,문정,Munjeong,818,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,293,장지,Jangji,819,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,294,복정,Bokjeong,820,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,295,남위례,Namwirye,821,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,296,산성,Sanseong,822,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,297,남한산성입구,Namhansanseong,823,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,298,단대오거리,Dandaeogeori,824,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,299,신흥,Sinheung,825,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,300,수진,Sujin,826,per-train-times,DAY/END/SAT,793
+Seoul Metro,8,301,모란,Moran,827,per-train-times,DAY/END/SAT,395
+Seoul Metro,9,39,노량진,Noryangjin,917,per-train-times,DAY/END/SAT,1242
+Seoul Metro,9,118,종합운동장,Sports Complex,930,per-train-times,DAY/END/SAT,1238
+Seoul Metro,9,136,당산,Dangsan,913,per-train-times,DAY/END/SAT,1239
+Seoul Metro,9,178,고속터미널,Express Bus Terminal,923,per-train-times,DAY/END/SAT,1242
+Seoul Metro,9,211,동작,Dongjak,920,per-train-times,DAY/END/SAT,1242
+Seoul Metro,9,290,석촌,Seokchon,933,per-train-times,DAY/END/SAT,1240
+Seoul Metro,9,302,개화,Gaehwa,901,per-train-times,DAY/END/SAT,316
+Seoul Metro,9,303,김포공항,Gimpo Intl. Airport,902,per-train-times,DAY/END/SAT,933
+Seoul Metro,9,304,공항시장,Airport Market,903,per-train-times,DAY/END/SAT,636
+Seoul Metro,9,305,신방화,Sinbanghwa,904,per-train-times,DAY/END/SAT,636
+Seoul Metro,9,306,마곡나루,Magongnaru,905,per-train-times,DAY/END/SAT,1238
+Seoul Metro,9,307,양천향교,Yangcheon Hyanggyo,906,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,308,가양,Gayang,907,per-train-times,DAY/END/SAT,1236
+Seoul Metro,9,309,증미,Jeungmi,908,per-train-times,DAY/END/SAT,634
+Seoul Metro,9,310,등촌,Deungchon,909,per-train-times,DAY/END/SAT,634
+Seoul Metro,9,311,염창,Yeomchang,910,per-train-times,DAY/END/SAT,1236
+Seoul Metro,9,312,신목동,Sinmokdong,911,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,313,선유도,Seonyudo,912,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,314,국회의사당,National Assembly,914,per-train-times,DAY/END/SAT,634
+Seoul Metro,9,315,여의도,Yeouido,915,per-train-times,DAY/END/SAT,1239
+Seoul Metro,9,316,샛강,Saetgang,916,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,317,노들,Nodeul,918,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,318,흑석,Heukseok,919,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,319,구반포,Gubanpo,921,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,320,신반포,Sinbanpo,922,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,321,사평,Sapyeong,924,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,322,신논현,Sinnonhyeon,925,per-train-times,DAY/END/SAT,1240
+Seoul Metro,9,323,언주,Eonju,926,per-train-times,DAY/END/SAT,638
+Seoul Metro,9,324,선정릉,Seonjeongneung,927,per-train-times,DAY/END/SAT,1238
+Seoul Metro,9,325,삼성중앙,Samseong Jungang,928,per-train-times,DAY/END/SAT,638
+Seoul Metro,9,326,봉은사,Bongeunsa,929,per-train-times,DAY/END/SAT,1238
+Seoul Metro,9,327,삼전,Samjeon,931,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,328,석촌고분,Seokchon Gobun,932,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,329,송파나루,Songpanaru,934,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,330,한성백제,Hanseong Baekje,935,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,331,올림픽공원,Olympic Park,936,per-train-times,DAY/END/SAT,1240
+Seoul Metro,9,332,둔촌오륜,Dunchon Oryun,937,per-train-times,DAY/END/SAT,640
+Seoul Metro,9,333,중앙보훈병원,VHS Medical Center,938,per-train-times,DAY/END/SAT,619
+Shinbundang Line,신분당선,122,강남,Gangnam,D7,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,176,신사,Sinsa,D4,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,180,양재,Yangjae,D8,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,255,논현,Nonhyeon,D5,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,322,신논현,Sinnonhyeon,D6,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,409,판교,Pangyo,D11,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,475,정자,Jeongja,D12,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,476,미금,Migeum,D13,per-train-times,DAY/END/SAT,844
+Shinbundang Line,신분당선,513,양재시민의숲,Yangjae Citizen's Forest,D9,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,514,청계산입구,Cheonggyesan,D10,per-train-times,DAY/END/SAT,862
+Shinbundang Line,신분당선,515,동천,Dongcheon,D14,per-train-times,DAY/END/SAT,844
+Shinbundang Line,신분당선,516,수지구청,Suji-gu office,D15,per-train-times,DAY/END/SAT,844
+Shinbundang Line,신분당선,517,성복,Seongbok,D16,per-train-times,DAY/END/SAT,844
+Shinbundang Line,신분당선,518,상현,Sanghyeon,D17,per-train-times,DAY/END/SAT,844
+Shinbundang Line,신분당선,519,광교중앙,GwanggyoJungang,D18,per-train-times,DAY/END/SAT,844
+Shinbundang Line,신분당선,520,광교,Gwanggyo,D19,per-train-times,DAY/END/SAT,844
+Suin-Bundang Line,수인분당선,27,청량리,Cheongnyangni,K209,per-train-times,DAY/END,28
+Suin-Bundang Line,수인분당선,58,수원,Suwon,K245,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,99,인천,Incheon,K272,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,108,왕십리,Wangsimni,K210,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,120,선릉,Seolleung,K215,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,182,도곡,Dogok,K217,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,187,수서,Suseo,K221,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,227,한대앞,Hanyang Univ. at Ansan,K251,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,228,중앙,Jungang,K252,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,229,고잔,Gojan,K253,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,230,초지,Choji,K254,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,231,안산,Ansan,K255,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,232,신길온천,Neunggil,K256,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,233,정왕,Jeongwang,K257,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,234,오이도,Oido,K258,per-train-times,DAY/END,323
+Suin-Bundang Line,수인분당선,253,강남구청,Gangnam-gu Office,K213,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,294,복정,Bokjeong,K222,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,301,모란,Moran,K225,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,324,선정릉,Seonjeongneung,K214,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,407,구성,Guseong,K235,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,410,이매,Imae,K227,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,464,서울숲,Seoul-forest,K211,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,465,압구정로데오,Apgujeong rodeo,K212,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,466,한티,Hanti,K216,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,467,구룡,Guryong,K218,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,468,개포동,Gaepo-dong,K219,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,469,대모산입구,Daemosan,K220,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,470,가천대,Gachon Univ.,K223,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,471,태평,Taepyeong,K224,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,472,야탑,Yatap,K226,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,473,서현,Seohyeon,K228,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,474,수내,Sunae,K229,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,475,정자,Jeongja,K230,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,476,미금,Migeum,K231,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,477,오리,Ori,K232,per-train-times,DAY/END,596
+Suin-Bundang Line,수인분당선,478,죽전,Jukjeon,K233,per-train-times,DAY/END,632
+Suin-Bundang Line,수인분당선,479,보정,Bojeong,K234,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,480,신갈,Singal,K236,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,481,기흥,Giheung,K237,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,482,상갈,Sanggal,K238,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,483,청명,Cheongmyeong,K239,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,484,영통,Yeongtong,K240,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,485,망포,Mangpo,K241,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,486,매탄권선,MaetanGwonseon,K242,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,487,수원시청,Suwon City Hall,K243,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,488,매교,Maegyo,K244,per-train-times,DAY/END,376
+Suin-Bundang Line,수인분당선,489,고색,Gosaek,K246,per-train-times,DAY/END,380
+Suin-Bundang Line,수인분당선,490,오목천,Omokcheon,K247,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,491,어천,Eocheon,K248,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,492,야목,Yamok,K249,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,493,사리,Sari,K250,per-train-times,DAY/END,180
+Suin-Bundang Line,수인분당선,494,달월,Dalwol,K259,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,495,월곶,Wolgot,K260,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,496,소래포구,Soraepogu,K261,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,497,인천논현,Incheon Nonhyeon,K262,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,498,호구포,Hogupo,K263,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,499,남동인더스파크,Namdong Induspark,K264,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,500,원인재,Woninjae,K265,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,501,연수,Yeonsu,K266,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,502,송도,Songdo,K267,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,503,인하대,Inha Univ.,K269,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,504,숭의,Sungui,K270,per-train-times,DAY/END,318
+Suin-Bundang Line,수인분당선,505,신포,Sinpo,K271,per-train-times,DAY/END,318
+Gyeongui-Jungang Line,경의선,26,회기,Hoegi,K118,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,27,청량리,Cheongnyangni,K117,per-train-times,DAY/END,324
+Gyeongui-Jungang Line,경의선,36,서울역,Seoul Station,P313,per-train-times,DAY/END,94
+Gyeongui-Jungang Line,경의선,38,용산,Yongsan,K110,per-train-times,DAY/END,330
+Gyeongui-Jungang Line,경의선,108,왕십리,Wangsimni,K116,per-train-times,DAY/END,322
+Gyeongui-Jungang Line,경의선,138,홍대입구,Hongik Univ.,K314,per-train-times,DAY/END,315
+Gyeongui-Jungang Line,경의선,139,신촌,Sinchon,P312,per-train-times,DAY/END,94
+Gyeongui-Jungang Line,경의선,155,대곡,Daegok,K322,per-train-times,DAY/END,396
+Gyeongui-Jungang Line,경의선,174,옥수,Oksu,K114,per-train-times,DAY/END,322
+Gyeongui-Jungang Line,경의선,210,이촌,Ichon,K111,per-train-times,DAY/END,322
+Gyeongui-Jungang Line,경의선,244,상봉,Sangbong,K120,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,283,구리,Guri,K123,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,348,공덕,Gongdeok,K312,per-train-times,DAY/END,315
+Gyeongui-Jungang Line,경의선,382,디지털미디어시티,Digital Media City,K316,per-train-times,DAY/END,409
+Gyeongui-Jungang Line,경의선,389,효창공원앞,Hyochang park,K826,per-train-times,DAY/END,315
+Gyeongui-Jungang Line,경의선,420,중랑,Jungnang,K119,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,421,망우,Mangu,K121,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,448,일산,Ilsan,K326,per-train-times,DAY/END,372
+Gyeongui-Jungang Line,경의선,449,풍산,Pungsan,K325,per-train-times,DAY/END,372
+Gyeongui-Jungang Line,경의선,450,백마,Baengma,K324,per-train-times,DAY/END,372
+Gyeongui-Jungang Line,경의선,451,곡산,Goksan,K323,per-train-times,DAY/END,372
+Gyeongui-Jungang Line,경의선,452,능곡,Neunggok,K321,per-train-times,DAY/END,403
+Gyeongui-Jungang Line,경의선,619,임진강,Imjingang,K337,per-train-times,DAY/END,12
+Gyeongui-Jungang Line,경의선,620,운천,Uncheon,K336,per-train-times,DAY/END,12
+Gyeongui-Jungang Line,경의선,621,문산,Munsan,K335,per-train-times,DAY/END,370
+Gyeongui-Jungang Line,경의선,622,파주,Paju,K334,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,623,월롱,Wollong,K333,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,624,금촌,Geumchon,K331,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,625,금릉,Geumneung,K330,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,626,운정,Unjeong,K329,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,627,야당,Yadang,K328,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,628,탄현,Tanhyeon,K327,per-train-times,DAY/END,358
+Gyeongui-Jungang Line,경의선,629,행신,Haengsin,K320,per-train-times,DAY/END,403
+Gyeongui-Jungang Line,경의선,630,강매,Gangmae,K319,per-train-times,DAY/END,403
+Gyeongui-Jungang Line,경의선,631,한국항공대,Korea Aerospace Univ.,K318,per-train-times,DAY/END,403
+Gyeongui-Jungang Line,경의선,632,수색,Susaek,K317,per-train-times,DAY/END,409
+Gyeongui-Jungang Line,경의선,633,가좌,Gajwa,K315,per-train-times,DAY/END,409
+Gyeongui-Jungang Line,경의선,634,서강대,Sogang Univ.,K313,per-train-times,DAY/END,315
+Gyeongui-Jungang Line,경의선,635,서빙고,Seobinggo,K112,per-train-times,DAY/END,322
+Gyeongui-Jungang Line,경의선,636,한남,Hannam,K113,per-train-times,DAY/END,322
+Gyeongui-Jungang Line,경의선,637,응봉,Eungbong,K115,per-train-times,DAY/END,322
+Gyeongui-Jungang Line,경의선,638,양원,Yangwon,K122,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,639,도농,Donong,K124,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,640,양정,Yangjeong,K125,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,641,덕소,Deokso,K126,per-train-times,DAY/END,316
+Gyeongui-Jungang Line,경의선,642,도심,Dosim,K127,per-train-times,DAY/END,197
+Gyeongui-Jungang Line,경의선,643,팔당,Paldang,K128,per-train-times,DAY/END,197
+Gyeongui-Jungang Line,경의선,644,운길산,Ungilsan,K129,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,645,양수,Yangsu,K130,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,646,신원,Sinwon,K131,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,647,국수,Guksu,K132,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,648,아신,Asin,K133,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,649,오빈,Obin,K134,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,650,원덕,Wondeok,K136,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,651,용문,Yongmun,K137,per-train-times,DAY/END,174
+Gyeongui-Jungang Line,경의선,652,지평,Jipyeong,K138,per-train-times,DAY/END,24
+Gyeongui-Jungang Line,경의선,653,양평(중앙선),Yangpyeong (Jungang),K135,per-train-times,DAY/END,174
+Gyeonggang Line,경강선,406,성남,Seongnam,K410,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,409,판교,Pangyo,K409,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,410,이매,Imae,K411,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,411,삼동,Samdong,K412,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,412,경기광주,GyeonggiGwangju,K413,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,413,초월,Chowol,K414,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,414,곤지암,Gonjiam,K415,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,415,신둔도예촌,Sindundoyechon,K416,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,416,이천,Icheon,K417,per-train-times,DAY/END,220
+Gyeonggang Line,경강선,417,부발,Bubal,K418,per-train-times,DAY/END,221
+Gyeonggang Line,경강선,418,세종대왕릉,Sejongdaewangneung,K419,per-train-times,DAY/END,182
+Gyeonggang Line,경강선,419,여주,Yeoju,K420,per-train-times,DAY/END,182
+Gyeongchun Line,경춘선,22,광운대,Kwangwoon Univ.,P116,per-train-times,DAY,4
+Gyeongchun Line,경춘선,26,회기,Hoegi,P118,per-train-times,DAY/END,45
+Gyeongchun Line,경춘선,27,청량리,Cheongnyangni,P117,per-train-times,DAY/END,45
+Gyeongchun Line,경춘선,244,상봉,Sangbong,P120,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,280,별내,Byeollae,P124,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,403,신내,Sinnae,P122,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,420,중랑,Jungnang,P119,per-train-times,DAY/END,45
+Gyeongchun Line,경춘선,421,망우,Mangu,P121,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,422,갈매,Galmae,P123,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,423,퇴계원,Toegyewon,P125,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,424,사릉,Sareung,P126,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,425,금곡,Geumgok,P127,per-train-times,DAY/END,211
+Gyeongchun Line,경춘선,426,평내호평,Pyeongnae Hopyeong,P128,per-train-times,DAY/END,216
+Gyeongchun Line,경춘선,427,천마산,Cheonmasan,P129,per-train-times,DAY/END,204
+Gyeongchun Line,경춘선,428,마석,Maseok,P130,per-train-times,DAY/END,204
+Gyeongchun Line,경춘선,429,대성리,Daeseong-ri,P131,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,430,청평,Cheongpyeong,P132,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,431,상천,Sangcheon,P133,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,432,가평,Gapyeong,P134,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,433,굴봉산,Gulbongsan,P135,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,434,백양리,Baegyang-ri,P136,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,435,강촌,Gangchon,P137,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,436,김유정,Gimyujeong,P138,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,437,남춘천,Namchuncheon,P139,per-train-times,DAY/END,187
+Gyeongchun Line,경춘선,438,춘천,Chuncheon,P140,per-train-times,DAY/END,187
+AREX,공항철도,36,서울역,Seoul Station,A01,per-train-times,DAY/END,786
+AREX,공항철도,138,홍대입구,Hongik Univ.,A03,per-train-times,DAY/END,682
+AREX,공항철도,303,김포공항,Gimpo Intl. Airport,A05,per-train-times,DAY/END,680
+AREX,공항철도,306,마곡나루,Magongnaru,A042,per-train-times,DAY/END,680
+AREX,공항철도,348,공덕,Gongdeok,A02,per-train-times,DAY/END,682
+AREX,공항철도,382,디지털미디어시티,Digital Media City,A04,per-train-times,DAY/END,684
+AREX,공항철도,565,검암,Geomam,A07,per-train-times,DAY/END,686
+AREX,공항철도,587,계양,Gyeyang,A06,per-train-times,DAY/END,680
+AREX,공항철도,613,청라국제도시,Cheongna Int’l City Station,A071,per-train-times,DAY/END,558
+AREX,공항철도,614,영종,Yeongjong,A072,per-train-times,DAY/END,558
+AREX,공항철도,615,운서,Unseo,A08,per-train-times,DAY/END,558
+AREX,공항철도,616,공항화물청사,Incheon Intl. Airport Cargo Terminal,A09,per-train-times,DAY/END,558
+AREX,공항철도,617,인천공항1터미널,Incheon Int’l Airport Terminal 1,A10,per-train-times,DAY/END,662
+AREX,공항철도,618,인천공항2터미널,Incheon Int’l Airport Terminal 2,A11,per-train-times,DAY/END,662
+Seohae Line,서해선,85,소사,Sosa,S16,per-train-times,DAY/END,320
+Seohae Line,서해선,155,대곡,Daegok,S11,per-train-times,DAY/END,320
+Seohae Line,서해선,230,초지,Choji,S26,per-train-times,DAY/END,320
+Seohae Line,서해선,270,부천종합운동장,Bucheon Stadium,S15,per-train-times,DAY/END,320
+Seohae Line,서해선,303,김포공항,Gimpo Intl. Airport,S13,per-train-times,DAY/END,320
+Seohae Line,서해선,448,일산,Ilsan,S07,per-train-times,DAY/END,124
+Seohae Line,서해선,449,풍산,Pungsan,S08,per-train-times,DAY/END,124
+Seohae Line,서해선,450,백마,Baengma,S09,per-train-times,DAY/END,124
+Seohae Line,서해선,451,곡산,Goksan,S10,per-train-times,DAY/END,124
+Seohae Line,서해선,452,능곡,Neunggok,S12,per-train-times,DAY/END,320
+Seohae Line,서해선,453,원종,Wonjong,S14,per-train-times,DAY/END,320
+Seohae Line,서해선,454,소새울,Sosaeul,S17,per-train-times,DAY/END,320
+Seohae Line,서해선,455,시흥대야,Siheung Daeya,S18,per-train-times,DAY/END,320
+Seohae Line,서해선,456,신천,Sincheon,S19,per-train-times,DAY/END,320
+Seohae Line,서해선,457,신현,Sinhyeon,S20,per-train-times,DAY/END,320
+Seohae Line,서해선,458,시흥시청,Siheung City Hall,S22,per-train-times,DAY/END,320
+Seohae Line,서해선,459,시흥능곡,Siheung Neunggok,S23,per-train-times,DAY/END,320
+Seohae Line,서해선,460,달미,Dalmi,S24,per-train-times,DAY/END,320
+Seohae Line,서해선,461,선부,Seonbu,S25,per-train-times,DAY/END,320
+Seohae Line,서해선,462,시우,Siu,S27,per-train-times,DAY/END,320
+Seohae Line,서해선,463,원시,Wonsi,S28,per-train-times,DAY/END,320
+Ui-Sinseol LRT,우이신설경전철,29,신설동,Sinseol-dong,953,per-train-times,DAY/END/SAT,470
+Ui-Sinseol LRT,우이신설경전철,202,성신여대입구,Sungshin Women`s Univ.,951,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,395,보문,Bomun,952,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,535,북한산우이,Bukhansan Ui,941,per-train-times,DAY/END/SAT,470
+Ui-Sinseol LRT,우이신설경전철,536,솔밭공원,Solbat Park,942,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,537,4·19민주묘지,April 19th National Cemetery,943,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,538,가오리,Gaori,944,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,539,화계,Hwagye,945,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,540,삼양,Samyang,946,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,541,삼양사거리,Samyang Sageori,947,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,542,솔샘,Solsaem,948,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,543,북한산보국문,Bukhansan Bogungmun,949,per-train-times,DAY/END/SAT,940
+Ui-Sinseol LRT,우이신설경전철,544,정릉,Jeongneung,950,per-train-times,DAY/END/SAT,940
+Yongin EverLine,용인경전철,481,기흥,Giheung,Y110,published-headway-only,DAY/END,3
+Yongin EverLine,용인경전철,521,강남대,Kangnam Univ.,Y111,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,522,지석,Jiseok,Y112,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,523,어정,Eojeong,Y113,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,524,동백,Dongbaek,Y114,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,525,초당,Chodang,Y115,published-headway-only,DAY/END,9
+Yongin EverLine,용인경전철,526,삼가,Samga,Y116,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,527,시청·용인대,"City Hall, Yongin Univ.",Y117,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,528,명지대,Myongji Univ.,Y118,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,529,김량장,Gimnyangjang,Y119,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,530,용인중앙시장,Yongin Jungang Market,Y120,published-headway-only,DAY/END,9
+Yongin EverLine,용인경전철,531,고진,Gojin,Y121,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,532,보평,Bopyeong,Y123,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,533,둔전,Dunjeon,Y125,published-headway-only,DAY/END,8
+Yongin EverLine,용인경전철,534,전대·에버랜드,Jeondae ? Everland,Y126,published-headway-only,DAY/END,3
+Gimpo Goldline,김포도시철도,303,김포공항,Gimpo Intl. Airport,699,per-train-times,DAY/END/SAT,864
+Gimpo Goldline,김포도시철도,439,양촌,Yangchon,690,per-train-times,DAY/END/SAT,335
+Gimpo Goldline,김포도시철도,440,구래,Gurae,691,per-train-times,DAY/END/SAT,863
+Gimpo Goldline,김포도시철도,441,마산,Masan,692,per-train-times,DAY/END/SAT,863
+Gimpo Goldline,김포도시철도,442,장기,Janggi,693,per-train-times,DAY/END/SAT,864
+Gimpo Goldline,김포도시철도,443,운양,Unyang,694,per-train-times,DAY/END/SAT,864
+Gimpo Goldline,김포도시철도,444,걸포북변,Geolpo Bukbyeon,695,per-train-times,DAY/END/SAT,801
+Gimpo Goldline,김포도시철도,445,사우,Sau,696,per-train-times,DAY/END/SAT,864
+Gimpo Goldline,김포도시철도,446,풍무,Pungmu,697,per-train-times,DAY/END/SAT,864
+Gimpo Goldline,김포도시철도,447,고촌,Gochon,698,per-train-times,DAY/END/SAT,864
+Incheon Line 1,인천선,90,부평,Bupyeong,I120,per-train-times,DAY/END,560
+Incheon Line 1,인천선,277,부평구청,Bupyeong-gu Office,I118,per-train-times,DAY/END,560
+Incheon Line 1,인천선,500,원인재,Woninjae,I130,per-train-times,DAY/END,559
+Incheon Line 1,인천선,577,인천시청,Incheon City Hall,I124,per-train-times,DAY/END,558
+Incheon Line 1,인천선,584,검단호수공원,Geomdan Lake Park,I107,per-train-times,DAY/END,511
+Incheon Line 1,인천선,585,신검단중앙,Singeomdanjungang,I108,per-train-times,DAY/END,511
+Incheon Line 1,인천선,586,아라,Ara,I109,per-train-times,DAY/END,510
+Incheon Line 1,인천선,587,계양,Gyeyang,I110,per-train-times,DAY/END,512
+Incheon Line 1,인천선,588,귤현,Gyulhyeon,I111,per-train-times,DAY/END,516
+Incheon Line 1,인천선,589,박촌,Bakchon,I112,per-train-times,DAY/END,536
+Incheon Line 1,인천선,590,임학,Imhak,I113,per-train-times,DAY/END,561
+Incheon Line 1,인천선,591,계산,Gyesan,I114,per-train-times,DAY/END,563
+Incheon Line 1,인천선,592,경인교대입구,Gyeong-in National University of Education,I115,per-train-times,DAY/END,561
+Incheon Line 1,인천선,593,작전,Jakjeon,I116,per-train-times,DAY/END,562
+Incheon Line 1,인천선,594,갈산,Galsan,I117,per-train-times,DAY/END,560
+Incheon Line 1,인천선,595,부평시장,Bupyeong Market,I119,per-train-times,DAY/END,557
+Incheon Line 1,인천선,596,동수,Dongsu,I121,per-train-times,DAY/END,560
+Incheon Line 1,인천선,597,부평삼거리,Bupyeongsamgeori,I122,per-train-times,DAY/END,560
+Incheon Line 1,인천선,598,간석오거리,Ganseogogeori,I123,per-train-times,DAY/END,547
+Incheon Line 1,인천선,599,예술회관,Culture & Arts Center,I125,per-train-times,DAY/END,558
+Incheon Line 1,인천선,600,인천터미널,Incheon Bus Terminal,I126,per-train-times,DAY/END,556
+Incheon Line 1,인천선,601,문학경기장,Munhak Sports Complex,I127,per-train-times,DAY/END,556
+Incheon Line 1,인천선,602,선학,Seonhak,I128,per-train-times,DAY/END,556
+Incheon Line 1,인천선,603,신연수,Sinyeonsu,I129,per-train-times,DAY/END,556
+Incheon Line 1,인천선,604,동춘,Dongchun,I131,per-train-times,DAY/END,559
+Incheon Line 1,인천선,605,동막,Dongmak,I132,per-train-times,DAY/END,555
+Incheon Line 1,인천선,606,캠퍼스타운,Campus Town,I133,per-train-times,DAY/END,554
+Incheon Line 1,인천선,607,테크노파크,Technopark,I134,per-train-times,DAY/END,552
+Incheon Line 1,인천선,608,지식정보단지,BIT Zone,I135,per-train-times,DAY/END,554
+Incheon Line 1,인천선,609,인천대입구,Incheon National University,I136,per-train-times,DAY/END,554
+Incheon Line 1,인천선,610,센트럴파크,Central Park,I137,per-train-times,DAY/END,554
+Incheon Line 1,인천선,611,국제업무지구,International Business District,I138,per-train-times,DAY/END,549
+Incheon Line 1,인천선,612,송도달빛축제공원,Songdo Moonlight Festival Park,I139,per-train-times,DAY/END,547
+Uijeongbu LRT,의정부경전철,14,회룡,Hoeryong,U111,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,545,발곡,Balgok,U110,per-train-times,DAY/END/SAT,398
+Uijeongbu LRT,의정부경전철,546,범골,Beomgol,U112,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,547,경전철의정부,Lrt Uijeongbu,U113,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,548,의정부시청,Uijeongbu City Hall,U114,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,549,흥선,Heungseon,U115,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,550,의정부중앙,Uijeongbu Jung-ang,U117,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,551,동오,Dong-o,U118,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,552,새말,sae-mal,U119,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,553,경기도청북부청사,Gyeonggi Provincial Government Northern Office,U120,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,554,효자,hyoja,U121,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,555,곤제,gonjae,U122,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,556,어룡,eoryong,U123,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,557,송산,Songsan,U124,per-train-times,DAY/END/SAT,793
+Uijeongbu LRT,의정부경전철,558,탑석,Tapseok,U125,per-train-times,DAY/END/SAT,395
+Sillim Line,신림선,40,대방,Daebang,S402,per-train-times,DAY/END/SAT,650
+Sillim Line,신림선,130,신림,Sillim,S408,per-train-times,DAY/END/SAT,666
+Sillim Line,신림선,263,보라매,Boramae,S404,per-train-times,DAY/END/SAT,650
+Sillim Line,신림선,316,샛강,Saetgang,S401,per-train-times,DAY/END/SAT,316
+Sillim Line,신림선,506,서울지방병무청,Seoul Regional Office of Military Manpower,S403,per-train-times,DAY/END/SAT,650
+Sillim Line,신림선,507,보라매공원,Boramae Park,S405,per-train-times,DAY/END/SAT,650
+Sillim Line,신림선,508,보라매병원,Boramae MedicalCenter,S406,per-train-times,DAY/END/SAT,666
+Sillim Line,신림선,509,당곡,Danggok,S407,per-train-times,DAY/END/SAT,666
+Sillim Line,신림선,510,서원,Sutgogae,S409,per-train-times,DAY/END/SAT,666
+Sillim Line,신림선,511,서울대벤처타운,Seoul National Univ. Venture Town,S410,per-train-times,DAY/END/SAT,666
+Sillim Line,신림선,512,관악산,Gwanaksan,S411,per-train-times,DAY/END/SAT,334

@@ -1,0 +1,203 @@
+{
+ "generated": "2026-12-10",
+ "aliases": [
+  {
+   "lineKey": "경강선",
+   "source": "신판교",
+   "station": "판교",
+   "evidence": "stop-sequence: 220 of 220 trains place this unmatched stop exactly where the registry has 판교"
+  },
+  {
+   "lineKey": "경강선",
+   "source": "신이매",
+   "station": "이매",
+   "evidence": "stop-sequence: 220 of 220 trains place this unmatched stop exactly where the registry has 이매"
+  },
+  {
+   "lineKey": "경강선",
+   "source": "경광주",
+   "station": "경기광주",
+   "evidence": "stop-sequence: 220 of 220 trains place this unmatched stop exactly where the registry has 경기광주"
+  },
+  {
+   "lineKey": "경강선",
+   "source": "도예촌",
+   "station": "신둔도예촌",
+   "evidence": "stop-sequence: 220 of 220 trains place this unmatched stop exactly where the registry has 신둔도예촌"
+  },
+  {
+   "lineKey": "경강선",
+   "source": "세종릉",
+   "station": "세종대왕릉",
+   "evidence": "stop-sequence: 182 of 182 trains place this unmatched stop exactly where the registry has 세종대왕릉"
+  },
+  {
+   "lineKey": "경의선",
+   "source": "디엠시",
+   "station": "디지털미디어시티",
+   "evidence": "stop-sequence: 409 of 409 trains place this unmatched stop exactly where the registry has 디지털미디어시티"
+  },
+  {
+   "lineKey": "경의선",
+   "source": "항공대",
+   "station": "한국항공대",
+   "evidence": "stop-sequence: 403 of 403 trains place this unmatched stop exactly where the registry has 한국항공대"
+  },
+  {
+   "lineKey": "경의선",
+   "source": "1양원",
+   "station": "양원",
+   "evidence": "stop-sequence: 316 of 316 trains place this unmatched stop exactly where the registry has 양원"
+  },
+  {
+   "lineKey": "경의선",
+   "source": "1양정",
+   "station": "양정",
+   "evidence": "stop-sequence: 316 of 316 trains place this unmatched stop exactly where the registry has 양정"
+  },
+  {
+   "lineKey": "경의선",
+   "source": "효창공",
+   "station": "효창공원앞",
+   "evidence": "stop-sequence: 315 of 315 trains place this unmatched stop exactly where the registry has 효창공원앞"
+  },
+  {
+   "lineKey": "경의선",
+   "source": "홍대입",
+   "station": "홍대입구",
+   "evidence": "stop-sequence: 315 of 315 trains place this unmatched stop exactly where the registry has 홍대입구"
+  },
+  {
+   "lineKey": "경춘선",
+   "source": "평내호",
+   "station": "평내호평",
+   "evidence": "stop-sequence: 216 of 216 trains place this unmatched stop exactly where the registry has 평내호평"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "신김포",
+   "station": "김포공항",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 김포공항"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "부천종",
+   "station": "부천종합운동장",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 부천종합운동장"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "신소사",
+   "station": "소사",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 소사"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "시흥대",
+   "station": "시흥대야",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 시흥대야"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "신신천",
+   "station": "신천",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 신천"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "신신현",
+   "station": "신현",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 신현"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "시흥청",
+   "station": "시흥시청",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 시흥시청"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "시흥능",
+   "station": "시흥능곡",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 시흥능곡"
+  },
+  {
+   "lineKey": "서해선",
+   "source": "신초지",
+   "station": "초지",
+   "evidence": "stop-sequence: 320 of 320 trains place this unmatched stop exactly where the registry has 초지"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "대모산",
+   "station": "대모산입구",
+   "evidence": "stop-sequence: 596 of 596 trains place this unmatched stop exactly where the registry has 대모산입구"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "강남구",
+   "station": "강남구청",
+   "evidence": "stop-sequence: 596 of 596 trains place this unmatched stop exactly where the registry has 강남구청"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "로데오",
+   "station": "압구정로데오",
+   "evidence": "stop-sequence: 596 of 596 trains place this unmatched stop exactly where the registry has 압구정로데오"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "매탄권",
+   "station": "매탄권선",
+   "evidence": "stop-sequence: 376 of 376 trains place this unmatched stop exactly where the registry has 매탄권선"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "수원시",
+   "station": "수원시청",
+   "evidence": "stop-sequence: 376 of 376 trains place this unmatched stop exactly where the registry has 수원시청"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "신수원",
+   "station": "수원",
+   "evidence": "stop-sequence: 376 of 376 trains place this unmatched stop exactly where the registry has 수원"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "소래포",
+   "station": "소래포구",
+   "evidence": "stop-sequence: 318 of 318 trains place this unmatched stop exactly where the registry has 소래포구"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "인천논",
+   "station": "인천논현",
+   "evidence": "stop-sequence: 318 of 318 trains place this unmatched stop exactly where the registry has 인천논현"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "남동인",
+   "station": "남동인더스파크",
+   "evidence": "stop-sequence: 318 of 318 trains place this unmatched stop exactly where the registry has 남동인더스파크"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "신인천",
+   "station": "인천",
+   "evidence": "stop-sequence: 318 of 318 trains place this unmatched stop exactly where the registry has 인천"
+  },
+  {
+   "lineKey": "수인분당선",
+   "source": "신길온",
+   "station": "신길온천",
+   "evidence": "stop-sequence: 180 of 180 trains place this unmatched stop exactly where the registry has 신길온천"
+  },
+  {
+   "lineKey": "인천선",
+   "source": "센럴파크",
+   "station": "센트럴파크",
+   "evidence": "stop-sequence: 1 of 1 trains place this unmatched stop exactly where the registry has 센트럴파크 (LOW SUPPORT - review)"
+  }
+ ]
+}

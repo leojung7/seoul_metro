@@ -1,0 +1,188 @@
+{
+ "files": [
+  {
+   "file": "서울교통공사_서울 도시철도 열차운행시각표_20260901.csv",
+   "kind": "timetable",
+   "schema": "seoul-metro-csv",
+   "sheet": "",
+   "encoding": "cp949",
+   "confidence": 1.0,
+   "header": [
+    "고유번호",
+    "호선",
+    "역사코드",
+    "역사명",
+    "주중주말",
+    "방향",
+    "급행여부",
+    "열차코드",
+    "열차도착시간",
+    "열차출발시간",
+    "출발역",
+    "도착역"
+   ],
+   "mapping": {},
+   "notes": [
+    "Exact match to the Seoul Metro 12-column timetable."
+   ]
+  },
+  {
+   "file": "전체_도시철도운행정보_20260630.xlsx",
+   "kind": "timetable",
+   "schema": "national-standard",
+   "sheet": "표준데이터 운행(전체)",
+   "encoding": "xlsx",
+   "confidence": 1.0,
+   "header": [
+    "열차번호",
+    "노선번호",
+    "노선명",
+    "운행구간기점명",
+    "운행구간종점명",
+    "운행유형",
+    "요일구분",
+    "운행구간정거장",
+    "정거장도착시각",
+    "정가장출발시각",
+    "운행속도",
+    "운영기관전화번호",
+    "데이터기준일자"
+   ],
+   "mapping": {},
+   "notes": [
+    "Multi-operator national standard layout; per-row layout (stop rows / packed trains / headway bands) is classified during normalization."
+   ]
+  }
+ ],
+ "codeReliability": {
+  "경강선": {
+   "packedTrains": 0,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "none"
+  },
+  "경의선": {
+   "packedTrains": 0,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "none"
+  },
+  "경춘선": {
+   "packedTrains": 0,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "none"
+  },
+  "김포도시철도": {
+   "packedTrains": 866,
+   "sequenceIndexTrains": 866,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "sequence-index"
+  },
+  "서해선": {
+   "packedTrains": 0,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "none"
+  },
+  "신림선": {
+   "packedTrains": 696,
+   "sequenceIndexTrains": 696,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "sequence-index"
+  },
+  "우이신설경전철": {
+   "packedTrains": 940,
+   "sequenceIndexTrains": 940,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "sequence-index"
+  },
+  "신분당선": {
+   "packedTrains": 866,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 16,
+   "codeNameDisagree": 0,
+   "usable": true,
+   "kind": "registry-code"
+  },
+  "의정부경전철": {
+   "packedTrains": 793,
+   "sequenceIndexTrains": 793,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "sequence-index"
+  },
+  "공항철도": {
+   "packedTrains": 794,
+   "sequenceIndexTrains": 794,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "sequence-index"
+  },
+  "인천선": {
+   "packedTrains": 573,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "unverified"
+  },
+  "인천2호선": {
+   "packedTrains": 0,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "none"
+  },
+  "용인경전철": {
+   "packedTrains": 10,
+   "sequenceIndexTrains": 10,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "sequence-index"
+  },
+  "수인분당선": {
+   "packedTrains": 0,
+   "sequenceIndexTrains": 0,
+   "codeNameAgree": 0,
+   "codeNameDisagree": 0,
+   "usable": false,
+   "kind": "none"
+  }
+ },
+ "layoutRows": {
+  "전체_도시철도운행정보_20260630.xlsx | 경강선 | stop": 2565,
+  "전체_도시철도운행정보_20260630.xlsx | 경의중앙선 | stop": 16485,
+  "전체_도시철도운행정보_20260630.xlsx | 경춘선 | stop": 4321,
+  "전체_도시철도운행정보_20260630.xlsx | 김포골드라인 | packed": 866,
+  "전체_도시철도운행정보_20260630.xlsx | 서해선 | stop": 5936,
+  "전체_도시철도운행정보_20260630.xlsx | 수도권 경량도시철도 신림선 | packed": 696,
+  "전체_도시철도운행정보_20260630.xlsx | 수도권 경량도시철도 우이신설선 | packed": 940,
+  "전체_도시철도운행정보_20260630.xlsx | 수인분당선 | stop": 25697,
+  "전체_도시철도운행정보_20260630.xlsx | 신분당선 | packed": 866,
+  "전체_도시철도운행정보_20260630.xlsx | 에버라인 | band": 516,
+  "전체_도시철도운행정보_20260630.xlsx | 에버라인 | packed": 10,
+  "전체_도시철도운행정보_20260630.xlsx | 의정부 | packed": 793,
+  "전체_도시철도운행정보_20260630.xlsx | 인천국제공항선 | packed": 794,
+  "전체_도시철도운행정보_20260630.xlsx | 인천지하철 1호선 | packed": 574,
+  "전체_도시철도운행정보_20260630.xlsx | 인천지하철 2호선 | range": 840
+ }
+}
