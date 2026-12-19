@@ -41,8 +41,8 @@ const DISPLAY_NAMES = {
       "en": "Chongshin Univ.(Isu)"
     },
     "7": {
-      "ko": "이수(총신대입구)",
-      "en": "Isu(Chongshin Univ.)"
+      "ko": "이수",
+      "en": "Isu"
     }
   },
   "서울역": {

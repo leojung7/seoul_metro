@@ -114,7 +114,7 @@ async function run(prof){
     ok('All Lines + English 3-letter filter finds the same station by "Isu"',!!isuEn&&/Isu/.test(isuEn),isuEn||'(not found)');
     await p.evaluate(()=>{S.lines.len='all';drawLines()});
     const isuAll=await p.evaluate(()=>{const r=[...document.querySelectorAll('#lst .row')].find(r=>ST[+r.dataset.i].ko==='총신대입구');return r&&r.innerText.replace(/\s+/g,' ').trim()});
-    ok('All Lines + English count + All filter shows Isu as a 3-letter name',!!isuAll&&/Isu\(Chongshin Univ\.\)/.test(isuAll)&&/\b3\b/.test(isuAll),isuAll||'(not found)');
+    ok('All Lines + English count + All filter shows Isu as a 3-letter name',!!isuAll&&/Isu/.test(isuAll)&&!/Isu\(/.test(isuAll)&&/\b3\b/.test(isuAll),isuAll||'(not found)');
     await p.evaluate(()=>{S.lines.len='all';drawLines()});await p.selectOption('#cl','ko');
     // language toggle while All Lines is active
     await setLang('en');const e=await p.evaluate(()=>({ban:document.querySelector('#lban').innerText.replace(/\s+/g,' ').trim(),tile:document.querySelector('#lgrid [data-g="*"]').innerText.replace(/\s+/g,' ').trim(),on:document.querySelector('#lgrid .on').dataset.g}));
@@ -127,10 +127,10 @@ async function run(prof){
     ok('Line 2 after All Lines: banner/line selection restored, branch sections kept (trunk + 2 branches, junction stations listed in both), distinct count 51',/Line 2/.test(l2.ban)&&l2.on==='2'&&l2.hdrs>=2&&l2.rows===l2.uniq+2&&l2.fc===l2.uniq&&l2.uniq===GS['2'].length&&!l2.flat,JSON.stringify(l2));
     await p.click('#lgrid [data-g="7"]');await wait(100);await p.selectOption('#cl','ko');await p.evaluate(()=>{S.lines.len='2';drawLines()});
     const l7=await p.evaluate(()=>[...document.querySelectorAll('#lst .row .trk + div')].map(d=>d.innerText.replace(/\s+/g,' ')).filter(x=>/이수/.test(x)));
-    ok('Line 7 keeps its line-specific name 이수(총신대입구)',l7.length===1&&/이수\(총신대입구\)/.test(l7[0]),JSON.stringify(l7));
+    ok('Line 7 shows the plain name 이수 (no brackets)',l7.length===1&&/이수/.test(l7[0])&&!/[()]/.test(l7[0]),JSON.stringify(l7));
     await p.selectOption('#cl','en');await p.evaluate(()=>{S.lines.len='3';drawLines()});
     const l7En=await p.evaluate(()=>[...document.querySelectorAll('#lst .row')].find(r=>ST[+r.dataset.i].ko==='총신대입구')?.innerText.replace(/\s+/g,' ').trim());
-    ok('Line 7 English 3-letter filter shows Isu',!!l7En&&/Isu\(Chongshin Univ\.\)/.test(l7En)&&/\b3\b/.test(l7En),l7En||'(not found)');
+    ok('Line 7 English 3-letter filter shows Isu',!!l7En&&/Isu/.test(l7En)&&!/Isu\(/.test(l7En)&&/\b3\b/.test(l7En),l7En||'(not found)');
     await p.click('#lgrid [data-g="4"]');await wait(100);await p.evaluate(()=>{S.lines.len='13';drawLines()});
     const l4En=await p.evaluate(()=>[...document.querySelectorAll('#lst .row')].find(r=>ST[+r.dataset.i].ko==='총신대입구')?.innerText.replace(/\s+/g,' ').trim());
     ok('Line 4 English 13-letter filter keeps Chongshin Univ. as the primary name',!!l4En&&/^Chongshin Univ\.\(Isu\)/.test(l4En)&&/\b13\b/.test(l4En),l4En||'(not found)');

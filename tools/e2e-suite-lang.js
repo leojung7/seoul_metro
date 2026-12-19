@@ -35,10 +35,10 @@ async function suite(prof){
   ok('row shows the parenthesis-free count (5), not the full length (10)',rows.some(r=>/총신대입구\(이수\)/.test(r)&&/\b5\b/.test(r)&&!/\b10\b/.test(r)),rows.filter(r=>/총신대입구/.test(r)).join('|'));
   await p.evaluate(()=>{S.lines.len='2';S.lines.g='7';drawLines()});await wait(100);
   rows=await p.evaluate(()=>[...document.querySelectorAll('#lst .row')].map(r=>r.innerText.replace(/\s+/g,' ')));
-  ok('Lines tab, L7, 2-letter filter: 이수(총신대입구) listed (counted as 2)',rows.some(r=>/이수\(총신대입구\)/.test(r)),rows.slice(0,4).join(' | '));
+  ok('Lines tab, L7, 2-letter filter: 이수 listed without brackets (counted as 2)',rows.some(r=>/이수/.test(r)&&!/이수\(/.test(r)),rows.slice(0,4).join(' | '));
   await p.evaluate(()=>{S.lines.len='all';S.lines.cl='en';S.lines.g='7';drawLines()});await wait(100);
   const en=await p.evaluate(()=>{S.lines.len='3';drawLines();return [...document.querySelectorAll('#lst .row')].map(r=>r.innerText.replace(/\s+/g,' '))});
-  ok('English letters mode: Isu(Chongshin Univ.) counted as "Isu" (3) and found with the 3-letter filter',en.some(r=>/Isu\(Chongshin Univ\.\)/.test(r)),en.slice(0,4).join(' | '));
+  ok('English letters mode: Isu(Chongshin Univ.) counted as "Isu" (3) and found with the 3-letter filter',en.some(r=>/Isu/.test(r)&&!/Isu\(/.test(r)),en.slice(0,4).join(' | '));
   await p.evaluate(()=>{S.lines.len='all';S.lines.cl='ko';S.lines.g='1'});
  });
  // ============ 2. bilingual Geo map ============
