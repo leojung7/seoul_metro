@@ -7,7 +7,7 @@ function serve(){return new Promise(r=>{const s=http.createServer((q,res)=>{let 
 async function open(profile,base='/'){
   const srv=await serve();const port=srv.address().port;
   const browser=await chromium.launch();
-  const opts=profile==='iphone'?{...devices['iPhone 14'],defaultBrowserType:undefined}:profile==='iphone-land'?{...devices['iPhone 14 landscape']}:{viewport:{width:1366,height:800}};
+  const opts=profile==='iphone'?{...devices['iPhone 14'],defaultBrowserType:undefined}:profile==='iphone-land'?{...devices['iPhone 14 landscape']}:profile.startsWith('device:')?{...devices[profile.slice(7)]}:{viewport:{width:1366,height:800}};
   delete opts.defaultBrowserType;
   const ctx=await browser.newContext(opts);const page=await ctx.newPage();
   const errors=[];page.on('pageerror',e=>errors.push('PAGEERROR '+e.message+' @ '+String(e.stack).split('\n').slice(1,3).join(' < ').replace(/http:\/\/localhost:\d+\//g,'')));page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errors.push('CONSOLE '+m.text())});

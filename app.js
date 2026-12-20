@@ -111,7 +111,7 @@ const bi = (en, ko) => (S.lang === "ko" ? ko : (en === ko ? en : (/[()]/.test(en
 const nameHTML = (ko, en) => (S.lang === "ko" ? `<b>${esc(ko)}</b> <span class="mu">${esc(en)}</span>` : `<b>${esc(en)}</b> <span class="mu">${esc(ko)}</span>`);
 const STATIC_ATTRS = ["placeholder", "title", "aria-label"];
 function applyStaticI18n() {
-  const skip = el => el.closest("#ib, #rres, #lst, #lgrid, #lban, #cov-body, #tt-body, #route-sum, #pk-list, #pk-line-chips, #mobile-search-results, #fav-list, #lens, #dl, #gl, #gcnt, #cnt, #dnote, #fcnt, #ttl, #sch-lang, #pick-banner-txt, #toast, svg, script, style, [data-noi18n]");
+  const skip = el => el.closest("#ib, #rres, #lst, #lgrid, #lban, #cov-body, #tt-body, #ac-pop, #route-sum, #pk-list, #pk-line-chips, #mobile-search-results, #fav-list, #lens, #dl, #gl, #gcnt, #cnt, #dnote, #fcnt, #ttl, #sch-lang, #pick-banner-txt, #toast, svg, script, style, [data-noi18n]");
   const tr = (orig) => (S.lang === "ko" ? ((window.KO || {})[orig.trim()] ?? null) : null);
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -191,29 +191,34 @@ function stationSearchValues(s) {
   const names = allDisplayNames(s).flatMap(n => [n.ko, n.en]);
   return [s.ko, s.en, s.ja, ...names, ...stationKeys(s), ...Object.values(s.cd || {}), ...(s.aliases || [])].filter(Boolean);
 }
-function searchStations(query, limit = 80) {
+const SEARCH_VALUE_CACHE = new WeakMap();   // station -> [[raw, normalised], ...] (names never change at runtime)
+function stationNormalisedValues(s) {
+  let v = SEARCH_VALUE_CACHE.get(s);
+  if (!v) { v = stationSearchValues(s).map(raw => [raw, normStationText(raw)]).filter(x => x[1]); SEARCH_VALUE_CACHE.set(s, v); }
+  return v;
+}
+// Same scoring and ordering as always; additionally reports WHICH stored name/alias/code produced the best score ("via").
+function searchStationsScored(query, limit = 80) {
   const q = normStationText(query);
-  if (!q) return ST.slice(0, limit);
+  if (!q) return ST.slice(0, limit).map(s => ({ s, via: null }));
   const scored = [];
   for (const s of ST) {
-    const values = stationSearchValues(s);
-    let best = 0;
-    for (const raw of values) {
-      const v = normStationText(raw);
-      if (!v) continue;
+    let best = 0, via = null;
+    for (const [raw, v] of stationNormalisedValues(s)) {
       let sc = 0;
       if (v === q) sc = 100;
       else if (v.startsWith(q)) sc = 60;
       else if (v.includes(q)) sc = 20;
       // Station codes are matched literally (e.g. "222", "K110") and rank like exact names.
       if (sc && /^[a-z]?\d+(-\d+)?$/.test(v) && v === q) sc = 95;
-      if (sc > best) best = sc;
+      if (sc > best) { best = sc; via = raw; }
     }
-    if (best) scored.push({ s, sc: best + Math.min(8, s.ln.length * 2) - Math.min(5, s.ko.length / 4) });
+    if (best) scored.push({ s, via, sc: best + Math.min(8, s.ln.length * 2) - Math.min(5, s.ko.length / 4) });
   }
   scored.sort((a, b) => b.sc - a.sc || a.s.i - b.s.i);
-  return scored.slice(0, limit).map(x => x.s);
+  return scored.slice(0, limit);
 }
+function searchStations(query, limit = 80) { return searchStationsScored(query, limit).map(x => x.s); }
 function resolveStation(query) { return searchStations(query, 1)[0] || null; }
 // Positions come from svg-positions.js (code-verified). The name-matched supplement (svg-positions-extra.js) is accepted
 // ONLY when its point lies on a real station symbol of the official artwork (<= 4 units) AND that symbol is not also
@@ -534,8 +539,8 @@ function wireInfo(s) {
     else { S.sel = null; S.pin = null; if (ib()) ib().innerHTML = placeholder(); redraw(); }
   });
   bind("#igeo", () => { tab("geo"); if (MAP) MAP.setView([s.lat, s.lng], 14); });
-  bind("#io", () => { const field = $("#ra"); if (field) field.value = routeFieldName(s); tab("route"); });
-  bind("#id", () => { const field = $("#rb"); if (field) field.value = routeFieldName(s); tab("route"); });
+  bind("#io", () => { const field = $("#ra"); if (field) setRouteField(field, s); tab("route"); });
+  bind("#id", () => { const field = $("#rb"); if (field) setRouteField(field, s); tab("route"); });
   bind("#ig", () => { tab("geo"); setTimeout(() => MAP && MAP.setView([s.lat, s.lng], 15), 150); });
   const mediaStatus = $i("#media-status");
   const speak = (text, lang) => {
@@ -588,7 +593,7 @@ function handleStationClick(i, center) {
   if (!Number.isInteger(i) || !ST[i]) { console.warn("Ignored invalid station selection", i); return; }
   if (S.pickTarget) {
     const s = ST[i];
-    $("#" + S.pickTarget).value = routeFieldName(s);
+    setRouteField($("#" + S.pickTarget), s);
     finishMapPick();
     tab("route");
     doRoute();
@@ -1942,8 +1947,8 @@ function selectRoute(idx) {
 function doRoute(keepSelection) {
   // keepSelection is only ever the literal `true` (language re-render); the Calculate button passes its click event here.
   const prev = keepSelection === true ? { route: S.route, meta: S.routeMeta, idx: S.routeIdx, sig: S.routes && S.routes[S.routeIdx] ? S.routes[S.routeIdx].signature : null } : null;
-  const a = resolveStation($("#ra").value);
-  const b = resolveStation($("#rb").value);
+  const a = fieldStation($("#ra"));
+  const b = fieldStation($("#rb"));
   const o = $("#rres");
   if (!a || !b || a === b) {
     o.innerHTML = `<div class="card mu">${t("Choose two different stations (type, browse by line, or pick on map).")}</div>`;
@@ -2013,7 +2018,13 @@ function doRoute(keepSelection) {
 function warnRouteData() { if (ROUTE_DATA_WARNINGS.length) console.warn(ROUTE_DATA_WARNINGS.length + " route-data issue(s) skipped safely", ROUTE_DATA_WARNINGS.slice(0, 10)); }
 
 $("#go").onclick = doRoute;
-$("#sw").onclick = () => { const t = $("#ra").value; $("#ra").value = $("#rb").value; $("#rb").value = t; doRoute(); };
+$("#sw").onclick = () => {
+  const A = $("#ra"), B = $("#rb");
+  const a = { v: A.value, sid: A.dataset.sid, sval: A.dataset.sval }, b = { v: B.value, sid: B.dataset.sid, sval: B.dataset.sval };
+  [A.value, B.value] = [b.v, a.v];
+  for (const [el, o] of [[A, b], [B, a]]) { if (o.sid === undefined) { delete el.dataset.sid; delete el.dataset.sval; } else { el.dataset.sid = o.sid; el.dataset.sval = o.sval; } }
+  doRoute();
+};
 
 // Station Picker Modal (Typing / Browse by Line / Pick on Map)
 let pkTarget = "ra", pkLine = "1";
@@ -2258,6 +2269,7 @@ function updateCounters() {
 function applyLanguage() {
   $("#ttl").textContent = S.lang === "en" ? "Seoul Metro Hub" : "서울 지하철 허브";
   document.documentElement.lang = S.lang === "ko" ? "ko" : "en";
+  acRefresh();   // an open station list follows the language switch
   document.title = S.lang === "ko" ? "서울 지하철 허브" : "Seoul Metro Hub";
   $("#lg").setAttribute("aria-pressed", S.lang === "ko" ? "true" : "false");
   applyStaticI18n();
@@ -2351,7 +2363,183 @@ $("#p-guide").addEventListener("click", e => {
   status.textContent = "Playing Korean phrase…";
 });
 
-$("#dl").innerHTML = ST.flatMap(s => [`<option value="${esc(s.ko)}">${esc(s.en)}</option>`, ...allDisplayNames(s).filter(n => n.ko !== s.ko).map(n => `<option value="${esc(n.ko)}">${esc(n.en)}</option>`)]).join("");
+// ---- Station autocomplete ------------------------------------------------------------------------------
+// Replaces the native <datalist>. A datalist's popup, filtering (value vs label, prefix vs substring, IME handling) and
+// touch behaviour are decided by the browser and differ between Chromium and WebKit (all iOS browsers), and it cannot
+// show aliases, codes or line badges. This list is ordinary DOM, so it behaves the same everywhere.
+// It uses the same bilingual/alias/code scoring as every other station search (searchStationsScored).
+const AC = { pop: null, input: null, rows: [], active: -1, hold: false, holdTimer: 0, hideTimer: 0, suppress: false,
+             pointerType: "", lastSel: 0, scrolled: false, raf: 0, opts: new WeakMap() };
+function setRouteField(input, s, g) {
+  const value = routeFieldName(s, g);
+  input.value = value; input.dataset.sid = s.i; input.dataset.sval = value;
+}
+// The station a route field means: the one the user chose from the list (by internal id) as long as the text is unchanged,
+// otherwise the best match for the typed text (the original behaviour).
+function fieldStation(input) {
+  const id = input.dataset.sid;
+  if (id !== undefined && input.dataset.sval === input.value && ST[+id]) return ST[+id];
+  return resolveStation(input.value);
+}
+function acRows(query) {
+  const rows = [];
+  for (const { s, via } of searchStationsScored(query, 40)) {
+    const groups = s.displayNames ? lineNameGroups(s) : [{ ko: s.ko, en: s.en, gs: s.ln }];
+    for (const r of groups) rows.push({ s, via, ko: r.ko, en: r.en, gs: r.gs, value: r.ko });
+  }
+  return rows.slice(0, 60);
+}
+function acRowHTML(row, n) {
+  const first = S.lang === "ko" ? row.ko : row.en, second = S.lang === "ko" ? row.en : row.ko;
+  const shown = [row.ko, row.en, row.s.ko, row.s.en].map(normStationText);
+  const via = row.via && !shown.includes(normStationText(row.via)) ? `<span class="ac-via">${esc(row.via)}</span>` : "";
+  const badges = row.gs.slice(0, 4).map(lineBadge).join("") + (row.gs.length > 4 ? `<span class="ac-more">+${row.gs.length - 4}</span>` : "");
+  return `<li role="option" id="ac-o${n}" class="ac-item" data-n="${n}" aria-selected="${n === AC.active}"><span class="ac-main"><b>${esc(first)}</b><small>${esc(second)}</small></span><span class="ac-side">${via}${badges}</span></li>`;
+}
+function acPop() {
+  if (AC.pop) return AC.pop;
+  const pop = document.createElement("ul");
+  pop.id = "ac-pop"; pop.className = "ac-pop"; pop.setAttribute("role", "listbox");
+  document.body.appendChild(pop);
+  // Taps/clicks inside the list must never blur-and-close before the selection lands (iOS moves focus on touch).
+  const holdOpen = type => { AC.hold = true; AC.pointerType = type; clearTimeout(AC.hideTimer); clearTimeout(AC.holdTimer); AC.holdTimer = setTimeout(() => { AC.hold = false; }, 700); };
+  pop.addEventListener("pointerdown", e => { holdOpen(e.pointerType); if (e.pointerType === "mouse") e.preventDefault(); });
+  pop.addEventListener("touchstart", () => holdOpen("touch"), { passive: true });
+  pop.addEventListener("mousedown", e => e.preventDefault());   // keep focus in the field for mouse users
+  pop.addEventListener("click", e => { const li = e.target.closest(".ac-item"); if (li) acSelect(+li.dataset.n); });
+  document.addEventListener("pointerdown", e => { if (AC.input && !pop.contains(e.target) && e.target !== AC.input) acHide(); }, true);
+  const reposition = () => { if (AC.input && !AC.raf) AC.raf = requestAnimationFrame(() => { AC.raf = 0; acPosition(); }); };
+  window.addEventListener("resize", reposition);
+  window.addEventListener("orientationchange", () => setTimeout(reposition, 250));
+  document.addEventListener("scroll", e => { if (e.target !== pop && !(e.target.nodeType === 1 && pop.contains(e.target))) reposition(); }, true);   // not the list's own scrolling
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", reposition); window.visualViewport.addEventListener("scroll", reposition); }
+  return (AC.pop = pop);
+}
+function acPosition() {
+  const input = AC.input, pop = AC.pop;
+  if (!input || !pop || !pop.classList.contains("on")) return;
+  const vv = window.visualViewport;
+  const vt = vv ? vv.offsetTop : 0, vl = vv ? vv.offsetLeft : 0;
+  const vh = vv ? vv.height : window.innerHeight, vw = vv ? vv.width : window.innerWidth;
+  const r = input.getBoundingClientRect();
+  const width = Math.min(Math.max(r.width, 280), vw - 16);
+  pop.style.width = width + "px";
+  pop.style.left = Math.min(Math.max(r.left, vl + 8), vl + vw - width - 8) + "px";
+  // Everything is clamped to the VISIBLE area (visual viewport), so the list can never sit under the keyboard,
+  // even if the field itself is currently hidden behind it.
+  const visBottom = vt + vh;
+  const keepScroll = pop.scrollTop;   // repositioning must never reset the list the user is scrolling
+  const below = visBottom - r.bottom - 8, above = Math.min(r.top, visBottom) - vt - 8;
+  const want = Math.min(pop.scrollHeight, 336);
+  // The list must never sit on top of the primary action (Calculate) when the field is directly above it: prefer opening upwards.
+  const keep = AC.opts.get(input) && AC.opts.get(input).keepClear && document.querySelector(AC.opts.get(input).keepClear);
+  const kb = keep && keep.getBoundingClientRect();
+  const wouldCover = !!(kb && kb.height && kb.bottom > r.bottom && kb.top < r.bottom + 4 + Math.min(want, Math.max(below, 0)) && kb.right > 0 && kb.left < innerWidth);
+  const placeAbove = (below < Math.min(want, 144) && above > below) || (wouldCover && above >= 96);
+  const room = Math.max(0, placeAbove ? above : below);
+  const h = Math.min(want, room);
+  pop.style.maxHeight = h + "px";
+  pop.style.top = (placeAbove ? Math.min(r.top, visBottom) - 4 - h : r.bottom + 4) + "px";
+  if (pop.scrollTop !== keepScroll) pop.scrollTop = keepScroll;
+  const inputHidden = r.bottom > visBottom || r.top < vt;
+  // Not even ~2 rows fit (keyboard open, landscape): bring the field to the top of the visible area once.
+  if ((room < 96 || inputHidden) && !AC.scrolled) { AC.scrolled = true; input.scrollIntoView({ block: "start" }); requestAnimationFrame(acPosition); }
+}
+function acRender() {
+  const input = AC.input; if (!input) return;
+  const q = input.value.trim();
+  if (!q) return acHide();
+  const pop = acPop();
+  AC.rows = acRows(q);
+  if (AC.active >= AC.rows.length) AC.active = -1;
+  pop.innerHTML = AC.rows.length ? AC.rows.map(acRowHTML).join("") : `<li class="ac-empty" role="presentation">${t("No matching stations.")}</li>`;
+  if (!pop.classList.contains("on")) AC.scrolled = false;
+  pop.classList.add("on");
+  input.setAttribute("aria-expanded", "true");
+  acPosition();
+}
+function acRefresh() { if (AC.input && AC.pop && AC.pop.classList.contains("on")) acRender(); }
+function acHide() {
+  clearTimeout(AC.hideTimer);
+  if (AC.pop) AC.pop.classList.remove("on");
+  if (AC.input) { AC.input.setAttribute("aria-expanded", "false"); AC.input.removeAttribute("aria-activedescendant"); }
+  AC.rows = []; AC.active = -1; AC.hold = false;
+}
+function acSetActive(n) {
+  AC.active = n;
+  AC.pop.querySelectorAll(".ac-item").forEach(li => li.setAttribute("aria-selected", String(+li.dataset.n === n)));
+  const li = n >= 0 ? AC.pop.querySelector(`#ac-o${n}`) : null;
+  if (li) { AC.input.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); } else AC.input.removeAttribute("aria-activedescendant");
+}
+function acSelect(n) {
+  const row = AC.rows[n], input = AC.input;
+  if (!row || !input) return;
+  const now = Date.now();
+  if (now - AC.lastSel < 300) return;          // overlapping pointer/click/keyboard handlers must select only once
+  AC.lastSel = now;
+  AC.suppress = true;
+  const opts = AC.opts.get(input) || {};
+  const touch = AC.pointerType && AC.pointerType !== "mouse";
+  acHide();
+  if (opts.onSelect) {
+    input.value = "";                          // field is a search box: it never keeps the text, so no stray 'change' on blur
+    delete input.dataset.sid; delete input.dataset.sval;
+    if (touch && document.activeElement === input) input.blur();
+    opts.onSelect(row.s, row);
+  } else {
+    if (touch && document.activeElement === input) {                // blur first: commits any Hangul/IME composition before we set the value
+      const swallow = e => e.stopImmediatePropagation();           // the browser's blur-time 'change' would carry the half-typed text
+      input.addEventListener("change", swallow, { capture: true, once: true });
+      input.blur();
+      input.removeEventListener("change", swallow, true);
+    }
+    input.value = row.value; input.dataset.sid = row.s.i; input.dataset.sval = row.value;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  AC.pointerType = "";
+  setTimeout(() => { AC.suppress = false; }, 120);
+}
+function acAttach(input, opts = {}) {
+  AC.opts.set(input, opts);
+  input.removeAttribute("list");
+  input.setAttribute("autocomplete", "off"); input.setAttribute("autocapitalize", "none"); input.setAttribute("autocorrect", "off");
+  input.setAttribute("spellcheck", "false"); input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false"); input.setAttribute("aria-controls", "ac-pop"); input.setAttribute("enterkeyhint", "go");
+  const open = () => { if (AC.suppress) return; if (AC.input !== input) { acHide(); AC.input = input; } clearTimeout(AC.hideTimer); AC.active = -1; acRender(); };
+  // A complete station name that arrives in ONE step (paste, autofill, predictive-text word, programmatic fill) is already
+  // an answer: no list is shown, so it cannot cover the Calculate button underneath. Typing character by character
+  // (including Hangul composition) always shows the list.
+  const bulkComplete = e => {
+    const bulk = e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop" || e.inputType === "insertReplacementText"
+      || (e.inputType === "insertText" && String(e.data || "").length > 1);
+    if (!bulk) return false;
+    const top = searchStationsScored(input.value.trim(), 1)[0];
+    return !!(top && top.via && normStationText(top.via) === normStationText(input.value));
+  };
+  input.addEventListener("input", e => { if (bulkComplete(e)) { if (AC.input === input) acHide(); return; } open(); });   // also fires while a Hangul composition is in progress
+  input.addEventListener("compositionend", open);
+  input.addEventListener("focus", () => { clearTimeout(AC.hideTimer); if (AC.input === input && AC.pop && AC.pop.classList.contains("on")) acPosition(); });
+  input.addEventListener("blur", () => {
+    if (AC.hold) return;                                       // a tap inside the list is in progress
+    clearTimeout(AC.hideTimer); AC.hideTimer = setTimeout(() => { if (!AC.hold && document.activeElement !== input) acHide(); }, 160);
+  });
+  input.addEventListener("keydown", e => {
+    const on = AC.input === input && AC.pop && AC.pop.classList.contains("on");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!on) { if (input.value.trim()) { e.preventDefault(); open(); } return; }
+      e.preventDefault();
+      const n = AC.rows.length; if (!n) return;
+      acSetActive(e.key === "ArrowDown" ? (AC.active + 1) % n : (AC.active - 1 + n) % n);
+    } else if (e.key === "Enter" && on && AC.active >= 0) {
+      e.preventDefault(); AC.pointerType = ""; acSelect(AC.active);
+    } else if (e.key === "Escape" && on) {
+      e.preventDefault(); e.stopPropagation(); acHide();
+    } else if (e.key === "Tab" && on) acHide();
+  });
+}
+acAttach($("#ra"));
+acAttach($("#rb"), { keepClear: "#go" });
+acAttach($("#q"), { onSelect: s => goStation(s.i) });
 $("#ra").value = "서울역";
 $("#rb").value = "강남";
 $("#ib").innerHTML = placeholder();

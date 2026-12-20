@@ -19,8 +19,7 @@
     <button data-tab="off" class="desk-only"><span class="ic">📄</span><span class="tl">Official PDF</span><span class="ts">PDF</span></button>
     <button data-tab="guide" class="desk-only"><span class="ic">🧭</span><span class="tl">Guide</span><span class="ts">Guide</span></button>
   </nav>
-  <input id="q" list="dl" placeholder="Search 🔍 (강남, Hongik…)" size="18" aria-label="Search stations">
-  <datalist id="dl"></datalist>
+  <input id="q" placeholder="Search 🔍 (강남, Hongik…)" size="18" aria-label="Search stations">
   <button id="mobile-search" type="button" class="hbtn" aria-label="Open station search">🔍</button>
   <button id="lg" type="button" class="hbtn" title="Switch language / 언어 전환" aria-label="Switch language English / Korean">EN / 한</button>
   <button id="more-btn" type="button" class="hbtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">⋯</button>
@@ -116,7 +115,7 @@
                 <span>🟢 Origin</span>
                 <button type="button" class="mini-btn" id="pick-a-btn">📋 Line / 🗺️ Map</button>
               </div>
-              <input id="ra" list="dl" placeholder="Type or pick station…" style="width:100%">
+              <input id="ra" placeholder="Type or pick station…" aria-label="Origin station" style="width:100%">
             </div>
             <button id="sw" title="Swap stations">⇄</button>
             <div>
@@ -124,7 +123,7 @@
                 <span>🔴 Destination</span>
                 <button type="button" class="mini-btn" id="pick-b-btn">📋 Line / 🗺️ Map</button>
               </div>
-              <input id="rb" list="dl" placeholder="Type or pick station…" style="width:100%">
+              <input id="rb" placeholder="Type or pick station…" aria-label="Destination station" style="width:100%">
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">

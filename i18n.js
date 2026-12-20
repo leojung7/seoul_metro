@@ -64,6 +64,8 @@ window.KO = {
   "Source": "출처",
   "Official timetable": "공식 시간표",
   "Intervals are averages of consecutive scheduled departures in each direction.": "운행 간격은 방향별 연속 출발 시각의 평균입니다.",
+  "Origin station": "출발역",
+  "Destination station": "도착역",
   "Trains and first/last times are counted inside each period.": "열차 수와 첫차·막차 시각은 각 시간대 안에서 집계됩니다.",
   "trains": "대",
   "published": "공시",

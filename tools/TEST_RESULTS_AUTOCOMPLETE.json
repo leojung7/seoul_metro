@@ -1,0 +1,3007 @@
+{
+ "note": "Chromium with device emulation (viewport, touch, user agent). This environment has no WebKit, so Safari/iOS-WebKit itself was NOT tested.",
+ "total": 495,
+ "failed": 0,
+ "byProfile": {
+  "desktop": {
+   "pass": 68,
+   "fail": 0
+  },
+  "device:iPad (gen 7)": {
+   "pass": 71,
+   "fail": 0
+  },
+  "device:iPad Pro 11 landscape": {
+   "pass": 72,
+   "fail": 0
+  },
+  "device:Pixel 7 landscape": {
+   "pass": 71,
+   "fail": 0
+  },
+  "device:Pixel 7": {
+   "pass": 71,
+   "fail": 0
+  },
+  "iphone-land": {
+   "pass": 71,
+   "fail": 0
+  },
+  "iphone": {
+   "pass": 71,
+   "fail": 0
+  }
+ },
+ "results": [
+  {
+   "prof": "desktop",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":14}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: mouse click selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":104,\"t\":183.671875,\"r\":458.125,\"b\":293.671875,\"w\":354.125,\"h\":110}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":104,\"t\":183.671875,\"r\":458.125,\"b\":519.671875,\"w\":354.125,\"h\":336} vh 800"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: wheel scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":180,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":14}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":true,\"reachable\":true,\"popBottom\":141.375,\"inputTop\":145.375}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: mouse click selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":507.859375,\"t\":31.375,\"r\":862,\"b\":141.375,\"w\":354.140625,\"h\":110}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":507.859375,\"t\":4,\"r\":862,\"b\":141.375,\"w\":354.140625,\"h\":137.375} vh 800"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: wheel scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":180,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "destination: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "desktop",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "desktop",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "desktop",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "desktop",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "desktop",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "desktop",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":507.859375,\"t\":4,\"r\":862,\"b\":141.375,\"w\":354.140625,\"h\":137.375} vh 440"
+  },
+  {
+   "prof": "desktop",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "desktop",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":141.375,\"h\":137.375,\"vvBottom\":480,\"inputTop\":145.375,\"inputBottom\":179.671875}"
+  },
+  {
+   "prof": "desktop",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":141.375,\"h\":137.375,\"vvBottom\":320,\"inputTop\":145.375,\"inputBottom\":179.671875}"
+  },
+  {
+   "prof": "desktop",
+   "name": "header search #q: choosing a suggestion opens the station once and clears the box",
+   "pass": true,
+   "detail": "{\"v\":\"\",\"calls\":1}"
+  },
+  {
+   "prof": "desktop",
+   "name": "no page errors (desktop)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":26,\"t\":213.4375,\"r\":784,\"b\":323.4375,\"w\":758,\"h\":110}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":26,\"t\":213.4375,\"r\":784,\"b\":549.4375,\"w\":758,\"h\":336} vh 1080"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":154,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":true,\"reachable\":true,\"popBottom\":313.4375,\"inputTop\":317.4375}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":26,\"t\":203.4375,\"r\":784,\"b\":313.4375,\"w\":758,\"h\":110}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":26,\"t\":4,\"r\":784,\"b\":313.4375,\"w\":758,\"h\":309.4375} vh 1080"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":125,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "destination: tapping elsewhere closes the list (skipped: no uncovered passive element in this layout)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":26,\"t\":4,\"r\":784,\"b\":313.4375,\"w\":758,\"h\":309.4375} vh 594"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":313.4375,\"h\":309.4375,\"vvBottom\":648,\"inputTop\":317.4375,\"inputBottom\":361.4375}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":313.4375,\"h\":309.4375,\"vvBottom\":432,\"inputTop\":317.4375,\"inputBottom\":361.4375}"
+  },
+  {
+   "prof": "device:iPad (gen 7)",
+   "name": "no page errors (device:iPad (gen 7))",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":215.4375,\"r\":372.125,\"b\":325.4375,\"w\":347.125,\"h\":110}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":215.4375,\"r\":372.125,\"b\":551.4375,\"w\":347.125,\"h\":336} vh 834"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":125,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":true,\"reachable\":true,\"popBottom\":163.4375,\"inputTop\":167.4375}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":421.859375,\"t\":53.4375,\"r\":769,\"b\":163.4375,\"w\":347.140625,\"h\":110}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":421.859375,\"t\":4,\"r\":769,\"b\":163.4375,\"w\":347.140625,\"h\":159.4375} vh 834"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":144,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "destination: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":421.859375,\"t\":4,\"r\":769,\"b\":163.4375,\"w\":347.140625,\"h\":159.4375} vh 459"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":163.4375,\"h\":159.4375,\"vvBottom\":500,\"inputTop\":167.4375,\"inputBottom\":211.4375}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":163.4375,\"h\":159.4375,\"vvBottom\":334,\"inputTop\":167.4375,\"inputBottom\":211.4375}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "header search #q: choosing a suggestion opens the station once and clears the box",
+   "pass": true,
+   "detail": "{\"v\":\"\",\"calls\":1}"
+  },
+  {
+   "prof": "device:iPad Pro 11 landscape",
+   "name": "no page errors (device:iPad Pro 11 landscape)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":52.5,\"t\":205.4375,\"r\":810.5,\"b\":315.4375,\"w\":758,\"h\":110}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":52.5,\"t\":205.4375,\"r\":810.5,\"b\":356,\"w\":758,\"h\":150.5625} vh 360"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":145,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":false,\"reachable\":false,\"popBottom\":305.4375,\"inputTop\":309.4375}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":52.5,\"t\":195.4375,\"r\":810.5,\"b\":305.4375,\"w\":758,\"h\":110}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":52.5,\"t\":4,\"r\":810.5,\"b\":305.4375,\"w\":758,\"h\":301.4375} vh 360"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":139,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "destination: tapping elsewhere closes the list (skipped: no uncovered passive element in this layout)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":52.5,\"t\":94.4375,\"r\":810.5,\"b\":194,\"w\":758,\"h\":99.5625} vh 198"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":212,\"h\":208,\"vvBottom\":216,\"inputTop\":229.4375,\"inputBottom\":273.4375}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":140,\"h\":136,\"vvBottom\":144,\"inputTop\":229.4375,\"inputBottom\":273.4375}"
+  },
+  {
+   "prof": "device:Pixel 7 landscape",
+   "name": "no page errors (device:Pixel 7 landscape)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":213.4375,\"r\":387,\"b\":323.4375,\"w\":362,\"h\":110}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":213.4375,\"r\":387,\"b\":549.4375,\"w\":362,\"h\":336} vh 839"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":156,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":true,\"reachable\":true,\"popBottom\":313.4375,\"inputTop\":317.4375}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":203.4375,\"r\":387,\"b\":313.4375,\"w\":362,\"h\":110}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":4,\"r\":387,\"b\":313.4375,\"w\":362,\"h\":309.4375} vh 839"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":165,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "destination: tapping elsewhere closes the list (skipped: no uncovered passive element in this layout)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":4,\"r\":387,\"b\":305.4375,\"w\":362,\"h\":301.4375} vh 461"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":313.4375,\"h\":309.4375,\"vvBottom\":503,\"inputTop\":317.4375,\"inputBottom\":361.4375}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":313.4375,\"h\":309.4375,\"vvBottom\":336,\"inputTop\":317.4375,\"inputBottom\":361.4375}"
+  },
+  {
+   "prof": "device:Pixel 7",
+   "name": "no page errors (device:Pixel 7)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":205.4375,\"r\":725,\"b\":315.4375,\"w\":700,\"h\":110}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":4,\"r\":725,\"b\":153.4375,\"w\":700,\"h\":149.4375} vh 340"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":125,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":true,\"reachable\":true,\"popBottom\":205.4375,\"inputTop\":209.4375}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":95.4375,\"r\":725,\"b\":205.4375,\"w\":700,\"h\":110}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":4,\"r\":725,\"b\":205.4375,\"w\":700,\"h\":201.4375} vh 340"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":125,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "destination: tapping elsewhere closes the list (skipped: no uncovered passive element in this layout)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":94.4375,\"r\":725,\"b\":183,\"w\":700,\"h\":88.5625} vh 187"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone-land",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":200,\"h\":196,\"vvBottom\":204,\"inputTop\":209.4375,\"inputBottom\":253.4375}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":132,\"h\":128,\"vvBottom\":136,\"inputTop\":209.4375,\"inputBottom\":253.4375}"
+  },
+  {
+   "prof": "iphone-land",
+   "name": "no page errors (iphone-land)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":213.4375,\"r\":365,\"b\":323.4375,\"w\":340,\"h\":110}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":213.4375,\"r\":365,\"b\":549.4375,\"w\":340,\"h\":336} vh 664"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":125,\"on\":true,\"clicks\":0,\"sid\":\"128\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "origin: tapping elsewhere closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: no native <datalist>; combobox ARIA + autocomplete/autocapitalize/autocorrect off",
+   "pass": true,
+   "detail": "{\"list\":null,\"role\":\"combobox\",\"ac\":\"off\",\"cap\":\"none\",\"corr\":\"off\",\"fs\":16}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: font-size >= 16px so iOS does not zoom the page on focus",
+   "pass": true,
+   "detail": "16"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: partial Korean \"강\" lists matches incl. 강남",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: partial English \"gang\" lists Gangnam",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbundang Line | Gangnam-gu Office 강남구청 Line 7 Suin-Bundang Line | Gangbyeon 강변 Line 2 | Gangdong 강동 Line 5"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: \"HONG IK\" (case + space insensitive) finds Hongik Univ.",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: alias \"청량리(서울시립대입구)\" finds 청량리 and shows the matched alias",
+   "pass": true,
+   "detail": "Cheongnyangni 청량리 청량리(서울시립대입구) Line 1 Gyeongui-Jungang Line Gyeongchun Line Suin-Bundang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: a station code (\"K110\") is searchable",
+   "pass": true,
+   "detail": "Yongsan 용산 K110 Line 1 Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: a complete name pasted/filled in one step opens no list (Calculate stays reachable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: a pasted PARTIAL name still opens the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: the list never covers the Calculate button (opens upwards when it would)",
+   "pass": true,
+   "detail": "{\"goVisible\":true,\"reachable\":true,\"popBottom\":313.4375,\"inputTop\":317.4375}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: the row is the topmost element at the tap point (not clipped/covered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: touch tap selects 강남 with its internal id; list closes",
+   "pass": true,
+   "detail": "{\"value\":\"강남\",\"sid\":\"122\",\"st\":\"강남\",\"resolved\":\"강남\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: exactly one selection event (no duplicate handlers)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: selection survives the field losing focus first (iOS touch order)",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: transfer station 이수 offers BOTH line names (Line 4 총신대입구(이수), Line 7 이수)",
+   "pass": true,
+   "detail": "Chongshin Univ.(Isu) 총신대입구(이수) 이수 Line 4 | Isu 이수 Line 7"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: choosing the Line 7 name fills \"이수\" and keeps the station id",
+   "pass": true,
+   "detail": "{\"value\":\"이수\",\"sid\":\"212\",\"st\":\"총신대입구\",\"resolved\":\"총신대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: similar names (\"서울\") list several distinct stations",
+   "pass": true,
+   "detail": "Seoul Station 서울역  | Seoul 서울 GTX-A | Seoul-forest 서울숲 S | Seoul Nat`l Univ.  | Seoul Regional Off | Seoul National Uni"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: picking 서울대입구 (not 서울역) from similar names",
+   "pass": true,
+   "detail": "{\"value\":\"서울대입구\",\"sid\":\"128\",\"st\":\"서울대입구\",\"resolved\":\"서울대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: longest name (\"Gyeonggi Provincial Government Northern Office\") fits: no horizontal overflow, inside the screen",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":203.4375,\"r\":365,\"b\":313.4375,\"w\":340,\"h\":110}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: many matches (\"a\"): list scrolls and stays inside the visible screen",
+   "pass": true,
+   "detail": "41 rows {\"l\":25,\"t\":4,\"r\":365,\"b\":313.4375,\"w\":340,\"h\":309.4375} vh 664"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: touch targets are >= 44px high",
+   "pass": true,
+   "detail": "51.140625"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: touch swipe scrolls the list, the offset sticks, nothing is selected",
+   "pass": true,
+   "detail": "{\"top\":125,\"on\":true,\"clicks\":0,\"sid\":\"138\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: rapid typing - list matches the final text immediately",
+   "pass": true,
+   "detail": "Gangnam 강남 Line 2 Shinbu | Gangnam-gu Office 강남구청 L"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: ... and tapping straight away selects Gangnam",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: no match shows \"No matching stations.\"",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: empty field shows no list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: ArrowDown + Enter selects",
+   "pass": true,
+   "detail": "{\"value\":\"홍대입구\",\"sid\":\"138\",\"st\":\"홍대입구\",\"resolved\":\"홍대입구\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: Escape closes the list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "destination: tapping elsewhere closes the list (skipped: no uncovered passive element in this layout)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "language switch while the list is open re-renders it in the new language (no reopen needed)",
+   "pass": true,
+   "detail": "en:Gangnam -> ko:강남 {\"input\":\"ra\",\"val\":\"gang\",\"on\":true,\"rows\":22,\"active\":\"ra\",\"errs\":0}"
+  },
+  {
+   "prof": "iphone",
+   "name": "...and a row from the re-rendered list can still be selected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "KO mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "iphone",
+   "name": "KO mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "홍대입구 Hongik Univ. 2호선 공항철도 경의·중앙선"
+  },
+  {
+   "prof": "iphone",
+   "name": "EN mode: typing \"hongik\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "EN mode: typing \"홍대\" works",
+   "pass": true,
+   "detail": "Hongik Univ. 홍대입구 Line 2 AREX Airport Railroad Gyeongui-Jungang Line"
+  },
+  {
+   "prof": "iphone",
+   "name": "route is calculated from the chosen stations (강남 -> 홍대입구)",
+   "pass": true,
+   "detail": "{\"a\":\"강남\",\"b\":\"홍대입구\",\"text\":\"Gangnam (강남) → Hongik Univ. (홍대입구) Compare the options below and tap one to see where its time comes from. This is a planning aid, not live train information. \\ud83d\",\"options\":0}"
+  },
+  {
+   "prof": "iphone",
+   "name": "swap button swaps the stations and their ids",
+   "pass": true,
+   "detail": "{\"a\":\"홍대입구\",\"b\":\"강남\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "station picker still opens and writes the chosen station (with id) into the field",
+   "pass": true,
+   "detail": "{\"modalClosed\":true,\"sid\":\"138\",\"v\":\"연천\"}"
+  },
+  {
+   "prof": "iphone",
+   "name": "keyboard-open simulation A (layout viewport shrinks, Android-style): list stays inside the visible area with >=1 row",
+   "pass": true,
+   "detail": "{\"l\":25,\"t\":4,\"r\":365,\"b\":305.4375,\"w\":340,\"h\":301.4375} vh 365"
+  },
+  {
+   "prof": "iphone",
+   "name": "...and recovers when the keyboard closes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "prof": "iphone",
+   "name": "keyboard-open simulation B (iOS-style visualViewport shrink): list does not extend under the keyboard",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":313.4375,\"h\":309.4375,\"vvBottom\":398,\"inputTop\":317.4375,\"inputBottom\":361.4375}"
+  },
+  {
+   "prof": "iphone",
+   "name": "...and re-positions when the keyboard grows (placed where it fits, never below the keyboard)",
+   "pass": true,
+   "detail": "{\"top\":4,\"bottom\":262,\"h\":258,\"vvBottom\":266,\"inputTop\":317.4375,\"inputBottom\":361.4375}"
+  },
+  {
+   "prof": "iphone",
+   "name": "no page errors (iphone)",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
